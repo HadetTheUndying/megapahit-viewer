@@ -54,7 +54,9 @@ include(LLPrimitive)
 
 if (ENABLE_MEDIA_PLUGINS)
     include(LibVLCPlugin)
-    include(CEFPlugin)
+    if (NOT USE_WEBKIT_MEDIA_PLUGIN)
+        include(CEFPlugin)
+    endif ()
 endif ()
 
 if (HAVOK)
@@ -2345,7 +2347,7 @@ if (ENABLE_MEDIA_PLUGINS)
    else ()
       target_link_libraries(${VIEWER_BINARY_NAME} ll::libvlc )
    endif ()
-   if (NOT (CMAKE_SYSTEM_NAME MATCHES FreeBSD))
+   if (NOT (CMAKE_SYSTEM_NAME MATCHES FreeBSD) AND NOT USE_WEBKIT_MEDIA_PLUGIN)
       target_link_libraries(${VIEWER_BINARY_NAME} ll::cef )
    endif ()
    # Tell the viewer source which media-library version headers are
@@ -2353,7 +2355,11 @@ if (ENABLE_MEDIA_PLUGINS)
    # llappviewer.cpp is gated on the build configuration rather than on
    # a CPU/compiler macro. Mirrors the link availability above exactly.
    target_compile_definitions(${VIEWER_BINARY_NAME} PRIVATE LL_VLC=1)
-   target_compile_definitions(${VIEWER_BINARY_NAME} PRIVATE LL_CEF=1)
+   if (USE_WEBKIT_MEDIA_PLUGIN)
+      target_compile_definitions(${VIEWER_BINARY_NAME} PRIVATE LL_WEBKIT_MEDIA_PLUGIN=1)
+   else ()
+      target_compile_definitions(${VIEWER_BINARY_NAME} PRIVATE LL_CEF=1)
+   endif ()
 endif ()
 
 if (NOT DISABLE_WEBRTC)
@@ -2695,7 +2701,7 @@ if (DARWIN)
   endif ()
 
   if (ENABLE_MEDIA_PLUGINS)
-  add_dependencies(${VIEWER_BINARY_NAME} SLPlugin media_plugin_libvlc media_plugin_cef)
+  add_dependencies(${VIEWER_BINARY_NAME} SLPlugin media_plugin_libvlc ${WEB_MEDIA_PLUGIN})
   endif ()
 
   if (ENABLE_SIGNING)

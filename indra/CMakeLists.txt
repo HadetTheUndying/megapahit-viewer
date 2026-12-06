@@ -84,6 +84,18 @@ endif ()
 
 add_subdirectory(cmake)
 
+if (DARWIN)
+  option(USE_WEBKIT_MEDIA_PLUGIN "Use the system WebKit for web media on macOS instead of CEF" ON)
+  if (USE_WEBKIT_MEDIA_PLUGIN)
+    set(WEB_MEDIA_PLUGIN media_plugin_webkit)
+  else ()
+    set(WEB_MEDIA_PLUGIN media_plugin_cef)
+  endif ()
+  if (USE_WEBKIT_MEDIA_PLUGIN AND PACKAGE)
+    message(FATAL_ERROR "DMG packaging does not support the WebKit media plugin yet; configure with -DUSE_WEBKIT_MEDIA_PLUGIN=OFF")
+  endif ()
+endif ()
+
 # Velopack must be included before llfilesystem since filesystem
 # needs LL_VELOPACK compile definition for its portable-install detection.
 if (USE_VELOPACK)

@@ -3881,6 +3881,8 @@ LLSD LLAppViewer::getViewerInfo() const
     cef_ver_codec << CHROME_VERSION_PATCH;
 
     info["LIBCEF_VERSION"] = cef_ver_codec.str();
+#elif defined(LL_WEBKIT_MEDIA_PLUGIN)
+    info["LIBCEF_VERSION"] = "WebKit (provided by macOS)";
 #endif
 
 #if defined(LL_VLC)

@@ -1,4 +1,5 @@
 message("By default, the situation is assumed to be the strictest, an Apple Silicon Mac with the default security settings. Running a native self-built viewer on it without correct codesigning would lead to a crash. Also, codesigning requires administrative access. If you believe you're not in such a situation, you can remove the sudos in this file.")
+if (NOT "@USE_WEBKIT_MEDIA_PLUGIN@")
 execute_process(
     COMMAND sudo codesign -f -s ${SIGNING_IDENTITY} --timestamp -o runtime --runtime-version ${CMAKE_OSX_DEPLOYMENT_TARGET}
         Frameworks/Chromium\ Embedded\ Framework.framework/Libraries/libEGL.dylib
@@ -6,6 +7,14 @@ execute_process(
         Frameworks/Chromium\ Embedded\ Framework.framework/Libraries/libcef_sandbox.dylib
         Frameworks/Chromium\ Embedded\ Framework.framework/Libraries/libvk_swiftshader.dylib
         Frameworks/Chromium\ Embedded\ Framework.framework
+        Resources/SLPlugin.app/Contents/Frameworks/DullahanHelper\ \(Alerts\).app/Contents/MacOS/DullahanHelper\ \(Alerts\)
+        Resources/SLPlugin.app/Contents/Frameworks/DullahanHelper\ \(GPU\).app/Contents/MacOS/DullahanHelper\ \(GPU\)
+        Resources/SLPlugin.app/Contents/Frameworks/DullahanHelper\ \(Plugin\).app/Contents/MacOS/DullahanHelper\ \(Plugin\)
+    WORKING_DIRECTORY ${viewer_BINARY_DIR}/${VIEWER_CHANNEL}.app/Contents
+    )
+endif ()
+execute_process(
+    COMMAND sudo codesign -f -s ${SIGNING_IDENTITY} --timestamp -o runtime --runtime-version ${CMAKE_OSX_DEPLOYMENT_TARGET}
         Frameworks/libalut.0.dylib
         Frameworks/libapr-1.0.dylib
         Frameworks/libaprutil-1.0.dylib
@@ -48,7 +57,7 @@ execute_process(
         Frameworks/libxml2.16.dylib
         Frameworks/libz.1.4.dylib
         Resources/libndofdev.dylib
-        Resources/SLPlugin.app/Contents/Frameworks/media_plugin_cef.dylib
+        Resources/SLPlugin.app/Contents/Frameworks/@WEB_MEDIA_PLUGIN@.dylib
         Resources/SLPlugin.app/Contents/Frameworks/media_plugin_libvlc.dylib
         Resources/SLPlugin.app/Contents/Frameworks/plugins/libaccess_concat_plugin.dylib
         Resources/SLPlugin.app/Contents/Frameworks/plugins/libaccess_imem_plugin.dylib
@@ -389,11 +398,9 @@ execute_process(
         Resources/SLPlugin.app/Contents/Frameworks/plugins/libyuy2_i420_plugin.dylib
         Resources/SLPlugin.app/Contents/Frameworks/plugins/libyuy2_i422_plugin.dylib
         Resources/SLPlugin.app/Contents/Frameworks/plugins/libzvbi_plugin.dylib
-        Resources/SLPlugin.app/Contents/Frameworks/DullahanHelper\ \(Alerts\).app/Contents/MacOS/DullahanHelper\ \(Alerts\)
-        Resources/SLPlugin.app/Contents/Frameworks/DullahanHelper\ \(GPU\).app/Contents/MacOS/DullahanHelper\ \(GPU\)
-        Resources/SLPlugin.app/Contents/Frameworks/DullahanHelper\ \(Plugin\).app/Contents/MacOS/DullahanHelper\ \(Plugin\)
         WORKING_DIRECTORY ${viewer_BINARY_DIR}/${VIEWER_CHANNEL}.app/Contents
     )
+if (NOT "@USE_WEBKIT_MEDIA_PLUGIN@")
 execute_process(
     COMMAND sudo codesign -f -s ${SIGNING_IDENTITY} --timestamp -o runtime --runtime-version ${CMAKE_OSX_DEPLOYMENT_TARGET}
         DullahanHelper.app
@@ -414,6 +421,7 @@ execute_process(
         DullahanHelper\ \(Renderer\).app
     WORKING_DIRECTORY ${viewer_BINARY_DIR}/${VIEWER_CHANNEL}.app/Contents/Resources/SLPlugin.app/Contents/Frameworks
     )
+endif ()
 execute_process(
     COMMAND sudo codesign -f -s ${SIGNING_IDENTITY} --timestamp -o runtime --runtime-version ${CMAKE_OSX_DEPLOYMENT_TARGET}
         --entitlements ${CMAKE_SOURCE_DIR}/newview/slplugin.entitlements

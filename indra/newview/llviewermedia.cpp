@@ -1809,6 +1809,13 @@ LLPluginClassMedia* LLViewerMediaImpl::newSourceFromMediaType(std::string media_
 
         std::string launcher_name = gDirUtilp->getLLPluginLauncher();
         std::string plugin_name = gDirUtilp->getLLPluginFilename(plugin_basename);
+#if LL_WEBKIT_MEDIA_PLUGIN
+        // mime_types_mac.xml names the web plugin media_plugin_cef; this build ships WebKit in its place.
+        if (plugin_basename == "media_plugin_cef")
+        {
+            plugin_name = gDirUtilp->getLLPluginFilename("media_plugin_webkit");
+        }
+#endif
 #if __FreeBSD__
         if (plugin_basename == "media_plugin_cef")
         {
