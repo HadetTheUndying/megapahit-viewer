@@ -1770,7 +1770,7 @@ bool LLInventoryPanel::beginIMSession()
 //	EInstantMessage type = IM_SESSION_CONFERENCE_START;
 
 // [RLVa:KB] - Checked: 2013-05-08 (RLVa-1.4.9)
-	bool fRlvCanStartIM = true;
+    bool fRlvCanStartIM = true;
 // [/RLVa:KB]
 
     std::set<LLFolderViewItem*>::const_iterator iter;
@@ -1811,9 +1811,9 @@ bool LLInventoryPanel::beginIMSession()
                     {
                         id = item_array.at(i)->getCreatorUUID();
 // [RLVa:KB] - Checked: 2013-05-08 (RLVa-1.4.9)
-						if ( (at.isBuddyOnline(id)) && (members.end() == std::find(members.begin(), members.end(), id)) )
+                        if ( (at.isBuddyOnline(id)) && (members.end() == std::find(members.begin(), members.end(), id)) )
                         {
-							fRlvCanStartIM &= RlvActions::canStartIM(id);
+                            fRlvCanStartIM &= RlvActions::canStartIM(id);
                             members.push_back(id);
                         }
 // [/RLVa:KB]
@@ -1838,9 +1838,9 @@ bool LLInventoryPanel::beginIMSession()
                         LLUUID id = inv_item->getCreatorUUID();
 
 // [RLVa:KB] - Checked: 2013-05-08 (RLVa-1.4.9)
-						if ( (at.isBuddyOnline(id)) && (members.end() == std::find(members.begin(), members.end(), id)) )
+                        if ( (at.isBuddyOnline(id)) && (members.end() == std::find(members.begin(), members.end(), id)) )
                         {
-							fRlvCanStartIM &= RlvActions::canStartIM(id);
+                            fRlvCanStartIM &= RlvActions::canStartIM(id);
                             members.push_back(id);
                         }
 // [/RLVa:KB]
@@ -1858,12 +1858,12 @@ bool LLInventoryPanel::beginIMSession()
     // with a server side generated number
 
 // [RLVa:KB] - Checked: 2013-05-08 (RLVa-1.4.9)
-	if (!fRlvCanStartIM)
-	{
-		make_ui_sound("UISndInvalidOp");
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartConference);
-		return true;
-	}
+    if (!fRlvCanStartIM)
+    {
+        make_ui_sound("UISndInvalidOp");
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartConference);
+        return true;
+    }
 // [/RLVa:KB]
 
     if (name.empty())
@@ -1872,12 +1872,12 @@ bool LLInventoryPanel::beginIMSession()
     }
 
 // [RLVa:KB] - Checked: 2011-04-11 (RLVa-1.3.0h) | Added: RLVa-1.3.0h
-	if (!members.empty())
+    if (!members.empty())
     {
-		if (members.size() > 1)
-			LLAvatarActions::startConference(members);
-		else
-			LLAvatarActions::startIM(members[0]);
+        if (members.size() > 1)
+            LLAvatarActions::startConference(members);
+        else
+            LLAvatarActions::startIM(members[0]);
     }
 // [/RLVa:KB]
 //	LLUUID session_id = gIMMgr->addSession(name, type, members[0], members);
@@ -2043,7 +2043,7 @@ LLInventoryPanel* LLInventoryPanel::getActiveInventoryPanel(bool auto_open)
     }
 //	else if (auto_open)
 // [RLVa:KB] - Checked: 2012-05-15 (RLVa-1.4.6)
-	else if ( (auto_open) && (LLFloaterReg::canShowInstance(floater_inventory->getInstanceName())) )
+    else if ( (auto_open) && (LLFloaterReg::canShowInstance(floater_inventory->getInstanceName())) )
     {
 // [/RLVa:KB]
         floater_inventory->openFloater();

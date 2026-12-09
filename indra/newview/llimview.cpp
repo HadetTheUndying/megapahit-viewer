@@ -4404,18 +4404,18 @@ public:
                 return;
             }
 // [RLVa:KB] - Checked: 2010-11-30 (RLVa-1.3.0)
-			if ( (RlvActions::hasBehaviour(RLV_BHVR_RECVIM)) || (RlvActions::hasBehaviour(RLV_BHVR_RECVIMFROM)) )
-			{
-				if (gAgent.isInGroup(session_id))						// Group chat: don't accept the invite if not an exception
-				{
-					if (!RlvActions::canReceiveIM(session_id))
-						return;
-				}
-				else if (!RlvActions::canReceiveIM(from_id))			// Conference chat: don't block; censor if not an exception
-				{
-					message = RlvStrings::getString(RlvStringKeys::Blocked::RecvIm);
-				}
-			}
+            if ( (RlvActions::hasBehaviour(RLV_BHVR_RECVIM)) || (RlvActions::hasBehaviour(RLV_BHVR_RECVIMFROM)) )
+            {
+                if (gAgent.isInGroup(session_id))						// Group chat: don't accept the invite if not an exception
+                {
+                    if (!RlvActions::canReceiveIM(session_id))
+                        return;
+                }
+                else if (!RlvActions::canReceiveIM(from_id))			// Conference chat: don't block; censor if not an exception
+                {
+                    message = RlvStrings::getString(RlvStringKeys::Blocked::RecvIm);
+                }
+            }
 // [/RLVa:KB]
 
             // standard message, not from system

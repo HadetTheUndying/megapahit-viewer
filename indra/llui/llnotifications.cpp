@@ -938,7 +938,7 @@ std::string LLNotification::getLabel() const
 // [SL:KB] - Patch: UI-Notifications | Checked: 2011-04-11 (Catznip-2.5.0a) | Added: Catznip-2.5.0a
 bool LLNotification::hasLabel() const
 {
-	return !mTemplatep->mLabel.empty();
+    return !mTemplatep->mLabel.empty();
 }
 // [/SL:KB]
 

@@ -47,7 +47,7 @@ public:
     // this can return NULL at any time, as parcel selection
     // might have been invalidated.
 // [RLVa:KB] - Checked: 2012-02-09 (RLVa-1.4.5) | Modified: RLVa-1.4.5
-	LLParcel* getParcel() const { return mParcel; }
+    LLParcel* getParcel() const { return mParcel; }
 // [/RLVa:KB]
 //	LLParcel* getParcel() { return mParcel; }
 

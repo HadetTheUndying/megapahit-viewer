@@ -39,7 +39,7 @@ class PeopleContextMenu : public LLListContextMenu
 {
 public:
 // [RLVa:KB] - Checked: RLVa-1.5.0
-	PeopleContextMenu() : m_fRlvCheck(false) {}
+    PeopleContextMenu() : m_fRlvCheck(false) {}
 // [/RLVa:KB]
     /*virtual*/ LLContextMenu* createMenu();
 
@@ -58,7 +58,7 @@ private:
 
 // [RLVa:KB] - Checked: RLVa-1.5.0
 protected:
-	bool m_fRlvCheck;
+    bool m_fRlvCheck;
 // [/RLVa:KB]
 };
 
@@ -69,7 +69,7 @@ class NearbyPeopleContextMenu : public PeopleContextMenu
 {
 // [RLVa:KB] - Checked: RLVa-1.5.0
 public:
-	NearbyPeopleContextMenu() : PeopleContextMenu() { m_fRlvCheck = true; }
+    NearbyPeopleContextMenu() : PeopleContextMenu() { m_fRlvCheck = true; }
 // [/RLVa:KB]
 protected:
     /*virtual*/ void buildContextMenu(class LLMenuGL& menu, U32 flags);

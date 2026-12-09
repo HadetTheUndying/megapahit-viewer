@@ -540,8 +540,8 @@ void LLGestureMgr::playGesture(LLMultiGesture* gesture, bool fromKeyPress)
     if (!gesture) return;
 
 // [RLVa:KB] - Checked: RLVa-2.0.0 | Handles: @sendgesture
-	if (!RlvActions::canPlayGestures())
-		return;
+    if (!RlvActions::canPlayGestures())
+        return;
 // [/RLVa:KB]
 
     // Reset gesture to first step

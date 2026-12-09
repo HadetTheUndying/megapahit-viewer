@@ -65,7 +65,7 @@ protected:
     bool mDirty;
 
 // [RLVa:KB] - Checked: RLVa-2.0.1
-	const LLSelectNode* getSelectedNode() /*const*/;
+    const LLSelectNode* getSelectedNode() /*const*/;
 // [/RLVa:KB]
 
 private:

@@ -522,7 +522,7 @@ public:
     static LLPointer<LLViewerFetchedTexture> sSmokeImagep; // Old "Default" translucent texture
     static LLViewerFetchedTexture* getSmokeImage();
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-4.0)
-	static LLPointer<LLViewerFetchedTexture> sDefaultDiffuseImagep;
+    static LLPointer<LLViewerFetchedTexture> sDefaultDiffuseImagep;
 // [/SL:KB]
 };
 

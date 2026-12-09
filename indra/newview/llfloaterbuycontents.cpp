@@ -104,7 +104,7 @@ void LLFloaterBuyContents::show(const LLSaleInfo& sale_info)
         list->deleteAllItems();
 
 // [RLVa:KB] - Checked: RLVa-2.0.0
-	floater->mObjectSelection = LLSelectMgr::getInstance()->getSelection();
+    floater->mObjectSelection = LLSelectMgr::getInstance()->getSelection();
 // [/RLVa:KB]
 //	floater->mObjectSelection = LLSelectMgr::getInstance()->getEditSelection();
 

@@ -4487,13 +4487,13 @@ U32 LLVOVolume::getHighLODTriangleCount()
 void LLVOVolume::forceLOD(S32 lod)
 {
 // [SL:KB] - Patch: Appearance-RebuildAttachments | Checked: Catznip-5.3
-	if (mDrawable.isNull())
-		return;
+    if (mDrawable.isNull())
+        return;
 // [/SL:KB]
 
-	mLOD = lod;
-	gPipeline.markRebuild(mDrawable, LLDrawable::REBUILD_VOLUME, FALSE);
-	mLODChanged = true;
+    mLOD = lod;
+    gPipeline.markRebuild(mDrawable, LLDrawable::REBUILD_VOLUME);
+    mLODChanged = true;
 }
 // [/FS]
 
@@ -5365,12 +5365,12 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 //
 //	if (selected && LLSelectMgr::getInstance()->mHideSelectedObjects)
 // [RLVa:KB] - Checked: 2010-11-29 (RLVa-1.3.0c) | Modified: RLVa-1.3.0c
-	const LLViewerObject* pObj = facep->getViewerObject();
-	bool selected = pObj->isSelected();
-	if ( (pObj->isSelected() && LLSelectMgr::getInstance()->mHideSelectedObjects) &&
-		 ( (!RlvActions::isRlvEnabled()) ||
-		   ( ((!pObj->isHUDAttachment()) || (!gRlvAttachmentLocks.isLockedAttachment(pObj->getRootEdit()))) &&
-		     (RlvActions::canEdit(pObj)) ) ) )
+    const LLViewerObject* pObj = facep->getViewerObject();
+    bool selected = pObj->isSelected();
+    if ( (pObj->isSelected() && LLSelectMgr::getInstance()->mHideSelectedObjects) &&
+         ( (!RlvActions::isRlvEnabled()) ||
+           ( ((!pObj->isHUDAttachment()) || (!gRlvAttachmentLocks.isLockedAttachment(pObj->getRootEdit()))) &&
+             (RlvActions::canEdit(pObj)) ) ) )
 // [/RVLa:KB]
     {
         return;

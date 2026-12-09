@@ -3444,11 +3444,11 @@ void LLViewerMediaTexture::addFace(U32 ch, LLFace* facep)
         if(tex)
         {
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-5.2)
-			// See LLViewerMediaTexture::removeFace()
-			if (facep->isDefaultTexture(ch))
-			{
-				return;
-			}
+            // See LLViewerMediaTexture::removeFace()
+            if (facep->isDefaultTexture(ch))
+            {
+                return;
+            }
 // [/SL:KB]
 
             mTextureList.push_back(tex);//increase the reference number by one for tex to avoid deleting it.
@@ -3479,7 +3479,7 @@ void LLViewerMediaTexture::removeFace(U32 channel, LLFace* facep)
 // [/SL:KB]
 {
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-5.2)
-	LLViewerTexture::removeFace(channel, facep);
+    LLViewerTexture::removeFace(channel, facep);
 // [/SL:KB]
 //	LLViewerTexture::removeFace(ch, facep);
 
@@ -3495,16 +3495,16 @@ void LLViewerMediaTexture::removeFace(U32 channel, LLFace* facep)
                 if(*iter == tex)
                 {
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-5.2)
-					// Switching to the default texture results in clearing the media textures on all prims;
-					// a side-effect is that we loose out on the reference to the original (non-media)
-					// texture potentially letting it dissapear from memory if this was the only reference to it
-					// (which is harmless, it just means we'll need to grab it from the cache or refetch it but
-					// the LL - debug - code at the bottom of addFace/removeFace disagrees so we'll hang on
-					// to it (and then block readding it a seond time higher up)
-					if (facep->isDefaultTexture(channel))
-					{
-						return;
-					}
+                    // Switching to the default texture results in clearing the media textures on all prims;
+                    // a side-effect is that we loose out on the reference to the original (non-media)
+                    // texture potentially letting it dissapear from memory if this was the only reference to it
+                    // (which is harmless, it just means we'll need to grab it from the cache or refetch it but
+                    // the LL - debug - code at the bottom of addFace/removeFace disagrees so we'll hang on
+                    // to it (and then block readding it a seond time higher up)
+                    if (facep->isDefaultTexture(channel))
+                    {
+                        return;
+                    }
 // [/SL:KB]
                     mTextureList.erase(iter); //decrease the reference number for tex by one.
                     return;
@@ -3551,11 +3551,11 @@ void LLViewerMediaTexture::removeFace(U32 channel, LLFace* facep)
                 if(i == end) //no hit for this texture, remove it.
                 {
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-5.2)
-					// See above
-					if (facep->isDefaultTexture(channel))
-					{
-						return;
-					}
+                    // See above
+                    if (facep->isDefaultTexture(channel))
+                    {
+                        return;
+                    }
 // [/SL:KB]
                     mTextureList.erase(iter); //decrease the reference number for tex by one.
                     return;

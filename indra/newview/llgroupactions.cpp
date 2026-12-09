@@ -255,12 +255,12 @@ void LLGroupActions::startCall(const LLUUID& group_id)
     }
 
 // [RLVa:KB] - Checked: 2013-05-09 (RLVa-1.4.9)
-	if (!RlvActions::canStartIM(group_id))
-	{
-		make_ui_sound("UISndInvalidOp");
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("group", group_id, "about").getSLURLString()));
-		return;
-	}
+    if (!RlvActions::canStartIM(group_id))
+    {
+        make_ui_sound("UISndInvalidOp");
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("group", group_id, "about").getSLURLString()));
+        return;
+    }
 // [/RLVa:KB]
 
     LLUUID session_id = gIMMgr->addSession(gdata.mName, IM_SESSION_GROUP_START, group_id, LLSD());
@@ -338,7 +338,7 @@ void LLGroupActions::leave(const LLUUID& group_id)
 {
 //	if (group_id.isNull())
 // [RLVa:KB] - Checked: RLVa-1.3.0
-	if ( (group_id.isNull()) || ((gAgent.getGroupID() == group_id) && (!RlvActions::canChangeActiveGroup())) )
+    if ( (group_id.isNull()) || ((gAgent.getGroupID() == group_id) && (!RlvActions::canChangeActiveGroup())) )
 // [/RLVa:KB]
     {
         return;
@@ -401,10 +401,10 @@ void LLGroupActions::processLeaveGroupDataResponse(const LLUUID group_id)
 void LLGroupActions::activate(const LLUUID& group_id)
 {
 // [RLVa:KB] - Checked: RLVa-1.3.0
-	if ( (!RlvActions::canChangeActiveGroup()) && (gRlvHandler.getAgentGroup() != group_id) )
-	{
-		return;
-	}
+    if ( (!RlvActions::canChangeActiveGroup()) && (gRlvHandler.getAgentGroup() != group_id) )
+    {
+        return;
+    }
 // [/RLVa:KB]
 
     LLMessageSystem* msg = gMessageSystem;
@@ -513,12 +513,12 @@ LLUUID LLGroupActions::startIM(const LLUUID& group_id)
     if (group_id.isNull()) return LLUUID::null;
 
 // [RLVa:KB] - Checked: 2013-05-09 (RLVa-1.4.9)
-	if (!RlvActions::canStartIM(group_id))
-	{
-		make_ui_sound("UISndInvalidOp");
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("group", group_id, "about").getSLURLString()));
-		return LLUUID::null;
-	}
+    if (!RlvActions::canStartIM(group_id))
+    {
+        make_ui_sound("UISndInvalidOp");
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("group", group_id, "about").getSLURLString()));
+        return LLUUID::null;
+    }
 // [/RLVa:KB]
 
     LLGroupData group_data;

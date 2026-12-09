@@ -3469,18 +3469,18 @@ void LLVOAvatar::idleUpdateNameTag(const LLVector3& root_pos_last)
     static LLCachedControl<bool> use_chat_bubbles(gSavedSettings, "UseChatBubbles");
 
 // [RLVa:KB] - Checked: RLVa-2.0.1
-	bool fRlvShowAvTag = true, fRlvShowAvName = true;
-	if (RlvActions::isRlvEnabled())
-	{
-		fRlvShowAvTag = RlvActions::canShowNameTag(this);
-		fRlvShowAvName = (fRlvShowAvTag) && (RlvActions::canShowName(RlvActions::SNC_DEFAULT, getID()));
-	}
+    bool fRlvShowAvTag = true, fRlvShowAvName = true;
+    if (RlvActions::isRlvEnabled())
+    {
+        fRlvShowAvTag = RlvActions::canShowNameTag(this);
+        fRlvShowAvName = (fRlvShowAvTag) && (RlvActions::canShowName(RlvActions::SNC_DEFAULT, getID()));
+    }
 // [/RLVa:KB]
     bool visible_chat = use_chat_bubbles && (mChats.size() || mTyping);
     bool render_name =  visible_chat ||
 // [RLVa:KB] - Checked: RLVa-2.0.1
-		((fRlvShowAvTag) &&
-		 ((sRenderName == RENDER_NAME_ALWAYS) ||
+        ((fRlvShowAvTag) &&
+         ((sRenderName == RENDER_NAME_ALWAYS) ||
           (sRenderName == RENDER_NAME_FADE && time_visible < NAME_SHOW_TIME)));
 // [/RLVa:KB]
 //		(((sRenderName == RENDER_NAME_ALWAYS) ||
@@ -3516,15 +3516,15 @@ void LLVOAvatar::idleUpdateNameTag(const LLVector3& root_pos_last)
     }
 
 // [RLVa:KB] - Checked: RLVa-0.2.0
-	if (!fRlvShowAvName)
-	{
-		if (mRenderGroupTitles)
-		{
-			mRenderGroupTitles = FALSE;
-			new_name = TRUE;
-		}
-	}
-	else if (sRenderGroupTitles != mRenderGroupTitles)
+    if (!fRlvShowAvName)
+    {
+        if (mRenderGroupTitles)
+        {
+            mRenderGroupTitles = FALSE;
+            new_name = TRUE;
+        }
+    }
+    else if (sRenderGroupTitles != mRenderGroupTitles)
 // [/RLVa]
 //	if (sRenderGroupTitles != mRenderGroupTitles)
     {
@@ -3595,7 +3595,7 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
     if (!firstname || !lastname) return;
 
 // [RLVa:KB] - Checked: RLVa-2.0.1
-	bool fRlvShowAvName = RlvActions::canShowName(RlvActions::SNC_DEFAULT, getID());
+    bool fRlvShowAvName = RlvActions::canShowName(RlvActions::SNC_DEFAULT, getID());
 // [/RLVa:KB]
     bool is_away = mSignaledAnimations.find(ANIM_AGENT_AWAY)  != mSignaledAnimations.end();
     bool is_do_not_disturb = mSignaledAnimations.find(ANIM_AGENT_DO_NOT_DISTURB) != mSignaledAnimations.end();
@@ -3703,8 +3703,8 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
             }
 
 // [RLVa:KB] - Checked: RLVa-1.2.2
-			if ( (fRlvShowAvName) || (isSelf()) )
-			{
+            if ( (fRlvShowAvName) || (isSelf()) )
+            {
 // [/RLVa:KB]
             // Might be blank if name not available yet, that's OK
             if (show_display_names)
@@ -3721,11 +3721,11 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
                     LLFontGL::getFontSansSerifSmall(), true);
             }
 // [RLVa:KB] - Checked: RLVa-1.2.2
-			}
-			else
-			{
-				addNameTagLine(RlvStrings::getAnonym(av_name), name_tag_color, LLFontGL::NORMAL, LLFontGL::getFontSansSerif());
-			}
+            }
+            else
+            {
+                addNameTagLine(RlvStrings::getAnonym(av_name), name_tag_color, LLFontGL::NORMAL, LLFontGL::getFontSansSerif());
+            }
 // [/RLVa:KB]
         }
         else
@@ -3733,10 +3733,10 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
             const LLFontGL* font = LLFontGL::getFontSansSerif();
             std::string full_name = LLCacheName::buildFullName( firstname->getString(), lastname->getString() );
 // [RLVa:KB] - Checked: RLVa-1.2.2
-			if ( (!fRlvShowAvName) && (!isSelf()) )
-			{
-				full_name = RlvStrings::getAnonym(full_name);
-			}
+            if ( (!fRlvShowAvName) && (!isSelf()) )
+            {
+                full_name = RlvStrings::getAnonym(full_name);
+            }
 // [/RLVa:KB]
             addNameTagLine(full_name, name_tag_color, LLFontGL::NORMAL, font, true);
         }
@@ -4118,11 +4118,11 @@ bool LLVOAvatar::isVisuallyMuted()
     if (!isSelf())
     {
 // [RLVa:KB] - Checked: RLVa-2.2 (@setcam_avdist)
-		if (isRlvSilhouette())
-		{
-			muted = true;
-		}
-		else if (mVisuallyMuteSetting == AV_ALWAYS_RENDER)
+        if (isRlvSilhouette())
+        {
+            muted = true;
+        }
+        else if (mVisuallyMuteSetting == AV_ALWAYS_RENDER)
 // [/RLVa:KB]
 //		if (mVisuallyMuteSetting == AV_ALWAYS_RENDER)
         {
@@ -4176,24 +4176,24 @@ bool LLVOAvatar::isInMuteList() const
 // [RLVa:KB] - Checked: RLVa-2.2 (@setcam_avdist)
 bool LLVOAvatar::isRlvSilhouette() const
 {
-	if (!RlvActions::hasBehaviour(RLV_BHVR_SETCAM_AVDIST))
-		return false;
+    if (!RlvActions::hasBehaviour(RLV_BHVR_SETCAM_AVDIST))
+        return false;
 
-	static RlvCachedBehaviourModifier<float> s_nSetCamAvDist(RLV_MODIFIER_SETCAM_AVDIST);
+    static RlvCachedBehaviourModifier<float> s_nSetCamAvDist(RLV_MODIFIER_SETCAM_AVDIST);
 
-	const F64 now = LLFrameTimer::getTotalSeconds();
-	if (now >= mCachedRlvSilhouetteUpdateTime)
-	{
-		const F64 SECONDS_BETWEEN_SILHOUETTE_UPDATES = .5f;
-		bool fIsRlvSilhouette = dist_vec_squared(gAgent.getPositionGlobal(), getPositionGlobal()) > s_nSetCamAvDist() * s_nSetCamAvDist();
-		if (fIsRlvSilhouette != mCachedIsRlvSilhouette)
-		{
-			mCachedIsRlvSilhouette = fIsRlvSilhouette;
-			mNeedsImpostorUpdate = TRUE;
-		}
-		mCachedRlvSilhouetteUpdateTime = now + SECONDS_BETWEEN_SILHOUETTE_UPDATES;
-	}
-	return mCachedIsRlvSilhouette;
+    const F64 now = LLFrameTimer::getTotalSeconds();
+    if (now >= mCachedRlvSilhouetteUpdateTime)
+    {
+        const F64 SECONDS_BETWEEN_SILHOUETTE_UPDATES = .5f;
+        bool fIsRlvSilhouette = dist_vec_squared(gAgent.getPositionGlobal(), getPositionGlobal()) > s_nSetCamAvDist() * s_nSetCamAvDist();
+        if (fIsRlvSilhouette != mCachedIsRlvSilhouette)
+        {
+            mCachedIsRlvSilhouette = fIsRlvSilhouette;
+            mNeedsImpostorUpdate = TRUE;
+        }
+        mCachedRlvSilhouetteUpdateTime = now + SECONDS_BETWEEN_SILHOUETTE_UPDATES;
+    }
+    return mCachedIsRlvSilhouette;
 }
 // [/RLVa:KB]
 
@@ -8315,10 +8315,10 @@ void LLVOAvatar::sitDown(bool bSitting)
         LLFloaterMove::setSittingMode(bSitting);
 
 // [RLVa:KB] - Checked: 2010-08-29 (RLVa-1.2.1c) | Modified: RLVa-1.2.1c
-		if (rlv_handler_t::isEnabled())
-		{
-			gRlvHandler.onSitOrStand(bSitting);
-		}
+        if (rlv_handler_t::isEnabled())
+        {
+            gRlvHandler.onSitOrStand(bSitting);
+        }
 // [/RLVa:KB]
     }
 }
@@ -8582,21 +8582,21 @@ LLViewerObject *    LLVOAvatar::findAttachmentByID( const LLUUID & target_id ) c
 // [SL:KB] - Patch: Appearance-RefreshAttachments | Checked: Catznip-5.3
 void LLVOAvatar::rebuildAttachments()
 {
-	for (const auto& kvpAttachPt : mAttachmentPoints)
-	{
-		for (LLViewerObject* pAttachObj : kvpAttachPt.second->mAttachedObjects)
-		{
-			if (LLVOVolume* pAttachVol = (pAttachObj->isMesh()) ? dynamic_cast<LLVOVolume*>(pAttachObj) : nullptr)
-			{
-				pAttachVol->forceLOD(3);
-				for (LLViewerObject* pChildObj : pAttachObj->getChildren())
-				{
-					if (LLVOVolume* pChildVol = (pChildObj->isMesh()) ? dynamic_cast<LLVOVolume*>(pChildObj) : nullptr)
-						pAttachVol->forceLOD(3);
-				}
-			}
-		}
-	}
+    for (const auto& kvpAttachPt : mAttachmentPoints)
+    {
+        for (LLViewerObject* pAttachObj : kvpAttachPt.second->mAttachedObjects)
+        {
+            if (LLVOVolume* pAttachVol = (pAttachObj->isMesh()) ? dynamic_cast<LLVOVolume*>(pAttachObj) : nullptr)
+            {
+                pAttachVol->forceLOD(3);
+                for (LLViewerObject* pChildObj : pAttachObj->getChildren())
+                {
+                    if (LLVOVolume* pChildVol = (pChildObj->isMesh()) ? dynamic_cast<LLVOVolume*>(pChildObj) : nullptr)
+                        pAttachVol->forceLOD(3);
+                }
+            }
+        }
+    }
 }
 // [/SL:KB]
 
@@ -12349,11 +12349,11 @@ void LLVOAvatar::calcMutedAVColor()
     LLUUID av_id(getID());
 
 // [RLVa:KB] - Checked: RLVa-2.2 (@setcam_avdist)
-	if (isRlvSilhouette())
-	{
-		new_color = LLColor4::silhouette;
-		change_msg = " not rendered: color is silhouette";
-	}
+    if (isRlvSilhouette())
+    {
+        new_color = LLColor4::silhouette;
+        change_msg = " not rendered: color is silhouette";
+    }
     else if (getVisualMuteSettings() == AV_DO_NOT_RENDER)
 // [/RLVa:KB]
 //    if (getVisualMuteSettings() == AV_DO_NOT_RENDER)

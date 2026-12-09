@@ -637,8 +637,8 @@ void LLLocationInputCtrl::reshape(S32 width, S32 height, bool called_from_parent
 void LLLocationInputCtrl::onInfoButtonClicked()
 {
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-	if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
-		return;
+    if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
+        return;
 // [/RLVa:KB]
 
     LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "agent"));
@@ -647,8 +647,8 @@ void LLLocationInputCtrl::onInfoButtonClicked()
 void LLLocationInputCtrl::onForSaleButtonClicked()
 {
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-	if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
-		return;
+    if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
+        return;
 // [/RLVa:KB]
 
     handle_buy_land();
@@ -657,8 +657,8 @@ void LLLocationInputCtrl::onForSaleButtonClicked()
 void LLLocationInputCtrl::onAddLandmarkButtonClicked()
 {
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-	if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
-		return;
+    if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
+        return;
 // [/RLVa:KB]
 
     LLViewerInventoryItem* landmark = LLLandmarkActions::findLandmarkForAgentPos();
@@ -784,7 +784,7 @@ void LLLocationInputCtrl::onTextEditorRightClicked(S32 x, S32 y, MASK mask)
 void LLLocationInputCtrl::refresh()
 {
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-	mInfoBtn->setEnabled(!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
+    mInfoBtn->setEnabled(!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
 // [/RLVa:KB]
 
     refreshLocation();          // update location string
@@ -1076,7 +1076,7 @@ void LLLocationInputCtrl::enableAddLandmarkButton(bool val)
 void LLLocationInputCtrl::updateAddLandmarkButton()
 {
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-	mAddLandmarkBtn->setVisible(!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
+    mAddLandmarkBtn->setVisible(!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
 // [/RLVa:KB]
     enableAddLandmarkButton(LLLandmarkActions::hasParcelLandmark());
 }
@@ -1108,7 +1108,7 @@ void LLLocationInputCtrl::updateContextMenu(){
             landmarkItem->setLabel(LLTrans::getString("EditLandmarkNavBarMenu"));
         }
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-		landmarkItem->setEnabled(!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
+        landmarkItem->setEnabled(!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
 // [/RLVa:KB]
     }
 }
@@ -1164,8 +1164,8 @@ void LLLocationInputCtrl::onLocationContextMenuItemClicked(const LLSD& userdata)
     else if (item == "landmark")
     {
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.4.5) | Added: RLVa-1.2.0
-		if (!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
-		{
+        if (!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
+        {
 // [/RLVa:KB]
         LLViewerInventoryItem* landmark = LLLandmarkActions::findLandmarkForAgentPos();
 
@@ -1178,7 +1178,7 @@ void LLLocationInputCtrl::onLocationContextMenuItemClicked(const LLSD& userdata)
             LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "landmark").with("id",landmark->getUUID()));
         }
 // [RLVa:KB] - Checked: 2010-04-05 (RLVa-1.2.0d) | Added: RLVa-1.2.0d
-		}
+        }
 // [/RLVa:KB]
     }
     else if (item == "cut")

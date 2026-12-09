@@ -116,7 +116,7 @@ const LLSelectNode* LLFloaterInspect::getSelectedNode() /*const*/
 {
     if(mObjectList->getAllSelected().size() == 0)
     {
-		return NULL;
+        return NULL;
     }
     LLScrollListItem* first_selected =mObjectList->getFirstSelected();
 
@@ -131,29 +131,29 @@ const LLSelectNode* LLFloaterInspect::getSelectedNode() /*const*/
                 return (obj_id == node->getObject()->getID());
             }
         } func(first_selected->getUUID());
-		return mObjectSelection->getFirstNode(&func);
-	}
-	return NULL;
+        return mObjectSelection->getFirstNode(&func);
+    }
+    return NULL;
 }
 
 void LLFloaterInspect::onClickCreatorProfile()
 {
-		const LLSelectNode* node = getSelectedNode();
+        const LLSelectNode* node = getSelectedNode();
         if(node)
         {
-			// Only anonymize the creator if they're also the owner or if they're a nearby avie
-			const LLUUID& idCreator = node->mPermissions->getCreator();
-			if ( (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, idCreator)) && ((node->mPermissions->getOwner() == idCreator) || (RlvUtil::isNearbyAgent(idCreator))) )
-			{
-				return;
+            // Only anonymize the creator if they're also the owner or if they're a nearby avie
+            const LLUUID& idCreator = node->mPermissions->getCreator();
+            if ( (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, idCreator)) && ((node->mPermissions->getOwner() == idCreator) || (RlvUtil::isNearbyAgent(idCreator))) )
+            {
+                return;
         }
-			LLAvatarActions::showProfile(idCreator);
+            LLAvatarActions::showProfile(idCreator);
     }
 }
 
 void LLFloaterInspect::onClickOwnerProfile()
 {
-		const LLSelectNode* node = getSelectedNode();
+        const LLSelectNode* node = getSelectedNode();
         if(node)
         {
             if(node->mPermissions->isGroupOwned())
@@ -164,8 +164,8 @@ void LLFloaterInspect::onClickOwnerProfile()
             else
             {
                 const LLUUID& owner_id = node->mPermissions->getOwner();
-				if (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, owner_id))
-					return;
+                if (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, owner_id))
+                    return;
                 LLAvatarActions::showProfile(owner_id);
             }
 
@@ -176,23 +176,23 @@ void LLFloaterInspect::onSelectObject()
 {
     if(LLFloaterInspect::getSelectedUUID() != LLUUID::null)
     {
-		if (!RlvActions::isRlvEnabled())
-		{
+        if (!RlvActions::isRlvEnabled())
+        {
         getChildView("button owner")->setEnabled(true);
         getChildView("button creator")->setEnabled(true);
     }
-		else
-		{
-			const LLSelectNode* node = getSelectedNode();
-			const LLUUID& idOwner = (node) ? node->mPermissions->getOwner() : LLUUID::null;
-			const LLUUID& idCreator = (node) ? node->mPermissions->getCreator() : LLUUID::null;
+        else
+        {
+            const LLSelectNode* node = getSelectedNode();
+            const LLUUID& idOwner = (node) ? node->mPermissions->getOwner() : LLUUID::null;
+            const LLUUID& idCreator = (node) ? node->mPermissions->getCreator() : LLUUID::null;
 
-			// See LLFloaterInspect::onClickCreatorProfile()
-			getChildView("button owner")->setEnabled( (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idOwner)) || ((node) && (node->mPermissions->isGroupOwned())) );
-			// See LLFloaterInspect::onClickOwnerProfile()
-			getChildView("button creator")->setEnabled( ((idOwner != idCreator) && (!RlvUtil::isNearbyAgent(idCreator))) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idCreator)) );
-		}
-	}
+            // See LLFloaterInspect::onClickCreatorProfile()
+            getChildView("button owner")->setEnabled( (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idOwner)) || ((node) && (node->mPermissions->isGroupOwned())) );
+            // See LLFloaterInspect::onClickOwnerProfile()
+            getChildView("button creator")->setEnabled( ((idOwner != idCreator) && (!RlvUtil::isNearbyAgent(idCreator))) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idCreator)) );
+        }
+    }
 }
 // [/RLVa:KB]
 
@@ -351,8 +351,8 @@ void LLFloaterInspect::refresh()
             if (LLAvatarNameCache::get(idOwner, &av_name))
             {
 // [RLVa:KB] - Checked: RLVa-2.0.1
-				bool fRlvCanShowName = (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idOwner)) || (obj->mPermissions->isGroupOwned());
-				owner_name = (fRlvCanShowName) ? av_name.getCompleteName() : RlvStrings::getAnonym(av_name);
+                bool fRlvCanShowName = (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idOwner)) || (obj->mPermissions->isGroupOwned());
+                owner_name = (fRlvCanShowName) ? av_name.getCompleteName() : RlvStrings::getAnonym(av_name);
 // [/RLVa:KB]
 //				owner_name = av_name.getCompleteName();
             }
@@ -370,9 +370,9 @@ void LLFloaterInspect::refresh()
         if (LLAvatarNameCache::get(idCreator, &av_name))
         {
 // [RLVa:KB] - Checked: RLVa-2.0.1
-			const LLUUID& idCreator = obj->mPermissions->getCreator();
-			bool fRlvCanShowName = (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idCreator)) || ( (obj->mPermissions->getOwner() != idCreator) && (!RlvUtil::isNearbyAgent(idCreator)) );
-			creator_name = (fRlvCanShowName) ? av_name.getCompleteName() : RlvStrings::getAnonym(av_name);
+            const LLUUID& idCreator = obj->mPermissions->getCreator();
+            bool fRlvCanShowName = (RlvActions::canShowName(RlvActions::SNC_DEFAULT, idCreator)) || ( (obj->mPermissions->getOwner() != idCreator) && (!RlvUtil::isNearbyAgent(idCreator)) );
+            creator_name = (fRlvCanShowName) ? av_name.getCompleteName() : RlvStrings::getAnonym(av_name);
 // [/RLVa:KB]
 //			creator_name = av_name.getCompleteName();
         }

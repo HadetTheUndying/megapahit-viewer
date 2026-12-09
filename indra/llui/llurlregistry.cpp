@@ -40,7 +40,7 @@ LLUrlRegistry::LLUrlRegistry()
 {
 //	mUrlEntry.reserve(20);
 // [RLVa:KB] - Checked: 2010-11-01 (RLVa-1.2.2a) | Added: RLVa-1.2.2a
-	mUrlEntry.reserve(21);
+    mUrlEntry.reserve(21);
 // [/RLVa:KB]
 
     // Urls are matched in the order that they were registered
@@ -64,7 +64,7 @@ LLUrlRegistry::LLUrlRegistry()
     registerUrl(new LLUrlEntryAgentDisplayName());
     registerUrl(new LLUrlEntryAgentUserName());
 // [RLVa:KB] - Checked: 2010-11-01 (RLVa-1.2.2a) | Added: RLVa-1.2.2a
-	registerUrl(new LLUrlEntryAgentRLVAnonymizedName());
+    registerUrl(new LLUrlEntryAgentRLVAnonymizedName());
 // [/RLVa:KB]
     // LLUrlEntryAgent*Name must appear before LLUrlEntryAgent since
     // LLUrlEntryAgent is a less specific (catchall for agent urls)

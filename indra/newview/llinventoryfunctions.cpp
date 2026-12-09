@@ -435,7 +435,7 @@ void rename_category(LLInventoryModel* model, const LLUUID& cat_id, const std::s
     LLSD updates;
     updates["name"] = new_name;
 // [RLVa:KB] - Checked: RLVa-2.3 (Give-to-#RLV)
-	update_inventory_category(cat_id, updates, cb);
+    update_inventory_category(cat_id, updates, cb);
 // [/RLVa:KB]
 //	update_inventory_category(cat_id, updates, NULL);
 }
@@ -798,7 +798,7 @@ bool get_is_item_editable(const LLUUID& inv_item_id)
                 return gAgentWearables.isWearableModifiable(inv_item_id);
             case LLAssetType::AT_OBJECT:
 // [RLVa:KB] - @touch*
-				return (!RlvActions::isRlvEnabled()) || ((isAgentAvatarValid()) && (RlvActions::canEdit(gAgentAvatarp->getWornAttachment(inv_item_id))));
+                return (!RlvActions::isRlvEnabled()) || ((isAgentAvatarValid()) && (RlvActions::canEdit(gAgentAvatarp->getWornAttachment(inv_item_id))));
 // [/RLVa:KB]
 //				return true;
             default:
@@ -851,11 +851,11 @@ bool get_is_category_removable(const LLInventoryModel* model, const LLUUID& id)
     }
 
 // [RLVa:KB] - Checked: 2011-03-29 (RLVa-1.3.0g) | Modified: RLVa-1.3.0g
-	if ( ((RlvActions::isRlvEnabled()) && 
-		 (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ANY)) && (!RlvFolderLocks::instance().canRemoveFolder(id))) )
-	{
-		return FALSE;
-	}
+    if ( ((RlvActions::isRlvEnabled()) && 
+         (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ANY)) && (!RlvFolderLocks::instance().canRemoveFolder(id))) )
+    {
+        return FALSE;
+    }
 // [/RLVa:KB]
 
     if (!isAgentAvatarValid()) return false;
@@ -956,10 +956,10 @@ bool get_is_category_renameable(const LLInventoryModel* model, const LLUUID& id)
     }
 
 // [RLVa:KB] - Checked: 2011-03-29 (RLVa-1.3.0g) | Modified: RLVa-1.3.0g
-	if ( (RlvActions::isRlvEnabled()) && (model == &gInventory) && (!RlvFolderLocks::instance().canRenameFolder(id)) )
-	{
-		return FALSE;
-	}
+    if ( (RlvActions::isRlvEnabled()) && (model == &gInventory) && (!RlvFolderLocks::instance().canRenameFolder(id)) )
+    {
+        return FALSE;
+    }
 // [/RLVa:KB]
 
     LLViewerInventoryCategory* cat = model->getCategory(id);

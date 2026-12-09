@@ -1133,12 +1133,12 @@ LLToast* LLScreenChannel::getToastByNotificationID(LLUUID id)
 //		return NULL;
 // [SL:KB] - Patch: UI-Notifications | Checked: 2011-04-11 (Catznip-2.5.0a) | Modified: Catznip-2.5.0a
     if (it == mStoredToastList.end())
-	{
-		// If we can't find it among the stored toasts then widen it to "all visible toasts"
-		it = find(mToastList.begin(), mToastList.end(), id);
-		if (it == mToastList.end())
+    {
+        // If we can't find it among the stored toasts then widen it to "all visible toasts"
+        it = find(mToastList.begin(), mToastList.end(), id);
+        if (it == mToastList.end())
         return NULL;
-	}
+    }
 // [/SL:KB]
 
     return it->getToast();

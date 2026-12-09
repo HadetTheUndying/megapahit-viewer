@@ -719,10 +719,6 @@ public:
     void onWearableAssetFetch(LLViewerWearable *wearable);
     void onAllComplete();
 
-// [SL:KB] - Patch: Appearance-COFCorruption | Checked: 2010-04-14 (Catznip-2.0)
-	bool pollStopped();
-// [/SL:KB]
-
     typedef std::list<LLFoundData> found_list_t;
     found_list_t& getFoundList();
     void eraseTypeToLink(LLWearableType::EType type);
@@ -962,11 +958,6 @@ bool LLWearableHoldingPattern::pollFetchCompletion()
         // If we were signalled to stop then we shouldn't do anything else except poll for when it's safe to delete ourselves
         doOnIdleRepeating(boost::bind(&LLWearableHoldingPattern::pollStopped, this));
         return true;
-// [SL:KB] - Patch: Appearance-COFCorruption | Checked: 2010-04-14 (Catznip-2.0)
-		// If we were signalled to stop then we shouldn't do anything else except poll for when it's safe to delete ourselves
-		doOnIdleRepeating(boost::bind(&LLWearableHoldingPattern::pollStopped, this));
-		return true;
-// [/SL:KB]
     }
 
     bool completed = isFetchCompleted();
@@ -1041,10 +1032,6 @@ void recovered_item_cb(const LLUUID& item_id, LLWearableType::EType type, LLView
 
         // If we were signalled to stop then we shouldn't do anything else except poll for when it's safe to delete ourselves
         return;
-// [SL:KB] - Patch: Appearance-COFCorruption | Checked: 2010-04-14 (Catznip-2.0)
-		// If we were signalled to stop then we shouldn't do anything else except poll for when it's safe to delete ourselves
-		return;
-// [/SL:KB]
     }
 
     LL_DEBUGS("Avatar") << self_av_string() << "Recovered item for type " << type << LL_ENDL;
@@ -1105,7 +1092,6 @@ bool LLWearableHoldingPattern::pollStopped()
     }
     return false;
 }
-// [/SL:KB]
 
 bool LLWearableHoldingPattern::pollMissingWearables()
 {
@@ -1117,11 +1103,6 @@ bool LLWearableHoldingPattern::pollMissingWearables()
         // If we were signalled to stop then we shouldn't do anything else except poll for when it's safe to delete ourselves
         doOnIdleRepeating(boost::bind(&LLWearableHoldingPattern::pollStopped, this));
         return true;
-// [SL:KB] - Patch: Appearance-COFCorruption | Checked: 2010-04-14 (Catznip-2.0)
-		// If we were signalled to stop then we shouldn't do anything else except poll for when it's safe to delete ourselves
-		doOnIdleRepeating(boost::bind(&LLWearableHoldingPattern::pollStopped, this));
-		return true;
-// [/SL:KB]
     }
 
     bool timed_out = isTimedOut();
@@ -1369,19 +1350,19 @@ const std::string LLAppearanceMgr::sExpectedTextureName = "OutfitPreview";
 // [SL:KB] - Patch: Appearance-WearableDuplicateAssets | Checked: 2015-06-30 (Catznip-3.7)
 static void removeDuplicateWearableItemsByAssetID(LLInventoryModel::item_array_t& items)
 {
-	std::set<LLUUID> idsAsset;
-	items.erase(std::remove_if(items.begin(), items.end(), 
-		[&idsAsset](const LLViewerInventoryItem* pItem)
-		{
-			if (pItem->isWearableType())
-			{
-				const LLUUID& idAsset = pItem->getAssetUUID();
-				if ( (idAsset.notNull()) &&  (idsAsset.end() != idsAsset.find(idAsset)) )
-					return true;
-				idsAsset.insert(idAsset);
-			}
-			return false;
-		}), items.end());
+    std::set<LLUUID> idsAsset;
+    items.erase(std::remove_if(items.begin(), items.end(), 
+        [&idsAsset](const LLViewerInventoryItem* pItem)
+        {
+            if (pItem->isWearableType())
+            {
+                const LLUUID& idAsset = pItem->getAssetUUID();
+                if ( (idAsset.notNull()) &&  (idsAsset.end() != idsAsset.find(idAsset)) )
+                    return true;
+                idsAsset.insert(idAsset);
+            }
+            return false;
+        }), items.end());
 }
 // [/SL:KB]
 
@@ -1571,10 +1552,10 @@ void LLAppearanceMgr::wearItemsOnAvatar(const uuid_vec_t& item_ids_to_wear,
         }
 
 // [RLVa:KB] - Checked: 2013-02-12 (RLVa-1.4.8)
-		if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanWearItem(item_to_wear, (replace) ? RLV_WEAR_REPLACE : RLV_WEAR_ADD)) )
-		{
-			continue;
-		}
+        if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanWearItem(item_to_wear, (replace) ? RLV_WEAR_REPLACE : RLV_WEAR_ADD)) )
+        {
+            continue;
+        }
 // [/RLVa:KB]
 
         switch (item_to_wear->getType())
@@ -1595,7 +1576,7 @@ void LLAppearanceMgr::wearItemsOnAvatar(const uuid_vec_t& item_ids_to_wear,
                         LLUUID item_id = gAgentWearables.getWearableItemID(item_to_wear->getWearableType(),
                                                                            wearable_count-1);
 // [SL:KB] - Patch: Appearance-AISFilter | Checked: 2015-05-02 (Catznip-3.7)
-						removeCOFItemLinks(item_id, NULL, true);
+                        removeCOFItemLinks(item_id, NULL, true);
 // [/SL:KB]
 //						removeCOFItemLinks(item_id, cb);
                     }
@@ -2010,10 +1991,10 @@ bool LLAppearanceMgr::getCanRemoveFromCOF(const LLUUID& outfit_cat_id)
         return false;
     }
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	if ( (RlvActions::isRlvEnabled()) && (RlvFolderLocks::instance().isLockedFolder(outfit_cat_id, RLV_LOCK_REMOVE)) )
-	{
-		return false;
-	}
+    if ( (RlvActions::isRlvEnabled()) && (RlvFolderLocks::instance().isLockedFolder(outfit_cat_id, RLV_LOCK_REMOVE)) )
+    {
+        return false;
+    }
 // [/RLVa:KB]
 
     LLInventoryModel::cat_array_t cats;
@@ -2036,10 +2017,10 @@ bool LLAppearanceMgr::getCanAddToCOF(const LLUUID& outfit_cat_id)
     }
 
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	if ( (RlvActions::isRlvEnabled()) && (RlvFolderLocks::instance().isLockedFolder(outfit_cat_id, RLV_LOCK_ADD)) )
-	{
-		return false;
-	}
+    if ( (RlvActions::isRlvEnabled()) && (RlvFolderLocks::instance().isLockedFolder(outfit_cat_id, RLV_LOCK_ADD)) )
+    {
+        return false;
+    }
 // [/RLVa:KB]
 
     LLInventoryModel::cat_array_t cats;
@@ -2063,11 +2044,11 @@ bool LLAppearanceMgr::getCanReplaceCOF(const LLUUID& outfit_cat_id)
     }
 
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	// Block "Replace Current Outfit" if the user can't wear the new folder
-	if ( (RlvActions::isRlvEnabled()) && (RlvFolderLocks::instance().isLockedFolder(outfit_cat_id, RLV_LOCK_ADD)) )
-	{
-		return false;
-	}
+    // Block "Replace Current Outfit" if the user can't wear the new folder
+    if ( (RlvActions::isRlvEnabled()) && (RlvFolderLocks::instance().isLockedFolder(outfit_cat_id, RLV_LOCK_ADD)) )
+    {
+        return false;
+    }
 // [/RLVa:KB]
 
     // Check whether it's the base outfit.
@@ -2197,7 +2178,7 @@ void LLAppearanceMgr::filterWearableItems(
                 continue;
 //            S32 start_index = llmax(0,size-max_per_type);
 // [SL:KB] - Patch: Appearance-Misc | Checked: 2010-05-11 (Catznip-2.0)
-			S32 start_index = llmax(0, size - ((LLWearableType::instance().getAllowMultiwear((LLWearableType::EType)i)) ? max_per_type : 1));
+            S32 start_index = llmax(0, size - ((LLWearableType::instance().getAllowMultiwear((LLWearableType::EType)i)) ? max_per_type : 1));
 // [/SL:KB[
             for (S32 j = start_index; j<size; j++)
             {
@@ -2219,19 +2200,19 @@ void LLAppearanceMgr::updateCOF(const LLUUID& category, bool append)
     }
     LL_INFOS("Avatar") << self_av_string() << "starting, cat '" << (pcat ? pcat->getName() : "[UNKNOWN]") << "'" << LL_ENDL;
 
-	LLInventoryModel::item_array_t body_items_new, wear_items_new, obj_items_new, gest_items_new;
-	getDescendentsOfAssetType(category, body_items_new, LLAssetType::AT_BODYPART);
-	getDescendentsOfAssetType(category, wear_items_new, LLAssetType::AT_CLOTHING);
-	getDescendentsOfAssetType(category, obj_items_new, LLAssetType::AT_OBJECT);
-	getDescendentsOfAssetType(category, gest_items_new, LLAssetType::AT_GESTURE);
-	updateCOF(body_items_new, wear_items_new, obj_items_new, gest_items_new, append, category);
+    LLInventoryModel::item_array_t body_items_new, wear_items_new, obj_items_new, gest_items_new;
+    getDescendentsOfAssetType(category, body_items_new, LLAssetType::AT_BODYPART);
+    getDescendentsOfAssetType(category, wear_items_new, LLAssetType::AT_CLOTHING);
+    getDescendentsOfAssetType(category, obj_items_new, LLAssetType::AT_OBJECT);
+    getDescendentsOfAssetType(category, gest_items_new, LLAssetType::AT_GESTURE);
+    updateCOF(body_items_new, wear_items_new, obj_items_new, gest_items_new, append, category);
 }
 
 void LLAppearanceMgr::updateCOF(LLInventoryModel::item_array_t& body_items_new, 
-								LLInventoryModel::item_array_t& wear_items_new, 
-								LLInventoryModel::item_array_t& obj_items_new,
-								LLInventoryModel::item_array_t& gest_items_new,
-								bool append /*=false*/, const LLUUID& idOutfit /*=LLUUID::null*/, LLPointer<LLInventoryCallback> link_waiter /*= NULL*/)
+                                LLInventoryModel::item_array_t& wear_items_new, 
+                                LLInventoryModel::item_array_t& obj_items_new,
+                                LLInventoryModel::item_array_t& gest_items_new,
+                                bool append /*=false*/, const LLUUID& idOutfit /*=LLUUID::null*/, LLPointer<LLInventoryCallback> link_waiter /*= NULL*/)
 // [/RLVa:KB]
 {
 //	LLViewerInventoryCategory *pcat = gInventory.getCategory(category);
@@ -2242,7 +2223,7 @@ void LLAppearanceMgr::updateCOF(LLInventoryModel::item_array_t& body_items_new,
 //	}
 //	LL_INFOS("Avatar") << self_av_string() << "starting, cat '" << (pcat ? pcat->getName() : "[UNKNOWN]") << "'" << LL_ENDL;
 // [RLVa:KB] - Checked: 2010-03-26 (RLVa-1.2.0)
-	LL_INFOS("Avatar") << "starting" << LL_ENDL;
+    LL_INFOS("Avatar") << "starting" << LL_ENDL;
 // [/RLVa:KB]
 
     const LLUUID cof = getCOF();
@@ -2264,86 +2245,86 @@ void LLAppearanceMgr::updateCOF(LLInventoryModel::item_array_t& body_items_new,
 
     // Collect and filter descendents to determine new COF contents.
 
-	//
-	// - Body parts: always include COF contents as a fallback in case any required parts are missing.
-	//
+    //
+    // - Body parts: always include COF contents as a fallback in case any required parts are missing.
+    //
     // Preserve body parts from COF if appending.
     LLInventoryModel::item_array_t body_items;
     getDescendentsOfAssetType(cof, body_items, LLAssetType::AT_BODYPART);
 //	getDescendentsOfAssetType(category, body_items, LLAssetType::AT_BODYPART);
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	// Filter out any new body parts that can't be worn before adding them
-	if ( (RlvActions::isRlvEnabled()) && ((gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ADD))) )
-		body_items_new.erase(std::remove_if(body_items_new.begin(), body_items_new.end(), RlvPredCanNotWearItem(RLV_WEAR_REPLACE)), body_items_new.end());
-	body_items.insert(body_items.end(), body_items_new.begin(), body_items_new.end());
+    // Filter out any new body parts that can't be worn before adding them
+    if ( (RlvActions::isRlvEnabled()) && ((gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ADD))) )
+        body_items_new.erase(std::remove_if(body_items_new.begin(), body_items_new.end(), RlvPredCanNotWearItem(RLV_WEAR_REPLACE)), body_items_new.end());
+    body_items.insert(body_items.end(), body_items_new.begin(), body_items_new.end());
 // [/RLVa:KB]
-	// NOTE-RLVa: we don't actually want to favour COF body parts over the folder's body parts (if only because it breaks force wear)
+    // NOTE-RLVa: we don't actually want to favour COF body parts over the folder's body parts (if only because it breaks force wear)
 //	if (append)
 //		reverse(body_items.begin(), body_items.end());
     // Reduce body items to max of one per type.
     removeDuplicateItems(body_items);
     filterWearableItems(body_items, 1, 0);
 
-	//
+    //
     // - Wearables: include COF contents only if appending.
-	//
+    //
     LLInventoryModel::item_array_t wear_items;
     if (append)
         getDescendentsOfAssetType(cof, wear_items, LLAssetType::AT_CLOTHING);
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	else if ( (RlvActions::isRlvEnabled()) && ((gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_REMOVE))) )
-	{
-		// Make sure that all currently locked clothing layers remain in COF when replacing
-		getDescendentsOfAssetType(cof, wear_items, LLAssetType::AT_CLOTHING);
-		wear_items.erase(std::remove_if(wear_items.begin(), wear_items.end(), RlvPredCanRemoveItem()), wear_items.end());
-	}
+    else if ( (RlvActions::isRlvEnabled()) && ((gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_REMOVE))) )
+    {
+        // Make sure that all currently locked clothing layers remain in COF when replacing
+        getDescendentsOfAssetType(cof, wear_items, LLAssetType::AT_CLOTHING);
+        wear_items.erase(std::remove_if(wear_items.begin(), wear_items.end(), RlvPredCanRemoveItem()), wear_items.end());
+    }
 // [/RLVa:KB]
 //	getDescendentsOfAssetType(category, wear_items, LLAssetType::AT_CLOTHING);
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	// Filter out any new wearables that can't be worn before adding them
-	if ( (RlvActions::isRlvEnabled()) && ((gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ADD))) )
-		wear_items_new.erase(std::remove_if(wear_items_new.begin(), wear_items_new.end(), RlvPredCanNotWearItem(RLV_WEAR)), wear_items_new.end());
-	wear_items.insert(wear_items.end(), wear_items_new.begin(), wear_items_new.end());
+    // Filter out any new wearables that can't be worn before adding them
+    if ( (RlvActions::isRlvEnabled()) && ((gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ADD))) )
+        wear_items_new.erase(std::remove_if(wear_items_new.begin(), wear_items_new.end(), RlvPredCanNotWearItem(RLV_WEAR)), wear_items_new.end());
+    wear_items.insert(wear_items.end(), wear_items_new.begin(), wear_items_new.end());
 // [/RLVa:KB]
     // Reduce wearables to max of one per type.
     removeDuplicateItems(wear_items);
 // [SL:KB] - Patch: Appearance-WearableDuplicateAssets | Checked: 2011-07-24 (Catznip-2.6.0e) | Added: Catznip-2.6.0e
-	removeDuplicateWearableItemsByAssetID(wear_items);
+    removeDuplicateWearableItemsByAssetID(wear_items);
 // [/SL:KB]
     filterWearableItems(wear_items, 0, LLAgentWearables::MAX_CLOTHING_LAYERS);
 
-	//
+    //
     // - Attachments: include COF contents only if appending.
-	//
+    //
     LLInventoryModel::item_array_t obj_items;
     if (append)
         getDescendentsOfAssetType(cof, obj_items, LLAssetType::AT_OBJECT);
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	else if ( (RlvActions::isRlvEnabled()) && ((gRlvAttachmentLocks.hasLockedAttachmentPoint(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_REMOVE))) )
-	{
-		// Make sure that all currently locked attachments remain in COF when replacing
-		getDescendentsOfAssetType(cof, obj_items, LLAssetType::AT_OBJECT);
-		obj_items.erase(std::remove_if(obj_items.begin(), obj_items.end(), RlvPredCanRemoveItem()), obj_items.end());
-	}
+    else if ( (RlvActions::isRlvEnabled()) && ((gRlvAttachmentLocks.hasLockedAttachmentPoint(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_REMOVE))) )
+    {
+        // Make sure that all currently locked attachments remain in COF when replacing
+        getDescendentsOfAssetType(cof, obj_items, LLAssetType::AT_OBJECT);
+        obj_items.erase(std::remove_if(obj_items.begin(), obj_items.end(), RlvPredCanRemoveItem()), obj_items.end());
+    }
 // [/RLVa:KB]
 //	getDescendentsOfAssetType(category, obj_items, LLAssetType::AT_OBJECT);
 // [RLVa:KB] - Checked: RLVa-2.0.3
-	// Filter out any new attachments that can't be worn before adding them
-	if ( (RlvActions::isRlvEnabled()) && ((gRlvAttachmentLocks.hasLockedAttachmentPoint(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ADD))) )
-		obj_items_new.erase(std::remove_if(obj_items_new.begin(), obj_items_new.end(), RlvPredCanNotWearItem(RLV_WEAR)), obj_items_new.end());
-	obj_items.insert(obj_items.end(), obj_items_new.begin(), obj_items_new.end());
+    // Filter out any new attachments that can't be worn before adding them
+    if ( (RlvActions::isRlvEnabled()) && ((gRlvAttachmentLocks.hasLockedAttachmentPoint(RLV_LOCK_ANY)) || (RlvFolderLocks::instance().hasLockedFolder(RLV_LOCK_ADD))) )
+        obj_items_new.erase(std::remove_if(obj_items_new.begin(), obj_items_new.end(), RlvPredCanNotWearItem(RLV_WEAR)), obj_items_new.end());
+    obj_items.insert(obj_items.end(), obj_items_new.begin(), obj_items_new.end());
 // [/RLVa:KB]
     removeDuplicateItems(obj_items);
 
-	//
+    //
     // - Gestures: include COF contents only if appending.
-	//
+    //
     LLInventoryModel::item_array_t gest_items;
     if (append)
         getDescendentsOfAssetType(cof, gest_items, LLAssetType::AT_GESTURE);
 //	getDescendentsOfAssetType(category, gest_items, LLAssetType::AT_GESTURE);
 // [RLVa:KB] - Checked: 2010-03-05 (RLVa-1.2.0)
-	gest_items.insert(gest_items.end(), gest_items_new.begin(), gest_items_new.end());
+    gest_items.insert(gest_items.end(), gest_items_new.begin(), gest_items_new.end());
 // [/RLVa:KB]
     removeDuplicateItems(gest_items);
 
@@ -2362,8 +2343,8 @@ void LLAppearanceMgr::updateCOF(LLInventoryModel::item_array_t& body_items_new,
     // link_waiter enforce flags are false because we've already fixed everything up in updateCOF().
 //	LLPointer<LLInventoryCallback> link_waiter = new LLUpdateAppearanceOnDestroy(false,false);
 // [RLVa:KB] Checked: 2015-05-05 (RLVa-1.4.12)
-	if (!link_waiter)
-		link_waiter = new LLUpdateAppearanceOnDestroy(false, false);
+    if (!link_waiter)
+        link_waiter = new LLUpdateAppearanceOnDestroy(false, false);
 // [/RLVa:KB]
     LLSD contents = LLSD::emptyArray();
 
@@ -2395,8 +2376,8 @@ void LLAppearanceMgr::updateCOF(LLInventoryModel::item_array_t& body_items_new,
 //	const LLUUID& base_id = append ? getBaseOutfitUUID() : category;
 //	LLViewerInventoryCategory *base_cat = gInventory.getCategory(base_id);
 // [RLVa:KB] - Checked: 2014-11-02 (RLVa-1.4.11)
-	const LLUUID& base_id = (append) ? getBaseOutfitUUID() : idOutfit;
-	LLViewerInventoryCategory* base_cat = (base_id.notNull()) ? gInventory.getCategory(base_id) : NULL;
+    const LLUUID& base_id = (append) ? getBaseOutfitUUID() : idOutfit;
+    LLViewerInventoryCategory* base_cat = (base_id.notNull()) ? gInventory.getCategory(base_id) : NULL;
 // [/RLVa:KB]
     if (base_cat && (base_cat->getPreferredType() == LLFolderType::FT_OUTFIT))
     {
@@ -2450,12 +2431,12 @@ void LLAppearanceMgr::updateAgentWearables(LLWearableHoldingPattern* holder)
     std::vector< LLViewerWearable* > wearables;
     wearables.reserve(32);
 // [RLVa:KB] - Checked: 2011-03-31 (RLVa-1.3.0)
-	uuid_vec_t idsCurrent; LLInventoryModel::item_array_t itemsNew;
-	if (rlv_handler_t::isEnabled())
-	{
-		// Collect the item UUIDs of all currently worn wearables
-		gAgentWearables.getWearableItemIDs(idsCurrent);
-	}
+    uuid_vec_t idsCurrent; LLInventoryModel::item_array_t itemsNew;
+    if (rlv_handler_t::isEnabled())
+    {
+        // Collect the item UUIDs of all currently worn wearables
+        gAgentWearables.getWearableItemIDs(idsCurrent);
+    }
 // [/RLVa:KB]
 
     // For each wearable type, find the wearables of that type.
@@ -2472,36 +2453,36 @@ void LLAppearanceMgr::updateAgentWearables(LLWearableHoldingPattern* holder)
                 if( item && (item->getAssetUUID() == wearable->getAssetID()) )
                 {
 // [RLVa:KB] - Checked: 2010-03-19 (RLVa-1.2.0)
-					// TODO-RLVa: [RLVa-1.2.1] This is fall-back code so if we don't ever trigger this code it can just be removed
-					//   -> one way to trigger the assertion:
-					//			1) "Replace Outfit" on a folder with clothing and an attachment that goes @addoutfit=n
-					//			2) updateCOF will add/link the items into COF => no @addoutfit=n present yet => allowed
-					//			3) llOwnerSay("@addoutfit=n") executes
-					//			4) code below runs => @addoutfit=n conflicts with adding new wearables
-					//     => if it's left as-is then the wearables won't get worn (but remain in COF which causes issues of its own)
-					//     => if it's changed to debug-only then we make tge assumption that anything that makes it into COF is always OK
+                    // TODO-RLVa: [RLVa-1.2.1] This is fall-back code so if we don't ever trigger this code it can just be removed
+                    //   -> one way to trigger the assertion:
+                    //			1) "Replace Outfit" on a folder with clothing and an attachment that goes @addoutfit=n
+                    //			2) updateCOF will add/link the items into COF => no @addoutfit=n present yet => allowed
+                    //			3) llOwnerSay("@addoutfit=n") executes
+                    //			4) code below runs => @addoutfit=n conflicts with adding new wearables
+                    //     => if it's left as-is then the wearables won't get worn (but remain in COF which causes issues of its own)
+                    //     => if it's changed to debug-only then we make tge assumption that anything that makes it into COF is always OK
 #ifdef RLV_DEBUG
-					// NOTE: make sure we don't accidentally block setting the initial wearables
-					if ( (rlv_handler_t::isEnabled()) && (RLV_WEAR_LOCKED == gRlvWearableLocks.canWear(wearable->getType())) &&
-						 (!gAgentWearables.getWearableFromItemID(item->getUUID())) && (gAgentWearables.areWearablesLoaded()) )
-					{
-						RLV_VERIFY(RLV_WEAR_LOCKED == gRlvWearableLocks.canWear(wearable->getType()));
-						continue;
-					}
+                    // NOTE: make sure we don't accidentally block setting the initial wearables
+                    if ( (rlv_handler_t::isEnabled()) && (RLV_WEAR_LOCKED == gRlvWearableLocks.canWear(wearable->getType())) &&
+                         (!gAgentWearables.getWearableFromItemID(item->getUUID())) && (gAgentWearables.areWearablesLoaded()) )
+                    {
+                        RLV_VERIFY(RLV_WEAR_LOCKED == gRlvWearableLocks.canWear(wearable->getType()));
+                        continue;
+                    }
 #endif // RLV_DEBUG
 // [/RLVa:KB]
                     items.push_back(item);
                     wearables.push_back(wearable);
 // [RLVa:KB] - Checked: 2011-03-31 (RLVa-1.3.0)
-					if ( (rlv_handler_t::isEnabled()) && (gAgentWearables.areInitalWearablesLoaded()) )
-					{
-						// Remove the wearable from current item UUIDs if currently worn and requested, otherwise mark it as a new item
-						uuid_vec_t::iterator itItemID = std::find(idsCurrent.begin(), idsCurrent.end(), item->getUUID());
-						if (idsCurrent.end() != itItemID)
-							idsCurrent.erase(itItemID);
-						else
-							itemsNew.push_back(item);
-					}
+                    if ( (rlv_handler_t::isEnabled()) && (gAgentWearables.areInitalWearablesLoaded()) )
+                    {
+                        // Remove the wearable from current item UUIDs if currently worn and requested, otherwise mark it as a new item
+                        uuid_vec_t::iterator itItemID = std::find(idsCurrent.begin(), idsCurrent.end(), item->getUUID());
+                        if (idsCurrent.end() != itItemID)
+                            idsCurrent.erase(itItemID);
+                        else
+                            itemsNew.push_back(item);
+                    }
 // [/RLVa:KB]
                 }
             }
@@ -2509,20 +2490,20 @@ void LLAppearanceMgr::updateAgentWearables(LLWearableHoldingPattern* holder)
     }
 
 // [RLVa:KB] - Checked: 2011-03-31 (RLVa-1.3.0)
-	if ( (rlv_handler_t::isEnabled()) && (gAgentWearables.areInitalWearablesLoaded()) )
-	{
-		// We need to report removals before additions or scripts will get confused
-		for (uuid_vec_t::const_iterator itItemID = idsCurrent.begin(); itItemID != idsCurrent.end(); ++itItemID)
-		{
-			const LLWearable* pWearable = gAgentWearables.getWearableFromItemID(*itItemID);
-			if (pWearable)
-				RlvBehaviourNotifyHandler::onTakeOff(pWearable->getType(), true);
-		}
-		for (S32 idxItem = 0, cntItem = itemsNew.size(); idxItem < cntItem; idxItem++)
-		{
-			RlvBehaviourNotifyHandler::onWear(itemsNew.at(idxItem)->getWearableType(), true);
-		}
-	}
+    if ( (rlv_handler_t::isEnabled()) && (gAgentWearables.areInitalWearablesLoaded()) )
+    {
+        // We need to report removals before additions or scripts will get confused
+        for (uuid_vec_t::const_iterator itItemID = idsCurrent.begin(); itItemID != idsCurrent.end(); ++itItemID)
+        {
+            const LLWearable* pWearable = gAgentWearables.getWearableFromItemID(*itItemID);
+            if (pWearable)
+                RlvBehaviourNotifyHandler::onTakeOff(pWearable->getType(), true);
+        }
+        for (S32 idxItem = 0, cntItem = itemsNew.size(); idxItem < cntItem; idxItem++)
+        {
+            RlvBehaviourNotifyHandler::onWear(itemsNew.at(idxItem)->getWearableType(), true);
+        }
+    }
 // [/RLVa:KB]
 
     if(wearables.size() > 0)
@@ -2741,18 +2722,14 @@ void LLAppearanceMgr::updateAppearanceFromCOF(bool enforce_item_restrictions,
     {
         //checking integrity of the COF in terms of ordering of wearables,
         //checking and updating links' descriptions of wearables in the COF (before analyzed for "dirty" state)
-// [SL:KB] - Patch: Appearance-AISFilter | Checked: 2015-03-01 (Catznip-3.7)
-		// Ordering information is pre-applied locally so no reason to reason to wait on the inventory backend
-		updateClothingOrderingInfo(LLUUID::null);
-// [/SL:KB]
 
-//		// As with enforce_item_restrictions handling above, we want
-//		// to wait for the update callbacks, then (finally!) call
-//		// updateAppearanceFromCOF() with no additional COF munging needed.
-//		LLPointer<LLInventoryCallback> cb(
-//			new LLUpdateAppearanceOnDestroy(false, false, post_update_func));
-//		updateClothingOrderingInfo(LLUUID::null, cb);
-//		return;
+        // As with enforce_item_restrictions handling above, we want
+        // to wait for the update callbacks, then (finally!) call
+        // updateAppearanceFromCOF() with no additional COF munging needed.
+        LLPointer<LLInventoryCallback> cb(
+            new LLUpdateAppearanceOnDestroy(false, false, post_update_func));
+        updateClothingOrderingInfo(LLUUID::null, cb);
+        return;
     }
 
     if (!validateClothingOrderingInfo())
@@ -2813,16 +2790,9 @@ void LLAppearanceMgr::updateAppearanceFromCOF(bool enforce_item_restrictions,
     removeDuplicateItems(obj_items);
     removeDuplicateItems(gest_items);
     filterWearableItems(wear_items, 0, LLAgentWearables::MAX_CLOTHING_LAYERS, true);
-// [SL:KB] - Patch: Apperance-Misc | Checked: 2010-11-24 (Catznip-2.4)
-	// Since we're following folder links we might have picked up new duplicates, or exceeded MAX_CLOTHING_LAYERS
-	removeDuplicateItems(wear_items);
-	removeDuplicateItems(obj_items);
-	removeDuplicateItems(gest_items);
-	filterWearableItems(wear_items, LLAgentWearables::MAX_CLOTHING_LAYERS, LLAgentWearables::MAX_CLOTHING_LAYERS);
-// [/SL:KB]
 // [SL:KB] - Patch: Appearance-WearableDuplicateAssets | Checked: 2011-07-24 (Catznip-2.6.0e) | Added: Catznip-2.6.0e
-	// Wearing two wearables that share the same asset causes some issues
-	removeDuplicateWearableItemsByAssetID(wear_items);
+    // Wearing two wearables that share the same asset causes some issues
+    removeDuplicateWearableItemsByAssetID(wear_items);
 // [/SL:KB]
 
     dumpItemArray(wear_items,"asset_dump: wear_item");
@@ -2905,70 +2875,6 @@ void LLAppearanceMgr::updateAppearanceFromCOF(bool enforce_item_restrictions,
         LL_DEBUGS("Avatar") << self_av_string() << "Adding " << items_to_add.size() << " attachments" << LL_ENDL;
         LLAgentWearables::userAttachMultipleAttachments(items_to_add);
     }
-// [SL:KB] - Patch: Appearance-SyncAttach | Checked: Catznip-2.2
-	// Update attachments to match those requested.
-	if (isAgentAvatarValid())
-	{
-		// Include attachments which should be in COF but don't have their link created yet
-		std::set<LLUUID> pendingAttachments;
-		if (LLAttachmentsMgr::instance().getPendingAttachments(pendingAttachments))
-		{
-			for (const LLUUID& idAttachItem : pendingAttachments)
-			{
-				if ( (!gAgentAvatarp->isWearingAttachment(idAttachItem)) || (isLinkedInCOF(idAttachItem)) )
-				{
-					LLAttachmentsMgr::instance().clearPendingAttachmentLink(idAttachItem);
-					continue;
-				}
-
-				LLViewerInventoryItem* pAttachItem = gInventory.getItem(idAttachItem);
-				if (pAttachItem)
-				{
-					obj_items.push_back(pAttachItem);
-				}
-			}
-		}
-
-		// (Start of LL code from LLWearableHoldingPattern::onAllComplete())
-		LL_DEBUGS("Avatar") << self_av_string() << "Updating " << obj_items.size() << " attachments" << LL_ENDL;
-
-		LLAgentWearables::llvo_vec_t objects_to_remove;
-		LLAgentWearables::llvo_vec_t objects_to_retain;
-		LLInventoryModel::item_array_t items_to_add;
-		LLAgentWearables::findAttachmentsAddRemoveInfo(obj_items, objects_to_remove, objects_to_retain, items_to_add);
-
-		// Here we remove the attachment pos overrides for *all*
-		// attachments, even those that are not being removed. This is
-		// needed to get joint positions all slammed down to their
-		// pre-attachment states.
-		gAgentAvatarp->clearAttachmentOverrides();
-		// (End of LL code)
-
-		// Take off the attachments that will no longer be in the outfit.
-		// (but don't remove attachments until avatar is fully loaded - should reduce random attaching/detaching/reattaching at log-on)
-		if (gAgentAvatarp->isFullyLoaded())
-		{
-			LL_DEBUGS("Avatar") << self_av_string() << "Removing " << objects_to_remove.size() << " attachments" << LL_ENDL;
-			LLAgentWearables::userRemoveMultipleAttachments(objects_to_remove);
-		}
-
-		// (Start of LL code from LLWearableHoldingPattern::onAllComplete())
-		// Restore attachment pos overrides for the attachments that are remaining in the outfit.
-		for (LLAgentWearables::llvo_vec_t::iterator it = objects_to_retain.begin(); it != objects_to_retain.end(); ++it)
-		{
-			LLViewerObject *objectp = *it;
-			if (!objectp->isAnimatedObject())
-			{
-				gAgentAvatarp->addAttachmentOverridesForObject(objectp);
-			}
-		}
-
-		// Add new attachments to match those requested.
-		LL_DEBUGS("Avatar") << self_av_string() << "Adding " << items_to_add.size() << " attachments" << LL_ENDL;
-		LLAgentWearables::userAttachMultipleAttachments(items_to_add);
-		// (End of LL code)
-	}
-// [/SL:KB]
 
     if(!wear_items.size())
     {
@@ -3001,7 +2907,7 @@ void LLAppearanceMgr::updateAppearanceFromCOF(bool enforce_item_restrictions,
         // lost&found).
         U32 skip_type = gSavedSettings.getU32("ForceAssetFail");
 // [RLVa:KB] - Checked: 2010-12-11 (RLVa-1.2.2)
-		U32 missing_type = gSavedSettings.getU32("ForceMissingType");
+        U32 missing_type = gSavedSettings.getU32("ForceMissingType");
 // [/RLVa:KB]
 
         if (item && item->getIsLinkType() && linked_item)
@@ -3015,22 +2921,22 @@ void LLAppearanceMgr::updateAppearanceFromCOF(bool enforce_item_restrictions,
 
 // [RLVa:KB] - Checked: 2010-12-15 (RLVa-1.2.2)
 #ifdef LL_RELEASE_FOR_DOWNLOAD
-			// Don't allow forcing an invalid wearable if the initial wearables aren't set yet, or if any wearable type is currently locked
-			if ( (!rlv_handler_t::isEnabled()) || 
-				 ((gAgentWearables.areInitalWearablesLoaded()) && (!gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_REMOVE))) )
+            // Don't allow forcing an invalid wearable if the initial wearables aren't set yet, or if any wearable type is currently locked
+            if ( (!rlv_handler_t::isEnabled()) || 
+                 ((gAgentWearables.areInitalWearablesLoaded()) && (!gRlvWearableLocks.hasLockedWearableType(RLV_LOCK_REMOVE))) )
 #endif // LL_RELEASE_FOR_DOWNLOAD
-			{
-				if (missing_type != LLWearableType::WT_INVALID && missing_type == found.mWearableType)
-				{
-					continue;
-				}
+            {
+                if (missing_type != LLWearableType::WT_INVALID && missing_type == found.mWearableType)
+                {
+                    continue;
+                }
 // [/RLVa:KB]
             if (skip_type != LLWearableType::WT_INVALID && skip_type == found.mWearableType)
             {
                 found.mAssetID.generate(); // Replace with new UUID, guaranteed not to exist in DB
             }
 // [RLVa:KB] - Checked: 2010-12-15 (RLVa-1.2.2)
-			}
+            }
 // [/RLVa:KB]
             //pushing back, not front, to preserve order of wearables for LLAgentWearables
             holder->getFoundList().push_back(found);
@@ -3434,11 +3340,11 @@ void LLAppearanceMgr::addCOFItemLink(const LLInventoryItem *item,
                 remove_inventory_item(inv_item->getUUID(), cb);
             }
 // [SL:KB] - Patch: Appearance-WearableDuplicateAssets | Checked: 2011-07-24 (Catznip-2.6.0e) | Added: Catznip-2.6.0e
-			else if ( (vitem->getWearableType() == wearable_type) && (vitem->getAssetUUID() == inv_item->getAssetUUID()) )
-			{
-				// Only allow one wearable per unique asset
-				linked_already = true;
-			}
+            else if ( (vitem->getWearableType() == wearable_type) && (vitem->getAssetUUID() == inv_item->getAssetUUID()) )
+            {
+                // Only allow one wearable per unique asset
+                linked_already = true;
+            }
 // [/SL:KB]
         }
     }
@@ -3570,19 +3476,19 @@ void LLAppearanceMgr::removeCOFItemLinks(const LLUUID& item_id, LLPointer<LLInve
                                   LLInventoryModel::EXCLUDE_TRASH);
     for (S32 i=0; i<item_array.size(); i++)
     {
-		const LLViewerInventoryItem* item = item_array.at(i).get();
+        const LLViewerInventoryItem* item = item_array.at(i).get();
         if (item->getIsLinkType() && item->getLinkedUUID() == item_id)
         {
 // [RLVa:KB] - Checked: 2013-02-12 (RLVa-1.4.8)
-			if (rlv_handler_t::isEnabled())
-			{
-				RLV_ASSERT(rlvPredCanRemoveItem(item));
-			}
+            if (rlv_handler_t::isEnabled())
+            {
+                RLV_ASSERT(rlvPredCanRemoveItem(item));
+            }
 // [/RLVa:KB]
 
-//			if (item->getType() == LLAssetType::AT_OBJECT)
 // [RLVa:KB] - Checked: 2013-02-12 (RLVa-1.4.8)
-			if (immediate_delete)
+            // Megapahit: keep LL's immediate delete for attachment links; Catznip's flag adds to it
+            if ( (immediate_delete) || (item->getType() == LLAssetType::AT_OBJECT) )
 // [/RLVa:KB]
             {
                 // Immediate delete
@@ -3615,10 +3521,10 @@ void LLAppearanceMgr::removeCOFLinksOfType(LLWearableType::EType type, LLPointer
         if (item->getIsLinkType()) // we must operate on links only
         {
 // [RLVa:KB] - Checked: 2013-02-12 (RLVa-1.4.8)
-			if (rlv_handler_t::isEnabled())
-			{
-				RLV_ASSERT(rlvPredCanRemoveItem(item));
-			}
+            if (rlv_handler_t::isEnabled())
+            {
+                RLV_ASSERT(rlvPredCanRemoveItem(item));
+            }
 // [/RLVa:KB]
             remove_inventory_item(item->getUUID(), cb);
         }
@@ -4565,10 +4471,10 @@ void LLAppearanceMgr::removeItemsFromAvatar(const uuid_vec_t& ids_to_remove, LLP
         const LLUUID& id_to_remove = *it;
         const LLUUID linked_item_id = gInventory.getLinkedItemID(id_to_remove);
 
-		if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanRemoveItem(linked_item_id)) )
-		{
-			continue;
-		}
+        if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanRemoveItem(linked_item_id)) )
+        {
+            continue;
+        }
 
         LLViewerInventoryItem *item = gInventory.getItem(linked_item_id);
         if (item && item->getType() == LLAssetType::AT_OBJECT)

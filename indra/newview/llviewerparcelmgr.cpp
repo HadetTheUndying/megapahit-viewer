@@ -2738,7 +2738,7 @@ boost::signals2::connection LLViewerParcelMgr::setTeleportFailedCallback(telepor
 // [SL:KB] - Patch: Appearance-TeleportAttachKill | Checked: Catznip-4.0
 boost::signals2::connection LLViewerParcelMgr::setTeleportDoneCallback(teleport_done_callback_t cb)
 {
-	return mTeleportDoneSignal.connect(cb);
+    return mTeleportDoneSignal.connect(cb);
 }
 // [/SL:KB]
 
@@ -2799,6 +2799,6 @@ void LLViewerParcelMgr::postTeleportFinished(bool local)
 // [SL:KB] - Patch: Appearance-TeleportAttachKill | Checked: Catznip-4.0
 void LLViewerParcelMgr::onTeleportDone()
 {
-	mTeleportDoneSignal();
+    mTeleportDoneSignal();
 }
 // [/SL:KB]

@@ -292,45 +292,45 @@ bool LLToolPie::handleLeftClickPick()
     if (useClickAction(mask, object, parent))
     {
 // [RLVa:KB] - Checked: RLVa-1.1.0
-		// Blanket block all left-click special actions on objects the user can't interact with
-		if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canInteract(object, mPick.mObjectOffset)) )
-		{
-			return TRUE;
-		}
+        // Blanket block all left-click special actions on objects the user can't interact with
+        if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canInteract(object, mPick.mObjectOffset)) )
+        {
+            return TRUE;
+        }
 // [/RLVa:KB]
 
 // [RLVa:KB] - @buy
-		const std::function<bool(const LLUUID&, U8)> fnRlvCheck = [](const LLUUID& idObj, U8 clickAction) {
-			switch (clickAction)
-			{
-				case CLICK_ACTION_BUY:
-					return RlvActions::canBuyObject(idObj);
-				case CLICK_ACTION_PAY:
-					return RlvActions::canPayObject(idObj);
-				default:
-					return true;
-			}
-		};
+        const std::function<bool(const LLUUID&, U8)> fnRlvCheck = [](const LLUUID& idObj, U8 clickAction) {
+            switch (clickAction)
+            {
+                case CLICK_ACTION_BUY:
+                    return RlvActions::canBuyObject(idObj);
+                case CLICK_ACTION_PAY:
+                    return RlvActions::canPayObject(idObj);
+                default:
+                    return true;
+            }
+        };
 // [/RLVa:KB]
         mClickAction = 0;
         if (object && object->getClickAction())
         {
             mClickAction = object->getClickAction();
 // [RLVa:KB] - @buy
-			if ( (RlvActions::isRlvEnabled()) && (!fnRlvCheck(object->getID(), mClickAction)) )
-			{
-				mClickAction = CLICK_ACTION_NONE;
-			}
+            if ( (RlvActions::isRlvEnabled()) && (!fnRlvCheck(object->getID(), mClickAction)) )
+            {
+                mClickAction = CLICK_ACTION_NONE;
+            }
 // [/RLVa:KB]
         }
         else if (parent && parent->getClickAction())
         {
             mClickAction = parent->getClickAction();
 // [RLVa:KB] - @buy
-			if ((RlvActions::isRlvEnabled()) && (!fnRlvCheck(parent->getID(), mClickAction)))
-			{
-				mClickAction = CLICK_ACTION_NONE;
-			}
+            if ((RlvActions::isRlvEnabled()) && (!fnRlvCheck(parent->getID(), mClickAction)))
+            {
+                mClickAction = CLICK_ACTION_NONE;
+            }
 // [/RLVa:KB]
         }
 
@@ -447,11 +447,11 @@ bool LLToolPie::handleLeftClickPick()
         )
     {
 // [RLVa:KB] - Checked: RLVa-1.1.0
-		// Triggered by left-clicking on a touchable object
-		if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canTouch(object, mPick.mObjectOffset)) )
-		{
-			return LLTool::handleMouseDown(x, y, mask);
-		}
+        // Triggered by left-clicking on a touchable object
+        if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canTouch(object, mPick.mObjectOffset)) )
+        {
+            return LLTool::handleMouseDown(x, y, mask);
+        }
 // [/RLVa:KB]
 
         gGrabTransientTool = this;
@@ -572,9 +572,9 @@ ECursorType LLToolPie::cursorFromObject(LLViewerObject* object)
             if (!node || node->mSaleInfo.isForSale())
             {
 // [RLVa:KB] - @buy
-				cursor = (!object || RlvActions::canBuyObject(parent ? parent->getID() : object->getID()))
-					? UI_CURSOR_TOOLBUY
-					: ((object && object->flagHandleTouch()) || (parent && parent->flagHandleTouch())) ? UI_CURSOR_HAND : UI_CURSOR_ARROW;
+                cursor = (!object || RlvActions::canBuyObject(parent ? parent->getID() : object->getID()))
+                    ? UI_CURSOR_TOOLBUY
+                    : ((object && object->flagHandleTouch()) || (parent && parent->flagHandleTouch())) ? UI_CURSOR_HAND : UI_CURSOR_ARROW;
 // [/RLVa:KB]
 //				cursor = UI_CURSOR_TOOLBUY;
             }
@@ -594,9 +594,9 @@ ECursorType LLToolPie::cursorFromObject(LLViewerObject* object)
                 || (parent && parent->flagTakesMoney()))
             {
 // [RLVa:KB] - @buy
-				cursor = ((object && RlvActions::canPayObject(object->getID())) || (parent && RlvActions::canPayObject(parent->getID())))
-					? UI_CURSOR_TOOLBUY
-					: ((object && object->flagHandleTouch()) || (parent && parent->flagHandleTouch())) ? UI_CURSOR_HAND : UI_CURSOR_ARROW;
+                cursor = ((object && RlvActions::canPayObject(object->getID())) || (parent && RlvActions::canPayObject(parent->getID())))
+                    ? UI_CURSOR_TOOLBUY
+                    : ((object && object->flagHandleTouch()) || (parent && parent->flagHandleTouch())) ? UI_CURSOR_HAND : UI_CURSOR_ARROW;
 // [/RLVa:KB]
 //				cursor = UI_CURSOR_TOOLBUY;
             }
@@ -681,16 +681,16 @@ bool LLToolPie::walkToClickedLocation()
 //    if ((mPick.mPickType == LLPickInfo::PICK_LAND && !mPick.mPosGlobal.isExactlyZero()) ||
 //        (mPick.mObjectID.notNull() && !mPick.mPosGlobal.isExactlyZero()))
 // [RLVa:KB] - Checked: RLVa-2.0.0
-	bool fValidPick = ((mPick.mPickType == LLPickInfo::PICK_LAND && !mPick.mPosGlobal.isExactlyZero()) ||
-		(mPick.mObjectID.notNull() && !mPick.mPosGlobal.isExactlyZero()));
+    bool fValidPick = ((mPick.mPickType == LLPickInfo::PICK_LAND && !mPick.mPosGlobal.isExactlyZero()) ||
+        (mPick.mObjectID.notNull() && !mPick.mPosGlobal.isExactlyZero()));
 
-	if ( (fValidPick) && (RlvActions::isRlvEnabled()) && (!RlvActions::canTeleportToLocal(mPick.mPosGlobal)) )
-	{
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::AutoPilot);
-		fValidPick = false;
-	}
+    if ( (fValidPick) && (RlvActions::isRlvEnabled()) && (!RlvActions::canTeleportToLocal(mPick.mPosGlobal)) )
+    {
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::AutoPilot);
+        fValidPick = false;
+    }
 
-	if (fValidPick)
+    if (fValidPick)
 // [/RLVa:KB]
     {
         gAgentCamera.setFocusOnAvatar(true, true);
@@ -816,12 +816,12 @@ bool LLToolPie::handleHover(S32 x, S32 y, MASK mask)
     LLViewerObject *parent = NULL;
     LLViewerObject *object = mHoverPick.getObject();
 // [RLVa:KB] - Checked: RLVa-1.1.0
-	// Blanket block all left-click special actions on objects the user can't interact with
-	if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canInteract(object, mHoverPick.mObjectOffset)) )
-	{
-		gViewerWindow->setCursor(UI_CURSOR_ARROW);
-		return TRUE;
-	}
+    // Blanket block all left-click special actions on objects the user can't interact with
+    if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canInteract(object, mHoverPick.mObjectOffset)) )
+    {
+        gViewerWindow->setCursor(UI_CURSOR_ARROW);
+        return TRUE;
+    }
 // [/RLVa:KB]
     LLSelectMgr::getInstance()->setHoverObject(object, mHoverPick.mObjectFace);
     if (object)
@@ -867,11 +867,11 @@ bool LLToolPie::handleHover(S32 x, S32 y, MASK mask)
             LL_DEBUGS("UserInput") << "hover handled by LLToolPie (inactive)" << LL_ENDL;
         }
 // [RLVa:KB] - Checked: RLVa-1.1.0
-		else if ( (object) && (RlvActions::isRlvEnabled()) && (!RlvActions::canTouch(object, mHoverPick.mObjectOffset)) )
-		{
-			// Block showing the "grab" or "touch" cursor if we can't touch/grab the object
-			gViewerWindow->setCursor(UI_CURSOR_ARROW);
-		}
+        else if ( (object) && (RlvActions::isRlvEnabled()) && (!RlvActions::canTouch(object, mHoverPick.mObjectOffset)) )
+        {
+            // Block showing the "grab" or "touch" cursor if we can't touch/grab the object
+            gViewerWindow->setCursor(UI_CURSOR_ARROW);
+        }
 // [/RLVa:KB]
         else if ((object && !object->isAvatar() && object->flagUsePhysics())
                  || (parent && !parent->isAvatar() && parent->flagUsePhysics()))
@@ -1169,7 +1169,7 @@ bool LLToolPie::handleTooltipObject( LLViewerObject* hover_object, std::string l
             if (LLAvatarNameCache::get(hover_object->getID(), &av_name))
             {
 // [RLVa:KB] - Checked: RLVa-1.2.2
-				final_name = (RlvActions::canShowName(RlvActions::SNC_DEFAULT, hover_object->getID())) ? av_name.getCompleteName() : RlvStrings::getAnonym(av_name);
+                final_name = (RlvActions::canShowName(RlvActions::SNC_DEFAULT, hover_object->getID())) ? av_name.getCompleteName() : RlvStrings::getAnonym(av_name);
 // [/RLVa:KB]
 //				final_name = av_name.getCompleteName();
             }
@@ -1181,9 +1181,9 @@ bool LLToolPie::handleTooltipObject( LLViewerObject* hover_object, std::string l
             const F32 INSPECTOR_TOOLTIP_DELAY = 0.35f;
 
 // [RLVa:KB] - Checked: RLVa-1.2.0
-			if ( (!RlvActions::isRlvEnabled()) ||
-			     ( (RlvActions::canInteract(hover_object, mHoverPick.mObjectOffset)) && (RlvActions::canShowName(RlvActions::SNC_DEFAULT, hover_object->getID())) ) )
-			{
+            if ( (!RlvActions::isRlvEnabled()) ||
+                 ( (RlvActions::canInteract(hover_object, mHoverPick.mObjectOffset)) && (RlvActions::canShowName(RlvActions::SNC_DEFAULT, hover_object->getID())) ) )
+            {
 // [/RLVa:KB]
             LLInspector::Params p;
             p.fillFrom(LLUICtrlFactory::instance().getDefaultParams<LLInspector>());
@@ -1197,7 +1197,7 @@ bool LLToolPie::handleTooltipObject( LLViewerObject* hover_object, std::string l
 
             LLToolTipMgr::instance().show(p);
 // [RLVa:KB] - Checked: RLVa-1.2.0
-			}
+            }
 //			else
 //			{
 //				LLToolTipMgr::instance().show(final_name);
@@ -1304,8 +1304,8 @@ bool LLToolPie::handleTooltipObject( LLViewerObject* hover_object, std::string l
             if (show_all_object_tips || needs_tip)
             {
 // [RLVa:KB] - Checked: RLVa-1.2.1
-				if ( (!RlvActions::isRlvEnabled()) || (RlvActions::canInteract(hover_object, mHoverPick.mObjectOffset)) )
-				{
+                if ( (!RlvActions::isRlvEnabled()) || (RlvActions::canInteract(hover_object, mHoverPick.mObjectOffset)) )
+                {
 // [/RLVa:KB]
                 LLInspector::Params p;
                 p.fillFrom(LLUICtrlFactory::instance().getDefaultParams<LLInspector>());
@@ -1324,7 +1324,7 @@ bool LLToolPie::handleTooltipObject( LLViewerObject* hover_object, std::string l
 
                 LLToolTipMgr::instance().show(p);
 // [RLVa:KB] - Checked: RLVa-2.1.0
-				}
+                }
 //				else
 //				{
 //					LLToolTipMgr::instance().show(tooltip_msg);
@@ -1346,11 +1346,11 @@ bool LLToolPie::handleToolTip(S32 local_x, S32 local_y, MASK mask)
     LLViewerObject* hover_object = mHoverPick.getObject();
 
 // [RLVa:KB] - Checked: RLVa-2.1.0
-	// Block the tooltip of anything the user can't interact with
-	if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canInteract(hover_object, mHoverPick.mObjectOffset)) )
-	{
-		return TRUE;
-	}
+    // Block the tooltip of anything the user can't interact with
+    if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canInteract(hover_object, mHoverPick.mObjectOffset)) )
+    {
+        return TRUE;
+    }
 // [/RLVa:KB]
 
     // update hover object and hover parcel
@@ -2083,10 +2083,10 @@ bool LLToolPie::handleRightClickPick()
             }
 
 // [RLVa:KB] - Checked: 2010-04-11 (RLVa-1.2.0e) | Modified: RLVa-1.1.0l
-			// Don't show the context menu on empty selection when fartouch restricted [see LLToolSelect::handleObjectSelection()]
-			if ( (!rlv_handler_t::isEnabled()) || (!LLSelectMgr::getInstance()->getSelection()->isEmpty()) ||
-				 (!gRlvHandler.hasBehaviour(RLV_BHVR_FARTOUCH)) )
-			{
+            // Don't show the context menu on empty selection when fartouch restricted [see LLToolSelect::handleObjectSelection()]
+            if ( (!rlv_handler_t::isEnabled()) || (!LLSelectMgr::getInstance()->getSelection()->isEmpty()) ||
+                 (!gRlvHandler.hasBehaviour(RLV_BHVR_FARTOUCH)) )
+            {
 // [/RLVa:KB]
             if (is_other_attachment)
             {
@@ -2099,11 +2099,11 @@ bool LLToolPie::handleRightClickPick()
                 gMenuAvatarOther->show(x, y);
             }
 // [RLVa:KB] - Checked: 2010-04-11 (RLVa-1.2.0e) | Modified: RLVa-1.1.0l
-			}
-			else
-			{
-				make_ui_sound("UISndInvalidOp");
-			}
+            }
+            else
+            {
+                make_ui_sound("UISndInvalidOp");
+            }
 // [/RLVa:KB]
         }
         else if (object->isAttachment())
@@ -2121,21 +2121,21 @@ bool LLToolPie::handleRightClickPick()
             }
 
 // [RLVa:KB] - Checked: 2010-04-11 (RLVa-1.2.el) | Modified: RLVa-1.1.0l
-			// Don't show the pie menu on empty selection when fartouch/interaction restricted
-			// (not entirely accurate in case of Tools / Select Only XXX [see LLToolSelect::handleObjectSelection()]
-			if ( (!rlv_handler_t::isEnabled()) || (!LLSelectMgr::getInstance()->getSelection()->isEmpty()) ||
-				 (!gRlvHandler.hasBehaviour(RLV_BHVR_FARTOUCH)) )
-			{
+            // Don't show the pie menu on empty selection when fartouch/interaction restricted
+            // (not entirely accurate in case of Tools / Select Only XXX [see LLToolSelect::handleObjectSelection()]
+            if ( (!rlv_handler_t::isEnabled()) || (!LLSelectMgr::getInstance()->getSelection()->isEmpty()) ||
+                 (!gRlvHandler.hasBehaviour(RLV_BHVR_FARTOUCH)) )
+            {
 // [/RLVa:KB]
             gMenuObject->show(x, y);
 
             showVisualContextMenuEffect();
 // [RLVa:KB] - Checked: 2010-04-11 (RLVa-1.2.el) | Modified: RLVa-1.1.0l
-			}
-			else
-			{
-				make_ui_sound("UISndInvalidOp");
-			}
+            }
+            else
+            {
+                make_ui_sound("UISndInvalidOp");
+            }
 // [/RLVa:KB]
         }
     }

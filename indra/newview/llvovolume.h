@@ -176,7 +176,7 @@ public:
 
 
 // [FS:Beq] - Patch: Appearance-RebuildAttachments | Checked: Catznip-5.3
-				void    forceLOD(S32 lod);
+                void    forceLOD(S32 lod);
 // [/FS]
                 bool    getVolumeChanged() const                { return mVolumeChanged; }
 

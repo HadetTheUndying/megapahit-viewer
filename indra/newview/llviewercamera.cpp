@@ -339,8 +339,8 @@ void LLViewerCamera::setPerspective(bool for_selection,
         }
 
 // [RLVa:KB] - Checked: RLVa-2.0.0
-		if (RlvActions::hasBehaviour(RLV_BHVR_FARTOUCH))
-			z_far = RlvActions::getModifierValue<float>(RLV_MODIFIER_FARTOUCHDIST);
+        if (RlvActions::hasBehaviour(RLV_BHVR_FARTOUCH))
+            z_far = RlvActions::getModifierValue<float>(RLV_MODIFIER_FARTOUCHDIST);
 // [/RLVa:KB]
     }
     else
@@ -827,9 +827,9 @@ void LLViewerCamera::setViewNoBroadcast(F32 vertical_fov_rads)
 void LLViewerCamera::setDefaultFOV(F32 vertical_fov_rads)
 {
 // [RLVa:KB] - Checked: RLVa-2.0.0
-	F32 nCamFOVMin, nCamFOVMax;
-	if ( (RlvActions::isRlvEnabled()) && (RlvActions::getCameraFOVLimits(nCamFOVMin, nCamFOVMax)) )
-		vertical_fov_rads = llclamp(vertical_fov_rads, nCamFOVMin, nCamFOVMax);
+    F32 nCamFOVMin, nCamFOVMax;
+    if ( (RlvActions::isRlvEnabled()) && (RlvActions::getCameraFOVLimits(nCamFOVMin, nCamFOVMax)) )
+        vertical_fov_rads = llclamp(vertical_fov_rads, nCamFOVMin, nCamFOVMax);
 // [/RLVa:KB]
 
     vertical_fov_rads = llclamp(vertical_fov_rads, getMinView(), getMaxView());

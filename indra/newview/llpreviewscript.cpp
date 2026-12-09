@@ -2522,11 +2522,11 @@ void LLLiveLSLEditor::onRunningCheckboxClicked()
     if (LLViewerObject* object = gObjectList.findObject(mObjectUUID))
     {
 // [RLVa:KB] - Checked: 2010-09-28 (RLVa-1.2.1f) | Modified: RLVa-1.0.5a
-		if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
-		{
-			RlvUtil::notifyBlockedGeneric();
-			return;
-		}
+        if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
+        {
+            RlvUtil::notifyBlockedGeneric();
+            return;
+        }
 // [/RLVa:KB]
 
         LLMessageSystem* msg = gMessageSystem;
@@ -2552,11 +2552,11 @@ void LLLiveLSLEditor::onReset()
     if (LLViewerObject* object = gObjectList.findObject(mObjectUUID))
     {
 // [RLVa:KB] - Checked: 2010-09-28 (RLVa-1.2.1f) | Modified: RLVa-1.0.5a
-		if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
-		{
-			RlvUtil::notifyBlockedGeneric();
-			return;
-		}
+        if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
+        {
+            RlvUtil::notifyBlockedGeneric();
+            return;
+        }
 // [/RLVa:KB]
 
         LLMessageSystem* msg = gMessageSystem;
@@ -2685,11 +2685,11 @@ void LLLiveLSLEditor::saveIfNeeded(bool sync /*= true*/)
     }
 
 // [RLVa:KB] - Checked: 2010-11-25 (RLVa-1.2.2b) | Modified: RLVa-1.2.2b
-	if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
-	{
-		RlvUtil::notifyBlockedGeneric();
-		return;
-	}
+    if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
+    {
+        RlvUtil::notifyBlockedGeneric();
+        return;
+    }
 // [/RLVa:KB]
 
     // get the latest info about it. We used to be losing the script

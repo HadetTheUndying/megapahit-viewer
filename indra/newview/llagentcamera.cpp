@@ -848,10 +848,10 @@ void LLAgentCamera::setCameraZoomFraction(F32 fraction)
         LLVector3d camera_offset_dir = mCameraFocusOffsetTarget;
         camera_offset_dir.normalize();
 // [RLVa:KB] - Checked: 2.0.0
-		const LLVector3d focus_offset_target = camera_offset_dir * rescale(fraction, 0.f, 1.f, max_zoom, min_zoom);
-		if ( (RlvActions::isRlvEnabled()) && (!allowFocusOffsetChange(focus_offset_target)) )
-			return;
-		mCameraFocusOffsetTarget = focus_offset_target;
+        const LLVector3d focus_offset_target = camera_offset_dir * rescale(fraction, 0.f, 1.f, max_zoom, min_zoom);
+        if ( (RlvActions::isRlvEnabled()) && (!allowFocusOffsetChange(focus_offset_target)) )
+            return;
+        mCameraFocusOffsetTarget = focus_offset_target;
 // [/RLVa:KB]
 //		mCameraFocusOffsetTarget = camera_offset_dir * rescale(fraction, 0.f, 1.f, max_zoom, min_zoom);
     }
@@ -1015,8 +1015,8 @@ void LLAgentCamera::cameraZoomIn(const F32 fraction)
     }
 
 // [RLVa:KB] - Checked: 2.0.0
-	if ( (RlvActions::isRlvEnabled()) && (!allowFocusOffsetChange(new_distance * camera_offset_unit)) )
-		return;
+    if ( (RlvActions::isRlvEnabled()) && (!allowFocusOffsetChange(new_distance * camera_offset_unit)) )
+        return;
 // [/RLVa:KB]
 
     mCameraFocusOffsetTarget = new_distance * camera_offset_unit;
@@ -1030,7 +1030,7 @@ void LLAgentCamera::cameraOrbitIn(const F32 meters)
     if (mFocusOnAvatar && mCameraMode == CAMERA_MODE_THIRD_PERSON)
     {
 // [RLVa:KB] - @setcam_eyeoffsetscale
-		F32 camera_offset_dist = llmax(0.001f, getCameraOffsetInitial().magVec() * getCameraOffsetScale());
+        F32 camera_offset_dist = llmax(0.001f, getCameraOffsetInitial().magVec() * getCameraOffsetScale());
 // [/RLVa:KB]
 //		F32 camera_offset_dist = llmax(0.001f, getCameraOffsetInitial().magVec() * gSavedSettings.getF32("CameraOffsetScale"));
 
@@ -1087,8 +1087,8 @@ void LLAgentCamera::cameraOrbitIn(const F32 meters)
         }
 
 // [RLVa:KB] - Checked: 2.0.0
-		if ( (RlvActions::isRlvEnabled()) && (!allowFocusOffsetChange(new_distance * camera_offset_unit)) )
-			return;
+        if ( (RlvActions::isRlvEnabled()) && (!allowFocusOffsetChange(new_distance * camera_offset_unit)) )
+            return;
 // [/RLVa:KB]
 
         // Compute new camera offset
@@ -1274,11 +1274,11 @@ void LLAgentCamera::updateCamera()
     //LLVector3 camera_skyward(0.f, 0.f, 1.f);
 
 // [RLVa:KB] - Checked: RLVa-2.0.0
-	// Set focus back on our avie if something changed it
-	if ( (gRlvHandler.hasBehaviour(RLV_BHVR_SETCAM_UNLOCK)) && ((cameraThirdPerson()) || (cameraFollow())) && (!getFocusOnAvatar()) )
-	{
-		setFocusOnAvatar(TRUE, FALSE);
-	}
+    // Set focus back on our avie if something changed it
+    if ( (gRlvHandler.hasBehaviour(RLV_BHVR_SETCAM_UNLOCK)) && ((cameraThirdPerson()) || (cameraFollow())) && (!getFocusOnAvatar()) )
+    {
+        setFocusOnAvatar(TRUE, FALSE);
+    }
 // [/RLVa:KB]
 
     U32 camera_mode = mCameraAnimating ? mLastCameraMode : mCameraMode;
@@ -2145,44 +2145,44 @@ LLVector3d LLAgentCamera::calcCameraPositionTargetGlobal(bool *hit_limit)
     }
 
 // [RLVa:KB] - Checked: RLVa-2.0.0
-	if ( (RlvActions::isRlvEnabled()) && ((CAMERA_MODE_THIRD_PERSON == mCameraMode) || (CAMERA_MODE_FOLLOW == mCameraMode)) && (RlvActions::isCameraDistanceClamped()) )
-	{
-		m_fRlvMinDist = m_fRlvMaxDist = false;
+    if ( (RlvActions::isRlvEnabled()) && ((CAMERA_MODE_THIRD_PERSON == mCameraMode) || (CAMERA_MODE_FOLLOW == mCameraMode)) && (RlvActions::isCameraDistanceClamped()) )
+    {
+        m_fRlvMinDist = m_fRlvMaxDist = false;
 
-		// Av-locked | Focus-locked | Result
-		// ===================================================
-		//     T     |      T       | skip focus => slam av
-		//     T     |      F       | skip focus => slam av
-		//     F     |      T       | skip av    => slam focus
-		//     F     |      F       | clamp focus then av
-		bool fCamAvDistClamped, fCamAvDistLocked = false; float nCamAvDistLimitMin, nCamAvDistLimitMax;
-		if (fCamAvDistClamped = RlvActions::getCameraAvatarDistanceLimits(nCamAvDistLimitMin, nCamAvDistLimitMax))
-			fCamAvDistLocked = nCamAvDistLimitMin == nCamAvDistLimitMax;
-		bool fCamOriginDistClamped, fCamOriginDistLocked = false; float nCamOriginDistLimitMin, nCamOriginDistLimitMax;
-		if (fCamOriginDistClamped = RlvActions::getCameraOriginDistanceLimits(nCamOriginDistLimitMin, nCamOriginDistLimitMax))
-			fCamOriginDistLocked = nCamOriginDistLimitMin == nCamOriginDistLimitMax;
+        // Av-locked | Focus-locked | Result
+        // ===================================================
+        //     T     |      T       | skip focus => slam av
+        //     T     |      F       | skip focus => slam av
+        //     F     |      T       | skip av    => slam focus
+        //     F     |      F       | clamp focus then av
+        bool fCamAvDistClamped, fCamAvDistLocked = false; float nCamAvDistLimitMin, nCamAvDistLimitMax;
+        if ((fCamAvDistClamped = RlvActions::getCameraAvatarDistanceLimits(nCamAvDistLimitMin, nCamAvDistLimitMax)))
+            fCamAvDistLocked = nCamAvDistLimitMin == nCamAvDistLimitMax;
+        bool fCamOriginDistClamped, fCamOriginDistLocked = false; float nCamOriginDistLimitMin, nCamOriginDistLimitMax;
+        if ((fCamOriginDistClamped = RlvActions::getCameraOriginDistanceLimits(nCamOriginDistLimitMin, nCamOriginDistLimitMax)))
+            fCamOriginDistLocked = nCamOriginDistLimitMin == nCamOriginDistLimitMax;
 
-		// Check focus distance limits
-		if ( (fCamOriginDistClamped) && (!fCamAvDistLocked) )
-		{
+        // Check focus distance limits
+        if ( (fCamOriginDistClamped) && (!fCamAvDistLocked) )
+        {
 //			const LLVector3 offsetCameraLocal = mCameraZoomFraction * getCameraOffsetInitial() * gSavedSettings.getF32("CameraOffsetScale");
 // [RLVa:KB] - @setcam_eyeoffsetscale
-			const LLVector3 offsetCameraLocal = mCameraZoomFraction * getCameraOffsetInitial() * getCameraOffsetScale();
+            const LLVector3 offsetCameraLocal = mCameraZoomFraction * getCameraOffsetInitial() * getCameraOffsetScale();
 // [/RLVa:KB]
-			const LLVector3d offsetCamera(gAgent.getFrameAgent().rotateToAbsolute(offsetCameraLocal));
-			const LLVector3d posFocusCam = frame_center_global + head_offset + offsetCamera;
-			if (clampCameraPosition(camera_position_global, posFocusCam, nCamOriginDistLimitMin, nCamOriginDistLimitMax))
-				isConstrained = true;
-		}
+            const LLVector3d offsetCamera(gAgent.getFrameAgent().rotateToAbsolute(offsetCameraLocal));
+            const LLVector3d posFocusCam = frame_center_global + head_offset + offsetCamera;
+            if (clampCameraPosition(camera_position_global, posFocusCam, nCamOriginDistLimitMin, nCamOriginDistLimitMax))
+                isConstrained = true;
+        }
 
-		// Check avatar distance limits
-		if ( (fCamAvDistClamped) && (fCamAvDistLocked || !fCamOriginDistClamped) )
-		{
-			const LLVector3d posAvatarCam = gAgent.getPosGlobalFromAgent( (isAgentAvatarValid()) ? gAgentAvatarp->mHeadp->getWorldPosition() : gAgent.getPositionAgent() );
-			if (clampCameraPosition(camera_position_global, posAvatarCam, nCamAvDistLimitMin, nCamAvDistLimitMax))
-				isConstrained = true;
-		}
-	}
+        // Check avatar distance limits
+        if ( (fCamAvDistClamped) && (fCamAvDistLocked || !fCamOriginDistClamped) )
+        {
+            const LLVector3d posAvatarCam = gAgent.getPosGlobalFromAgent( (isAgentAvatarValid()) ? gAgentAvatarp->mHeadp->getWorldPosition() : gAgent.getPositionAgent() );
+            if (clampCameraPosition(camera_position_global, posAvatarCam, nCamAvDistLimitMin, nCamAvDistLimitMax))
+                isConstrained = true;
+        }
+    }
 // [/RLVa:KB]
 
     // Don't let camera go underground if constrained
@@ -2207,44 +2207,44 @@ LLVector3d LLAgentCamera::calcCameraPositionTargetGlobal(bool *hit_limit)
 // [RLVa:KB] - Checked: RLVa-2.0.0
 bool LLAgentCamera::allowFocusOffsetChange(const LLVector3d& offsetFocus)
 {
-	if (RlvActions::isCameraDistanceClamped())
-	{
-		if ( ((CAMERA_MODE_THIRD_PERSON == getCameraMode()) || (CAMERA_MODE_FOLLOW == getCameraMode())) && ((m_fRlvMinDist) || (m_fRlvMaxDist)) )
-		{
-			const LLVector3d posFocusGlobal = calcFocusPositionTargetGlobal();
-			// Don't allow moving the focus offset if at minimum and moving closer (or if at maximum and moving further) to prevent camera warping
-			F32 nCurDist = llabs((posFocusGlobal + mCameraFocusOffsetTarget - m_posRlvRefGlobal).magVec());
-			F32 nNewDist = llabs((posFocusGlobal + offsetFocus - m_posRlvRefGlobal).magVec());
-			if ( ((m_fRlvMaxDist) && (nNewDist > nCurDist)) || ((m_fRlvMinDist) && (nNewDist < nCurDist)) )
-				return false;
-		}
-	}
-	return true;
+    if (RlvActions::isCameraDistanceClamped())
+    {
+        if ( ((CAMERA_MODE_THIRD_PERSON == getCameraMode()) || (CAMERA_MODE_FOLLOW == getCameraMode())) && ((m_fRlvMinDist) || (m_fRlvMaxDist)) )
+        {
+            const LLVector3d posFocusGlobal = calcFocusPositionTargetGlobal();
+            // Don't allow moving the focus offset if at minimum and moving closer (or if at maximum and moving further) to prevent camera warping
+            F32 nCurDist = llabs((posFocusGlobal + mCameraFocusOffsetTarget - m_posRlvRefGlobal).magVec());
+            F32 nNewDist = llabs((posFocusGlobal + offsetFocus - m_posRlvRefGlobal).magVec());
+            if ( ((m_fRlvMaxDist) && (nNewDist > nCurDist)) || ((m_fRlvMinDist) && (nNewDist < nCurDist)) )
+                return false;
+        }
+    }
+    return true;
 }
 
 bool LLAgentCamera::clampCameraPosition(LLVector3d& posCamGlobal, const LLVector3d posCamRefGlobal, float nDistMin, float nDistMax)
 {
-	const LLVector3d offsetCamera = posCamGlobal - posCamRefGlobal;
+    const LLVector3d offsetCamera = posCamGlobal - posCamRefGlobal;
 
-	F32 nCamAvDist = llabs(offsetCamera.magVec()), nDistMult = NAN;
-	if (nCamAvDist > nDistMax)
-	{
-		nDistMult = nDistMax / nCamAvDist;
-		m_fRlvMaxDist = true;
-	}
-	else if (nCamAvDist < nDistMin)
-	{
-		nDistMult = nDistMin / nCamAvDist;
-		m_fRlvMinDist = true;
-	}
+    F32 nCamAvDist = llabs(offsetCamera.magVec()), nDistMult = NAN;
+    if (nCamAvDist > nDistMax)
+    {
+        nDistMult = nDistMax / nCamAvDist;
+        m_fRlvMaxDist = true;
+    }
+    else if (nCamAvDist < nDistMin)
+    {
+        nDistMult = nDistMin / nCamAvDist;
+        m_fRlvMinDist = true;
+    }
 
-	if (!isnan(nDistMult))
-	{
-		posCamGlobal = posCamRefGlobal + nDistMult * offsetCamera;
-		m_posRlvRefGlobal = posCamRefGlobal;
-		return true;
-	}
-	return false;
+    if (!isnan(nDistMult))
+    {
+        posCamGlobal = posCamRefGlobal + nDistMult * offsetCamera;
+        m_posRlvRefGlobal = posCamRefGlobal;
+        return true;
+    }
+    return false;
 }
 // [/RLVa:KB]
 
@@ -2297,8 +2297,8 @@ LLVector3d LLAgentCamera::getFocusOffsetInitial()
 F32 LLAgentCamera::getCameraOffsetScale() const
 {
     static LLCachedControl<F32> camera_offset_scale(gSavedSettings, "CameraOffsetScale");
-	static LLCachedControl<F32> camera_offset_scale_rlv(gSavedSettings, "CameraOffsetScaleRLVa");
-	return (ECameraPreset::CAMERA_RLV_SETCAM_VIEW != mCameraPreset) ? camera_offset_scale : camera_offset_scale_rlv;
+    static LLCachedControl<F32> camera_offset_scale_rlv(gSavedSettings, "CameraOffsetScaleRLVa");
+    return (ECameraPreset::CAMERA_RLV_SETCAM_VIEW != mCameraPreset) ? camera_offset_scale : camera_offset_scale_rlv;
 }
 // [/RLVa:KB]
 
@@ -2418,7 +2418,7 @@ void LLAgentCamera::scrollCamera(F32 clicks)
             current_zoom_fraction *= 1.f - (F32)pow(ROOT_ROOT_TWO, clicks);
 
 // [RLVa:KB] - @setcam_eyeoffsetscale
-			cameraOrbitIn(current_zoom_fraction * camera_offset_initial_mag * getCameraOffsetScale());
+            cameraOrbitIn(current_zoom_fraction * camera_offset_initial_mag * getCameraOffsetScale());
 // [/RLVa:KB]
 //			cameraOrbitIn(current_zoom_fraction * camera_offset_initial_mag * gSavedSettings.getF32("CameraOffsetScale"));
         }
@@ -2473,7 +2473,7 @@ void LLAgentCamera::changeCameraToMouselook(bool animate)
 {
     if (!gSavedSettings.getBOOL("EnableMouselook")
 // [RLVa:KB] - Checked: RLVa-2.0.0
-		|| ( (RlvActions::isRlvEnabled()) && (!RlvActions::canChangeToMouselook()) )
+        || ( (RlvActions::isRlvEnabled()) && (!RlvActions::canChangeToMouselook()) )
 // [/RLVa:KB]
 
         || gAgent.isCameraExternallyDriven())
@@ -2742,10 +2742,10 @@ void LLAgentCamera::changeCameraToCustomizeAvatar()
     }
 
 // [RLVa:KB] - Checked: 2010-03-07 (RLVa-1.2.0c) | Modified: RLVa-1.0.0g
-	if ( (rlv_handler_t::isEnabled()) && (!RlvActions::canStand()) )
-	{
-		return;
-	}
+    if ( (rlv_handler_t::isEnabled()) && (!RlvActions::canStand()) )
+    {
+        return;
+    }
 // [/RLVa:KB]
 
     gAgent.standUp(); // force stand up
@@ -2815,28 +2815,28 @@ void LLAgentCamera::changeCameraToCustomizeAvatar()
 void LLAgentCamera::switchCameraPreset(ECameraPreset preset)
 {
 // [RLVa:KB] - @setcam family
-	if (RlvActions::isRlvEnabled())
-	{
-		// Don't allow changing away from our view if an object is restricting it
-		if (RlvActions::isCameraPresetLocked())
-			preset = CAMERA_RLV_SETCAM_VIEW;
+    if (RlvActions::isRlvEnabled())
+    {
+        // Don't allow changing away from our view if an object is restricting it
+        if (RlvActions::isCameraPresetLocked())
+            preset = CAMERA_RLV_SETCAM_VIEW;
 
-		if (CAMERA_RLV_SETCAM_VIEW == preset)
-		{
-			if (CAMERA_RLV_SETCAM_VIEW == mCameraPreset)
-			{
-				// Don't reset anything if our view is already current
-				return;
-			}
-			else
-			{
-				// When switching to our view, copy the current values
-				gSavedSettings.setVector3("CameraOffsetRLVaView", getCameraOffsetInitial());
-				gSavedSettings.setVector3d("FocusOffsetRLVaView", getFocusOffsetInitial());
-				gSavedSettings.setF32("CameraOffsetScaleRLVa", getCameraOffsetScale());
-			}
-		}
-	}
+        if (CAMERA_RLV_SETCAM_VIEW == preset)
+        {
+            if (CAMERA_RLV_SETCAM_VIEW == mCameraPreset)
+            {
+                // Don't reset anything if our view is already current
+                return;
+            }
+            else
+            {
+                // When switching to our view, copy the current values
+                gSavedSettings.setVector3("CameraOffsetRLVaView", getCameraOffsetInitial());
+                gSavedSettings.setVector3d("FocusOffsetRLVaView", getFocusOffsetInitial());
+                gSavedSettings.setF32("CameraOffsetScaleRLVa", getCameraOffsetScale());
+            }
+        }
+    }
 // [/RLVa:KB]
 
     //zoom is supposed to be reset for the front and group views

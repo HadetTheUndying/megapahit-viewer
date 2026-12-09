@@ -226,12 +226,12 @@ void LLAvatarActions::startIM(const LLUUID& id)
         return;
 
 // [RLVa:KB] - Checked: 2013-05-09 (RLVa-1.4.9)
-	if (!RlvActions::canStartIM(id))
-	{
-		make_ui_sound("UISndInvalidOp");
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("agent", id, "completename").getSLURLString()));
-		return;
-	}
+    if (!RlvActions::canStartIM(id))
+    {
+        make_ui_sound("UISndInvalidOp");
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("agent", id, "completename").getSLURLString()));
+        return;
+    }
 // [/RLVa:KB]
 
     LLAvatarNameCache::get(id, boost::bind(&on_avatar_name_cache_start_im, _1, _2));
@@ -268,12 +268,12 @@ void LLAvatarActions::startCall(const LLUUID& id)
     }
 
 // [RLVa:KB] - Checked: 2013-05-09 (RLVa-1.4.9)
-	if (!RlvActions::canStartIM(id))
-	{
-		make_ui_sound("UISndInvalidOp");
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("agent", id, "completename").getSLURLString()));
-		return;
-	}
+    if (!RlvActions::canStartIM(id))
+    {
+        make_ui_sound("UISndInvalidOp");
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartIm, LLSD().with("RECIPIENT", LLSLURL("agent", id, "completename").getSLURLString()));
+        return;
+    }
 // [/RLVa:KB]
 
     LLAvatarNameCache::get(id, boost::bind(&on_avatar_name_cache_start_call, _1, _2));
@@ -293,14 +293,14 @@ void LLAvatarActions::startAdhocCall(const uuid_vec_t& ids, const LLUUID& floate
     for (uuid_vec_t::const_iterator it = ids.begin(); it != ids.end(); ++it)
     {
 // [RLVa:KB] - Checked: 2011-04-11 (RLVa-1.3.0)
-		const LLUUID& idAgent = *it;
-		if (!RlvActions::canStartIM(idAgent))
-		{
-			make_ui_sound("UISndInvalidOp");
-			RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartConference);
-			return;
-		}
-		id_array.push_back(idAgent);
+        const LLUUID& idAgent = *it;
+        if (!RlvActions::canStartIM(idAgent))
+        {
+            make_ui_sound("UISndInvalidOp");
+            RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartConference);
+            return;
+        }
+        id_array.push_back(idAgent);
 // [/RLVa:KB]
 //		id_array.push_back(*it);
     }
@@ -349,14 +349,14 @@ void LLAvatarActions::startConference(const uuid_vec_t& ids, const LLUUID& float
     for (uuid_vec_t::const_iterator it = ids.begin(); it != ids.end(); ++it)
     {
 // [RLVa:KB] - Checked: 2011-04-11 (RLVa-1.3.0)
-		const LLUUID& idAgent = *it;
-		if (!RlvActions::canStartIM(idAgent))
-		{
-			make_ui_sound("UISndInvalidOp");
-			RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartConference);
-			return;
-		}
-		id_array.push_back(idAgent);
+        const LLUUID& idAgent = *it;
+        if (!RlvActions::canStartIM(idAgent))
+        {
+            make_ui_sound("UISndInvalidOp");
+            RlvUtil::notifyBlocked(RlvStringKeys::Blocked::StartConference);
+            return;
+        }
+        id_array.push_back(idAgent);
 // [/RLVa:KB]
 //		id_array.push_back(*it);
     }
@@ -573,14 +573,14 @@ void LLAvatarActions::teleport_request_callback(const LLSD& notification, const 
         LLMessageSystem* msg = gMessageSystem;
 
 // [RLVa:KB] - Checked: RLVa-2.0.0
-		const LLUUID idRecipient = notification["substitutions"]["uuid"];
-		std::string strMessage = response["message"];
+        const LLUUID idRecipient = notification["substitutions"]["uuid"];
+        std::string strMessage = response["message"];
 
-		// Filter the request message if the recipients is IM-blocked
-		if ( (RlvActions::isRlvEnabled()) && ((!RlvActions::canStartIM(idRecipient)) || (!RlvActions::canSendIM(idRecipient))) )
-		{
-			strMessage = RlvStrings::getString(RlvStringKeys::Hidden::Generic);
-		}
+        // Filter the request message if the recipients is IM-blocked
+        if ( (RlvActions::isRlvEnabled()) && ((!RlvActions::canStartIM(idRecipient)) || (!RlvActions::canSendIM(idRecipient))) )
+        {
+            strMessage = RlvStrings::getString(RlvStringKeys::Hidden::Generic);
+        }
 // [/RLVa:KB]
 
         msg->newMessageFast(_PREHASH_ImprovedInstantMessage);
@@ -601,7 +601,7 @@ void LLAvatarActions::teleport_request_callback(const LLSD& notification, const 
 
         msg->addStringFast(_PREHASH_FromAgentName, name);
 // [RLVa:KB] - Checked: RLVa-2.0.0
-		msg->addStringFast(_PREHASH_Message, strMessage);
+        msg->addStringFast(_PREHASH_Message, strMessage);
 // [/RLVa:KB]
 //		msg->addStringFast(_PREHASH_Message, response["message"]);
         msg->addU32Fast(_PREHASH_ParentEstateID, 0);
@@ -623,7 +623,7 @@ void LLAvatarActions::teleportRequest(const LLUUID& id)
     LLSD notification;
     notification["uuid"] = id;
 // [RLVa:KB] - Checked: RLVa-1.5.0
-	notification["NAME"] = LLSLURL("agent", id, (RlvActions::canShowName(RlvActions::SNC_TELEPORTREQUEST, id)) ? "completename" : "rlvanonym").getSLURLString();
+    notification["NAME"] = LLSLURL("agent", id, (RlvActions::canShowName(RlvActions::SNC_TELEPORTREQUEST, id)) ? "completename" : "rlvanonym").getSLURLString();
 // [/RLVa:KB]
 //	LLAvatarName av_name;
 //	if (!LLAvatarNameCache::get(id, &av_name))
@@ -768,11 +768,11 @@ void LLAvatarActions::csr(const LLUUID& id, std::string name)
 void LLAvatarActions::share(const LLUUID& id)
 {
 // [RLVa:KB] - @share
-	if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(id)) )
-	{
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::Share, LLSD().with("RECIPIENT", id));
-		return;
-	}
+    if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(id)) )
+    {
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::Share, LLSD().with("RECIPIENT", id));
+        return;
+    }
 // [/RLVa:KB]
 
     LLSD key;
@@ -1184,11 +1184,11 @@ std::set<LLUUID> LLAvatarActions::getInventorySelectedUUIDs(LLInventoryPanel* ac
 void LLAvatarActions::shareWithAvatars(LLView * panel)
 {
 // [RLVa:KB] - @share
-	if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory()) )
-	{
-		RlvUtil::notifyBlocked(RlvStringKeys::Blocked::ShareGeneric);
-		return;
-	}
+    if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory()) )
+    {
+        RlvUtil::notifyBlocked(RlvStringKeys::Blocked::ShareGeneric);
+        return;
+    }
 // [/RLVa:KB]
 
     using namespace action_give_inventory;

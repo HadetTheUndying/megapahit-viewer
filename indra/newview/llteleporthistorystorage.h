@@ -117,7 +117,7 @@ public:
 //private:
 // [RLVa:KB] - Checked: 2010-09-03 (RLVa-1.2.1b) | Added: RLVa-1.2.1b
 protected:
-	friend class RlvUIEnabler;
+    friend class RlvUIEnabler;
 // [/RLVa:KB]
 
     void load();

@@ -629,7 +629,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
         // Note: false = not minimized, do update the TP screen. HB
         update_tp_display(false);
 // [SL:KB] - Patch: Appearance-TeleportAttachKill | Checked: Catznip-4.0
-			LLViewerParcelMgr::getInstance()->onTeleportDone();
+            LLViewerParcelMgr::getInstance()->onTeleportDone();
 // [/SL:KB]
     }
     else if(LLAppViewer::instance()->logoutRequestSent())
@@ -1348,7 +1348,7 @@ void render_hud_attachments()
     // clamp target zoom level to reasonable values
 //	gAgentCamera.mHUDTargetZoom = llclamp(gAgentCamera.mHUDTargetZoom, 0.1f, 1.f);
 // [RLVa:KB] - Checked: 2010-08-22 (RLVa-1.2.1a) | Modified: RLVa-1.0.0c
-	gAgentCamera.mHUDTargetZoom = llclamp(gAgentCamera.mHUDTargetZoom, (!gRlvAttachmentLocks.hasLockedHUD()) ? 0.1f : 0.85f, 1.f);
+    gAgentCamera.mHUDTargetZoom = llclamp(gAgentCamera.mHUDTargetZoom, (!gRlvAttachmentLocks.hasLockedHUD()) ? 0.1f : 0.85f, 1.f);
 // [/RLVa:KB]
 
     // smoothly interpolate current zoom level
@@ -1577,10 +1577,10 @@ void render_ui(F32 zoom_factor, int subfield)
         render_hud_elements();
         LLGLState::checkStates();
 // [RLVa:KB] - Checked: RLVa-2.2 (@setoverlay)
-		if (RlvActions::hasBehaviour(RLV_BHVR_SETOVERLAY))
-		{
-			LLVfxManager::instance().runEffect(EVisualEffect::RlvOverlay);
-		}
+        if (RlvActions::hasBehaviour(RLV_BHVR_SETOVERLAY))
+        {
+            LLVfxManager::instance().runEffect(EVisualEffect::RlvOverlay);
+        }
 // [/RLVa:KB]
         render_hud_attachments();
 

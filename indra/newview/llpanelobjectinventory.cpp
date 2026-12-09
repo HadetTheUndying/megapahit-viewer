@@ -604,17 +604,17 @@ void LLTaskInvFVBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
     {
         items.push_back(std::string("Task Open"));
 // [RLVa:KB] - Checked: 2010-03-01 (RLVa-1.2.0b) | Modified: RLVa-1.1.0a
-		if (rlv_handler_t::isEnabled())
-		{
-			LLViewerObject* pAttachObj = gObjectList.findObject(mPanel->getTaskUUID());
-			bool fLocked = (pAttachObj) ? gRlvAttachmentLocks.isLockedAttachment(pAttachObj->getRootEdit()) : false;
-			if ( ((LLAssetType::AT_NOTECARD == item->getType()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_VIEWNOTE)) || (fLocked))) || 
-				 ((LLAssetType::AT_LSL_TEXT == item->getType()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_VIEWSCRIPT)) || (fLocked))) ||
-				 ((LLAssetType::AT_TEXTURE == item->getType()) && (!RlvActions::canPreviewTextures())))
-			{
-				disabled_items.push_back(std::string("Task Open"));
-			}
-		}
+        if (rlv_handler_t::isEnabled())
+        {
+            LLViewerObject* pAttachObj = gObjectList.findObject(mPanel->getTaskUUID());
+            bool fLocked = (pAttachObj) ? gRlvAttachmentLocks.isLockedAttachment(pAttachObj->getRootEdit()) : false;
+            if ( ((LLAssetType::AT_NOTECARD == item->getType()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_VIEWNOTE)) || (fLocked))) || 
+                 ((LLAssetType::AT_LSL_TEXT == item->getType()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_VIEWSCRIPT)) || (fLocked))) ||
+                 ((LLAssetType::AT_TEXTURE == item->getType()) && (!RlvActions::canPreviewTextures())))
+            {
+                disabled_items.push_back(std::string("Task Open"));
+            }
+        }
 // [/RLVa:KB]
     }
     items.push_back(std::string("Task Properties"));
@@ -627,7 +627,7 @@ void LLTaskInvFVBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
         items.push_back(std::string("Task Rename"));
 //		if ((flags & FIRST_SELECTED_ITEM) == 0)
 // [RLVa:KB] - Checked: 2010-09-28 (RLVa-1.2.1f) | Added: RLVa-1.2.1f
-		if ( (!isItemRenameable()) || ((flags & FIRST_SELECTED_ITEM) == 0) )
+        if ( (!isItemRenameable()) || ((flags & FIRST_SELECTED_ITEM) == 0) )
 // [/RLVa:KB]
         {
             disabled_items.push_back(std::string("Task Rename"));
@@ -637,10 +637,10 @@ void LLTaskInvFVBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
     {
         items.push_back(std::string("Task Remove"));
 // [RLVa:KB] - Checked: 2010-09-28 (RLVa-1.2.1f) | Added: RLVa-1.2.1f
-		if (!isItemRemovable())
-		{
-			disabled_items.push_back(std::string("Task Remove"));
-		}
+        if (!isItemRemovable())
+        {
+            disabled_items.push_back(std::string("Task Remove"));
+        }
 // [/RLVa:KB]
     }
 
@@ -1030,11 +1030,11 @@ void LLTaskLSLBridge::openItem()
         return;
     }
 // [RLVa:KB] - Checked: 2010-03-27 (RLVa-1.2.0b) | Modified: RLVa-1.1.0a
-	if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
-	{
-		RlvUtil::notifyBlockedViewXXX(LLAssetType::AT_SCRIPT);
-		return;
-	}
+    if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
+    {
+        RlvUtil::notifyBlockedViewXXX(LLAssetType::AT_SCRIPT);
+        return;
+    }
 // [/RLVa:KB]
     if (object->permModify() || gAgent.isGodlike())
     {
@@ -1107,11 +1107,11 @@ void LLTaskNotecardBridge::openItem()
     }
 
 // [RLVa:KB] - Checked: 2010-03-27 (RLVa-1.2.0b) | Modified: RLVa-1.2.0b
-	if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
-	{
-		RlvUtil::notifyBlockedViewXXX(LLAssetType::AT_NOTECARD);
-		return;
-	}
+    if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.isLockedAttachment(object->getRootEdit())) )
+    {
+        RlvUtil::notifyBlockedViewXXX(LLAssetType::AT_NOTECARD);
+        return;
+    }
 // [/RLVa:KB]
 
     // Note: even if we are not allowed to modify copyable notecard, we should be able to view it

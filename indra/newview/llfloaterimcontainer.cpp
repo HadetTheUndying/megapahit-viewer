@@ -1492,20 +1492,20 @@ void LLFloaterIMContainer::doToSelected(const LLSD& userdata)
     uuid_vec_t selected_uuids;
 
 // [RLVa:KB] - @shownames
-	// Bulldozer block of all actions but both Catznip and Firestorm have no need for CHUI
-	if (!RlvActions::canShowName(RlvActions::SNC_DEFAULT))
-	{
-		if (LLConversationItemParticipant* pParticipantItem = dynamic_cast<LLConversationItemParticipant*>(const_cast<LLConversationItem*>(conversationItem)))
-		{
-			if (LLConversationItemSession* pParentSession = pParticipantItem->getParentSession())
-			{
-				if ( (pParentSession->getUUID().isNull()) && (selected_uuids.size() != 1 || !RlvActions::canShowName(RlvActions::SNC_DEFAULT, selected_uuids.front())) )
-				{
-					return;
-				}
-			}
-		}
-	}
+    // Bulldozer block of all actions but both Catznip and Firestorm have no need for CHUI
+    if (!RlvActions::canShowName(RlvActions::SNC_DEFAULT))
+    {
+        if (LLConversationItemParticipant* pParticipantItem = dynamic_cast<LLConversationItemParticipant*>(const_cast<LLConversationItem*>(conversationItem)))
+        {
+            if (LLConversationItemSession* pParentSession = pParticipantItem->getParentSession())
+            {
+                if ( (pParentSession->getUUID().isNull()) && (selected_uuids.size() != 1 || !RlvActions::canShowName(RlvActions::SNC_DEFAULT, selected_uuids.front())) )
+                {
+                    return;
+                }
+            }
+        }
+    }
 // [/RLVa:KB]
 
     if(conversationItem != NULL)
@@ -1668,9 +1668,9 @@ bool LLFloaterIMContainer::enableContextMenuItem(const std::string& item, uuid_v
 // [RLVa:KB] - @pay
     if ("can_pay" == item)
     {
-		return is_single_select && RlvActions::canPayAvatar(single_id);
+        return is_single_select && RlvActions::canPayAvatar(single_id);
     }
-	else if (("can_invite" == item)
+    else if (("can_invite" == item)
 // [/RLVa:KB]
 //	if (("can_invite" == item)
         || ("can_chat_history" == item)

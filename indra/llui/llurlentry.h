@@ -351,9 +351,9 @@ private:
 class LLUrlEntryAgentRLVAnonymizedName : public LLUrlEntryAgentName
 {
 public:
-	LLUrlEntryAgentRLVAnonymizedName();
+    LLUrlEntryAgentRLVAnonymizedName();
 private:
-	/*virtual*/ std::string getName(const LLAvatarName& avatar_name);
+    /*virtual*/ std::string getName(const LLAvatarName& avatar_name);
 };
 // [/RLVa:KB]
 

@@ -57,9 +57,9 @@ public:
                                  nullary_func_t post_update_func = no_op);
     void updateCOF(const LLUUID& category, bool append = false);
 // [RLVa:KB] - Checked: 2010-03-05 (RLVa-1.2.0a) | Added: RLVa-1.2.0a
-	void updateCOF(LLInventoryModel::item_array_t& body_items_new, LLInventoryModel::item_array_t& wear_items_new,
-				   LLInventoryModel::item_array_t& obj_items_new, LLInventoryModel::item_array_t& gest_items_new,
-				   bool append = false, const LLUUID& idOutfit = LLUUID::null, LLPointer<LLInventoryCallback> link_waiter = NULL);
+    void updateCOF(LLInventoryModel::item_array_t& body_items_new, LLInventoryModel::item_array_t& wear_items_new,
+                   LLInventoryModel::item_array_t& obj_items_new, LLInventoryModel::item_array_t& gest_items_new,
+                   bool append = false, const LLUUID& idOutfit = LLUUID::null, LLPointer<LLInventoryCallback> link_waiter = NULL);
 // [/RLVa:KB]
     void wearInventoryCategory(LLInventoryCategory* category, bool copy, bool append);
     void wearInventoryCategoryOnAvatar(LLInventoryCategory* category, bool append);
@@ -158,7 +158,7 @@ public:
     void registerAttachment(const LLUUID& item_id);
     bool getAttachmentInvLinkEnable() const { return mAttachmentInvLinkEnabled; }
 // [SL:KB] - Patch: Appearance-SyncAttach | Checked: Catznip-3.7
-	bool getAttachmentInvLinkEnable() { return mAttachmentInvLinkEnabled; }
+    bool getAttachmentInvLinkEnable() { return mAttachmentInvLinkEnabled; }
 // [/SL:KB]
     void setAttachmentInvLinkEnable(bool val);
 
@@ -173,7 +173,7 @@ public:
     // Remove COF entries
 //	void removeCOFItemLinks(const LLUUID& item_id, LLPointer<LLInventoryCallback> cb = NULL);
 // [SL:KB] - Patch: Appearance-AISFilter | Checked: 2015-05-02 (Catznip-3.7)
-	void removeCOFItemLinks(const LLUUID& item_id, LLPointer<LLInventoryCallback> cb = NULL, bool immediate_delete = false);
+    void removeCOFItemLinks(const LLUUID& item_id, LLPointer<LLInventoryCallback> cb = NULL, bool immediate_delete = false);
 // [/SL:KB]
     void removeCOFLinksOfType(LLWearableType::EType type, LLPointer<LLInventoryCallback> cb = NULL);
     void removeAllClothesFromAvatar();
@@ -258,7 +258,7 @@ public:
     void requestServerAppearanceUpdate();
 
 // [SL:KB] - Patch: Appearance-Misc | Checked: 2015-06-27 (Catznip-3.7)
-	void syncCofVersionAndRefresh();
+    void syncCofVersionAndRefresh();
 // [/SL:KB]
     void setAppearanceServiceURL(const std::string& url) { mAppearanceServiceURL = url; }
     std::string getAppearanceServiceURL() const;

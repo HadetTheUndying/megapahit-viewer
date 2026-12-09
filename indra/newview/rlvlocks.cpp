@@ -712,7 +712,7 @@ void RlvAttachmentLockWatchdog::onSavedAssetIntoInventory(const LLUUID& idItem)
 }
 
 // Checked: 2010-03-05 (RLVa-1.2.0a) | Modified: RLVa-1.0.5b
-BOOL RlvAttachmentLockWatchdog::onTimer()
+bool RlvAttachmentLockWatchdog::onTimer()
 {
 	// RELEASE-RLVa: [SL-2.0.0] This will need rewriting for "ENABLE_MULTIATTACHMENTS"
 	F64 tsCurrent = LLFrameTimer::getElapsedSeconds();

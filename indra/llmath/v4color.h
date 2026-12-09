@@ -166,7 +166,7 @@ public:
     static LLColor4 grey3;
     static LLColor4 grey4;
 // [RLVa:KB] - Checked: RLVa-2.2 (@setcam_avdist)
-		static LLColor4 silhouette;
+        static LLColor4 silhouette;
 // [/RLVa:KB]
 
     static LLColor4 red1;

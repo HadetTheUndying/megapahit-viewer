@@ -910,10 +910,10 @@ bool idle_startup()
         }
 
 // [RLVa:KB] - Patch: RLVa-2.1.0
-		if (gSavedSettings.get<bool>(RlvSettingNames::Main))
-		{
-			show_connect_box = TRUE;
-		}
+        if (gSavedSettings.get<bool>(RlvSettingNames::Main))
+        {
+            show_connect_box = TRUE;
+        }
 // [/RVA:KB]
 
         //setup map of datetime strings to codes and slt & local time offset from utc
@@ -1067,10 +1067,10 @@ bool idle_startup()
         }
 
 // [RLVa:KB] - Checked: RLVa-0.2.1
-		if (gSavedSettings.get<bool>(RlvSettingNames::Main))
-		{
-			RlvHandler::setEnabled(true);
-		}
+        if (gSavedSettings.get<bool>(RlvSettingNames::Main))
+        {
+            RlvHandler::setEnabled(true);
+        }
 // [/RLVa:KB]
 
         // reset the values that could have come in from a slurl
@@ -1199,11 +1199,11 @@ bool idle_startup()
         // All accounts have both a home and a last location, and we don't support
         // more locations than that.  Choose the appropriate one.  JC
 // [RLVa:KB] - Checked: RLVa-0.2.1
-		if ( (RlvHandler::isEnabled()) && (RlvSettings::getLoginLastLocation()) )
-		{
-			// Force login at the last location
-			LLStartUp::setStartSLURL(LLSLURL(LLSLURL::SIM_LOCATION_LAST));
-		}
+        if ( (RlvHandler::isEnabled()) && (RlvSettings::getLoginLastLocation()) )
+        {
+            // Force login at the last location
+            LLStartUp::setStartSLURL(LLSLURL(LLSLURL::SIM_LOCATION_LAST));
+        }
 // [/RLVa:KB]
 
         switch (LLStartUp::getStartSLURL().getType())
@@ -2257,11 +2257,11 @@ bool idle_startup()
         do_startup_frame();
 
 // [RLVa:KB] - Checked: RLVa-1.1.0
-		if (RlvHandler::isEnabled())
-		{
-			// Regularly process a select subset of retained commands during logon
-			gIdleCallbacks.addFunction(RlvHandler::onIdleStartup, new LLTimer());
-		}
+        if (RlvHandler::isEnabled())
+        {
+            // Regularly process a select subset of retained commands during logon
+            gIdleCallbacks.addFunction(RlvHandler::onIdleStartup, new LLTimer());
+        }
 // [/RLVa:KB]
         LLStartUp::setStartupState( STATE_MISC );
         do_startup_frame();

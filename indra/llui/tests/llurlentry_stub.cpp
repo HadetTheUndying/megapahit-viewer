@@ -39,8 +39,8 @@
 // Stub for rlvGetAnonym
 const std::string& rlvGetAnonym(const LLAvatarName& avName)
 {
-	static std::string strAnonym = "A resident";
-	return strAnonym;
+    static std::string strAnonym = "A resident";
+    return strAnonym;
 }
 // [/RLVa:KB]
 

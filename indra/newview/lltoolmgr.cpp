@@ -330,7 +330,7 @@ bool LLToolMgr::inEdit()
 bool LLToolMgr::canEdit()
 {
 // [RLVa:KB] - Patch: RLVa-2.1.0
-	return LLViewerParcelMgr::getInstance()->allowAgentBuild() && RlvActions::canBuild();
+    return LLViewerParcelMgr::getInstance()->allowAgentBuild() && RlvActions::canBuild();
 // [/RLVa:KB]
 //	return LLViewerParcelMgr::getInstance()->allowAgentBuild();
 }
@@ -354,25 +354,25 @@ void LLToolMgr::toggleBuildMode(const LLSD& sdname)
 //	if (build_visible)
 //	{
 // [RLVa:KB] - Checked: RLVa-2.1.0
-	if (gFloaterTools)
-	{
-		if (gFloaterTools->isShown())
-			leaveBuildMode();
-		else
-			enterBuildMode("build" == sdname.asString());
-	}
+    if (gFloaterTools)
+    {
+        if (gFloaterTools->isShown())
+            leaveBuildMode();
+        else
+            enterBuildMode("build" == sdname.asString());
+    }
 }
 
 void LLToolMgr::enterBuildMode(bool verify_canedit /*=false*/)
 {
-	if (!gFloaterTools)
-		return;
-	if (!gFloaterTools->isShown())
-		gFloaterTools->openFloater();
-	if (!gFloaterTools->isFrontmost())
-		gFloaterTools->setVisibleAndFrontmost(true);
+    if (!gFloaterTools)
+        return;
+    if (!gFloaterTools->isShown())
+        gFloaterTools->openFloater();
+    if (!gFloaterTools->isFrontmost())
+        gFloaterTools->setVisibleAndFrontmost(true);
 
-	if (verify_canedit && !canEdit())
+    if (verify_canedit && !canEdit())
     {
         return;
     }
@@ -424,12 +424,12 @@ void LLToolMgr::enterBuildMode(bool verify_canedit /*=false*/)
 // [RLVa:KB] - Checked: RLVa-2.1.0
 void LLToolMgr::leaveBuildMode()
 {
-	if ( (!gFloaterTools) || (!gFloaterTools->getVisible()) )
-	{
-		return;
-	}
+    if ( (!gFloaterTools) || (!gFloaterTools->getVisible()) )
+    {
+        return;
+    }
 
-	gFloaterTools->closeFloater();
+    gFloaterTools->closeFloater();
 // [/RLVa:KB]
     {
         if (gSavedSettings.getBOOL("EditCameraMovement"))

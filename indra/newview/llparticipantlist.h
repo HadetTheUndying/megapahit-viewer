@@ -51,10 +51,10 @@ public:
     void addAvatarIDExceptAgent(const LLUUID& avatar_id);
 
 // [RLVa:KB] - @shownames
-	/**
-	 * Refreshes the name of each (avatar) participant
-	 */
-	void refreshNames();
+    /**
+     * Refreshes the name of each (avatar) participant
+     */
+    void refreshNames();
 // [/RLVa:KB]
 
     /**

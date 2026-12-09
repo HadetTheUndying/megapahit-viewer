@@ -73,10 +73,10 @@ public:
     bool            isWearableCopyable(LLWearableType::EType type, U32 index /*= 0*/) const;
     bool            areWearablesLoaded() const;
 // [SL:KB] - Patch: Appearance-InitialWearablesLoadedCallback | Checked: 2010-08-14 (Catznip-2.1)
-	bool			areInitalWearablesLoaded() const { return mInitialWearablesLoaded; }
+    bool			areInitalWearablesLoaded() const { return mInitialWearablesLoaded; }
 // [/SL:KB]
 // [RLVa:KB] - Checked: 2011-05-22 (RLVa-1.3.1)
-	bool			areInitialAttachmentsRequested() const { return mInitialAttachmentsRequested;  }
+    bool			areInitialAttachmentsRequested() const { return mInitialAttachmentsRequested;  }
 // [/RLVa:KB]
     bool            isCOFChangeInProgress() const { return mCOFChangeInProgress; }
     F32             getCOFChangeTime() const { return mCOFChangeTimer.getElapsedTimeF32(); }
@@ -92,8 +92,8 @@ public:
     //--------------------------------------------------------------------
 public:
 // [RLVa:KB] - Checked: 2011-03-31 (RLVa-1.3.0)
-	void				getWearableItemIDs(uuid_vec_t& idItems) const;
-	void				getWearableItemIDs(LLWearableType::EType eType, uuid_vec_t& idItems) const;
+    void				getWearableItemIDs(uuid_vec_t& idItems) const;
+    void				getWearableItemIDs(LLWearableType::EType eType, uuid_vec_t& idItems) const;
 // [/RLVa:KB]
     const LLUUID        getWearableItemID(LLWearableType::EType type, U32 index /*= 0*/) const;
     const LLUUID        getWearableAssetID(LLWearableType::EType type, U32 index /*= 0*/) const;
@@ -154,7 +154,7 @@ public:
 //	void			removeWearable(const LLWearableType::EType type, bool do_remove_all /*= false*/, U32 index /*= 0*/);
 private:
 // [RLVa:KB] - Checked: 2010-05-11 (RLVa-1.2.0)
-	void			removeWearable(const LLWearableType::EType type, bool do_remove_all /*= false*/, U32 index /*= 0*/);
+    void			removeWearable(const LLWearableType::EType type, bool do_remove_all /*= false*/, U32 index /*= 0*/);
 // [/RLVa:KB]
     void            removeWearableFinal(const LLWearableType::EType type, bool do_remove_all /*= false*/, U32 index /*= 0*/);
 protected:
@@ -211,7 +211,7 @@ public:
     typedef boost::signals2::signal<void()> loaded_signal_t;
     boost::signals2::connection             addLoadedCallback(loaded_callback_t cb);
 // [SL:KB] - Patch: Appearance-InitialWearablesLoadedCallback | Checked: 2010-08-14 (Catznip-2.1)
-	boost::signals2::connection				addInitialWearablesLoadedCallback(const loaded_callback_t& cb);
+    boost::signals2::connection				addInitialWearablesLoadedCallback(const loaded_callback_t& cb);
 // [/SL:KB]
 
     bool                                    changeInProgress() const;
@@ -222,7 +222,7 @@ private:
     loading_started_signal_t                mLoadingStartedSignal; // should be called before wearables are changed
     loaded_signal_t                         mLoadedSignal; // emitted when all agent wearables get loaded
 // [SL:KB] - Patch: Appearance-InitialWearablesLoadedCallback | Checked: 2010-08-14 (Catznip-2.1)
-	loaded_signal_t							mInitialWearablesLoadedSignal; // emitted once when the initial wearables are loaded
+    loaded_signal_t							mInitialWearablesLoadedSignal; // emitted once when the initial wearables are loaded
 // [/SL:KB]
 
     //--------------------------------------------------------------------

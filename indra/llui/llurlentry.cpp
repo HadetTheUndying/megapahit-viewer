@@ -948,12 +948,12 @@ extern const std::string& rlvGetAnonym(const LLAvatarName& avName);
 //
 LLUrlEntryAgentRLVAnonymizedName::LLUrlEntryAgentRLVAnonymizedName()
 {
-	mPattern = boost::regex(APP_HEADER_REGEX "/agent/[\\da-f-]+/rlvanonym", boost::regex::perl|boost::regex::icase);
+    mPattern = boost::regex(APP_HEADER_REGEX "/agent/[\\da-f-]+/rlvanonym", boost::regex::perl|boost::regex::icase);
 }
 
 std::string LLUrlEntryAgentRLVAnonymizedName::getName(const LLAvatarName& avatar_name)
 {
-	return rlvGetAnonym(avatar_name);
+    return rlvGetAnonym(avatar_name);
 }
 // [/RLVa:KB]
 

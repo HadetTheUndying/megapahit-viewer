@@ -286,7 +286,7 @@ void RlvFloaterBehaviours::onCommand(const RlvCommand& rlvCmd, ERlvCmdRet eRet)
 }
 
 // Checked: 2011-05-23 (RLVa-1.3.1c) | Added: RLVa-1.3.1c
-BOOL RlvFloaterBehaviours::postBuild()
+bool RlvFloaterBehaviours::postBuild()
 {
 	getChild<LLUICtrl>("copy_btn")->setCommitCallback(boost::bind(&RlvFloaterBehaviours::onBtnCopyToClipboard, this));
 	return TRUE;
@@ -427,7 +427,7 @@ void RlvFloaterLocks::onClose(bool fQuitting)
 }
 
 // Checked: 2012-07-14 (RLVa-1.4.7)
-BOOL RlvFloaterLocks::postBuild()
+bool RlvFloaterLocks::postBuild()
 {
 	getChild<LLUICtrl>("refresh_btn")->setCommitCallback(boost::bind(&RlvFloaterLocks::refreshAll, this));
 
@@ -632,7 +632,7 @@ RlvFloaterStrings::RlvFloaterStrings(const LLSD& sdKey)
 }
 
 // Checked: 2011-11-08 (RLVa-1.5.0)
-BOOL RlvFloaterStrings::postBuild()
+bool RlvFloaterStrings::postBuild()
 {
 	// Set up the UI controls
 	m_pStringList = findChild<LLComboBox>("string_list");
@@ -742,7 +742,7 @@ RlvFloaterConsole::~RlvFloaterConsole()
 {
 }
 
-BOOL RlvFloaterConsole::postBuild()
+bool RlvFloaterConsole::postBuild()
 {
 	m_pInputEdit = getChild<LLChatEntry>("console_input");
 	m_pInputEdit->setCommitCallback(boost::bind(&RlvFloaterConsole::onInput, this, _1, _2));

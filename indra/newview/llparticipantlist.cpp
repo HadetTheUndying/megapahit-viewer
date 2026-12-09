@@ -110,13 +110,13 @@ void LLParticipantList::setValidateSpeakerCallback(validate_speaker_callback_t c
 // [RLVa:KB] - @shownames
 void LLParticipantList::refreshNames()
 {
-	for (LLFolderViewModelItem* pChildItem : mChildren)
-	{
-		if (LLConversationItemParticipant* pConversationItem = dynamic_cast<LLConversationItemParticipant*>(pChildItem))
-		{
-			pConversationItem->updateName();
-		}
-	}
+    for (LLFolderViewModelItem* pChildItem : mChildren)
+    {
+        if (LLConversationItemParticipant* pConversationItem = dynamic_cast<LLConversationItemParticipant*>(pChildItem))
+        {
+            pConversationItem->updateName();
+        }
+    }
 }
 // [/RLVa:KB]
 
@@ -232,7 +232,7 @@ void LLParticipantList::addAvatarIDExceptAgent(const LLUUID& avatar_id)
         participant = new LLConversationItemParticipant(display_name.empty() ? LLTrans::getString("AvatarNameWaiting") : display_name, avatar_id, mRootViewModel);
     }
 // [RLVa:KB] - @shownames
-	participant->setRlvCheckShowNames(mSpeakerMgr->getSessionID().isNull());
+    participant->setRlvCheckShowNames(mSpeakerMgr->getSessionID().isNull());
 // [/RLVa:KB]
 
     // *TODO : Need to update the online/offline status of the participant

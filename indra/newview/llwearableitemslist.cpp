@@ -976,10 +976,10 @@ void LLWearableItemsList::ContextMenu::updateItemsVisibility(LLContextMenu* menu
     bool can_unfavorite = false;
 
 // [RLVa:KB] - Checked: 2010-09-04 (RLVa-1.2.1a) | Added: RLVa-1.2.1a
-	// We'll enable a menu option if at least one item in the selection is wearable/removable
-	bool rlvCanWearReplace = !RlvActions::isRlvEnabled();
-	bool rlvCanWearAdd = !RlvActions::isRlvEnabled();
-	bool rlvCanRemove = !RlvActions::isRlvEnabled();
+    // We'll enable a menu option if at least one item in the selection is wearable/removable
+    bool rlvCanWearReplace = !RlvActions::isRlvEnabled();
+    bool rlvCanWearAdd = !RlvActions::isRlvEnabled();
+    bool rlvCanRemove = !RlvActions::isRlvEnabled();
 // [/RLVa:KB]
 
     for (uuid_vec_t::const_iterator it = ids.begin(); it != ids.end(); ++it)
@@ -1038,26 +1038,26 @@ void LLWearableItemsList::ContextMenu::updateItemsVisibility(LLContextMenu* menu
         }
 
 // [RLVa:KB] - Checked: 2010-09-04 (RLVa-1.2.1a) | Added: RLVa-1.2.1a
-		if (RlvActions::isRlvEnabled())
-		{
-			ERlvWearMask eWearMask = RLV_WEAR_LOCKED;
-			switch (item->getType())
-			{
-				case LLAssetType::AT_BODYPART:
-				case LLAssetType::AT_CLOTHING:
-					eWearMask = gRlvWearableLocks.canWear(item);
-					rlvCanRemove |= (is_worn) ? gRlvWearableLocks.canRemove(item) : false;
-					break;
-				case LLAssetType::AT_OBJECT:
-					eWearMask = gRlvAttachmentLocks.canAttach(item);
-					rlvCanRemove |= (is_worn) ? gRlvAttachmentLocks.canDetach(item) : false;
-					break;
-				default:
-					break;
-			}
-			rlvCanWearReplace |= ((eWearMask & RLV_WEAR_REPLACE) == RLV_WEAR_REPLACE);
-			rlvCanWearAdd |= ((eWearMask & RLV_WEAR_ADD) == RLV_WEAR_ADD);
-		}
+        if (RlvActions::isRlvEnabled())
+        {
+            ERlvWearMask eWearMask = RLV_WEAR_LOCKED;
+            switch (item->getType())
+            {
+                case LLAssetType::AT_BODYPART:
+                case LLAssetType::AT_CLOTHING:
+                    eWearMask = gRlvWearableLocks.canWear(item);
+                    rlvCanRemove |= (is_worn) ? gRlvWearableLocks.canRemove(item) : false;
+                    break;
+                case LLAssetType::AT_OBJECT:
+                    eWearMask = gRlvAttachmentLocks.canAttach(item);
+                    rlvCanRemove |= (is_worn) ? gRlvAttachmentLocks.canDetach(item) : false;
+                    break;
+                default:
+                    break;
+            }
+            rlvCanWearReplace |= ((eWearMask & RLV_WEAR_REPLACE) == RLV_WEAR_REPLACE);
+            rlvCanWearAdd |= ((eWearMask & RLV_WEAR_ADD) == RLV_WEAR_ADD);
+        }
 // [/RLVa:KB]
     } // for
 
@@ -1071,9 +1071,9 @@ void LLWearableItemsList::ContextMenu::updateItemsVisibility(LLContextMenu* menu
 //	setMenuItemEnabled(menu, "wear_add",			LLAppearanceMgr::instance().canAddWearables(ids));
     setMenuItemVisible(menu, "wear_replace",        n_worn == 0 && n_already_worn != 0 && can_be_worn);
 // [RLVa:KB] - Checked: 2010-09-04 (RLVa-1.2.1a) | Added: RLVa-1.2.1a
-	setMenuItemEnabled(menu, "wear_wear", 			n_already_worn == 0 && n_worn == 0 && rlvCanWearReplace);
-	setMenuItemEnabled(menu, "wear_add",			LLAppearanceMgr::instance().canAddWearables(ids) && rlvCanWearAdd);
-	setMenuItemEnabled(menu, "wear_replace",		rlvCanWearReplace);
+    setMenuItemEnabled(menu, "wear_wear", 			n_already_worn == 0 && n_worn == 0 && rlvCanWearReplace);
+    setMenuItemEnabled(menu, "wear_add",			LLAppearanceMgr::instance().canAddWearables(ids) && rlvCanWearAdd);
+    setMenuItemEnabled(menu, "wear_replace",		rlvCanWearReplace);
 // [/RLVa:KB]
     //visible only when one item selected and this item is worn
     setMenuItemVisible(menu, "touch",               !standalone && mask == MASK_ATTACHMENT && n_worn == n_items);
@@ -1091,9 +1091,9 @@ void LLWearableItemsList::ContextMenu::updateItemsVisibility(LLContextMenu* menu
     setMenuItemVisible(menu, "take_off_or_detach",  mask == (MASK_ATTACHMENT|MASK_CLOTHING));
 //	setMenuItemEnabled(menu, "take_off_or_detach",	n_worn == n_items);
 // [RLVa:KB] - Checked: 2010-09-04 (RLVa-1.2.1a) | Added: RLVa-1.2.1a
-	setMenuItemEnabled(menu, "take_off",			rlvCanRemove);
-	setMenuItemEnabled(menu, "detach",				rlvCanRemove);
-	setMenuItemEnabled(menu, "take_off_or_detach",	(n_worn == n_items) && (rlvCanRemove));
+    setMenuItemEnabled(menu, "take_off",			rlvCanRemove);
+    setMenuItemEnabled(menu, "detach",				rlvCanRemove);
+    setMenuItemEnabled(menu, "take_off_or_detach",	(n_worn == n_items) && (rlvCanRemove));
 // [/RLVa:KB]
     setMenuItemVisible(menu, "object_profile",      !standalone);
     setMenuItemEnabled(menu, "object_profile",      n_items == 1);

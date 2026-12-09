@@ -727,7 +727,7 @@ void LLViewerJoystick::handleRun(F32 inc)
 //			gAgent.setRunning();
 //			gAgent.sendWalkRun(gAgent.getRunning());
 // [RLVa:KB] - Checked: 2011-05-11 (RLVa-1.3.0i) | Added: RLVa-1.3.0i
-			gAgent.setTempRun();
+            gAgent.setTempRun();
 // [/RLVa:KB]
         }
         else if (0 == mJoystickRun)
@@ -746,7 +746,7 @@ void LLViewerJoystick::handleRun(F32 inc)
 //				gAgent.clearRunning();
 //				gAgent.sendWalkRun(gAgent.getRunning());
 // [RLVa:KB] - Checked: 2011-05-11 (RLVa-1.3.0i) | Added: RLVa-1.3.0i
-				gAgent.clearTempRun();
+                gAgent.clearTempRun();
 // [/RLVa:KB]
             }
         }

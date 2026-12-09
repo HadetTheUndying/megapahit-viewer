@@ -3367,17 +3367,17 @@ bool LLAppViewer::initConfiguration()
     LLError::LLUserWarningMsg::setOutOfMemoryStrings(LLTrans::getString("MBOutOfMemoryTitle"), LLTrans::getString("MBOutOfMemoryErr"));
 // [RLVa:KB] - Patch: RLVa-2.1.0
     if (LLControlVariable* pControl = gSavedSettings.getControl(RlvSettingNames::Main))
-	{
-		if ( (pControl->getValue().asBoolean()) && (pControl->hasUnsavedValue()) )
-		{
-			pControl->resetToDefault();
-			pControl->setValue(false);
+    {
+        if ( (pControl->getValue().asBoolean()) && (pControl->hasUnsavedValue()) )
+        {
+            pControl->resetToDefault();
+            pControl->setValue(false);
 
-			std::ostringstream msg;
-			msg << LLTrans::getString("RLVaToggleMessageLogin", LLSD().with("[STATE]", LLTrans::getString("RLVaToggleDisabled")));
-			OSMessageBox(msg.str(), LLStringUtil::null, OSMB_OK);
-		}
-	}
+            std::ostringstream msg;
+            msg << LLTrans::getString("RLVaToggleMessageLogin", LLSD().with("[STATE]", LLTrans::getString("RLVaToggleDisabled")));
+            OSMessageBox(msg.str(), LLStringUtil::null, OSMB_OK);
+        }
+    }
 // [/RLVa:KB]
 
     return true; // Config was successful.
@@ -3773,8 +3773,8 @@ LLSD LLAppViewer::getViewerInfo() const
     if (region)
     {
 // [RLVa:KB] - Checked: 2014-02-24 (RLVa-1.4.10)
-		if (RlvActions::canShowLocation())
-		{
+        if (RlvActions::canShowLocation())
+        {
 // [/RLVa:KB]
         LLVector3d pos = gAgent.getPositionGlobal();
         info["POSITION"] = ll_sd_from_vector3d(pos);
@@ -3788,12 +3788,12 @@ LLSD LLAppViewer::getViewerInfo() const
         LLAgentUI::buildSLURL(slurl);
         info["SLURL"] = slurl.getSLURLString();
 // [RLVa:KB] - Checked: 2014-02-24 (RLVa-1.4.10)
-		}
-		else
-		{
-			info["REGION"] = RlvStrings::getString(RlvStringKeys::Hidden::Region);
-		}
-		info["SERVER_VERSION"] = gLastVersionChannel;
+        }
+        else
+        {
+            info["REGION"] = RlvStrings::getString(RlvStringKeys::Hidden::Region);
+        }
+        info["SERVER_VERSION"] = gLastVersionChannel;
 // [/RLVa:KB]
     }
 
@@ -3845,7 +3845,7 @@ LLSD LLAppViewer::getViewerInfo() const
 
     info["RLV_VERSION"] = RlvActions::isRlvEnabled() ? RlvStrings::getVersionAbout() : "(disabled)";
 // [RLVa:KB] - Checked: 2010-04-18 (RLVa-1.2.0)
-	info["RLV_VERSION"] = (rlv_handler_t::isEnabled()) ? RlvStrings::getVersionAbout() : "(disabled)";
+    info["RLV_VERSION"] = (rlv_handler_t::isEnabled()) ? RlvStrings::getVersionAbout() : "(disabled)";
 // [/RLVa:KB]
     info["OPENGL_VERSION"] = ll_safe_string((const char*)(glGetString(GL_VERSION)));
 
@@ -4019,7 +4019,7 @@ std::string LLAppViewer::getViewerInfoString(bool default_string) const
     if (info.has("REGION"))
     {
 // [RLVa:KB] - Checked: 2014-02-24 (RLVa-1.4.10)
-		support << "\n\n" << LLTrans::getString( (RlvActions::canShowLocation()) ? "AboutPosition" : "AboutPositionRLVShowLoc", args, default_string);
+        support << "\n\n" << LLTrans::getString( (RlvActions::canShowLocation()) ? "AboutPosition" : "AboutPositionRLVShowLoc", args, default_string);
 // [/RLVa:KB]
 //		support << "\n\n" << LLTrans::getString("AboutPosition", args);
     }
@@ -6471,12 +6471,12 @@ void LLAppViewer::disconnectViewer()
     LLSidepanelInventory::cleanup();
 
 // [SL:KB] - Patch: Appearance-Misc | Checked: 2013-02-12 (Catznip-3.4)
-	// Destroying all objects below will trigger attachment detaching code and attempt to remove the COF links for them
-	LLAppearanceMgr::instance().setAttachmentInvLinkEnable(false);
+    // Destroying all objects below will trigger attachment detaching code and attempt to remove the COF links for them
+    LLAppearanceMgr::instance().setAttachmentInvLinkEnable(false);
 // [/SL:KB]
 
 // [RLVa:KB] - Checked: RLVa-2.3 (Housekeeping)
-	SUBSYSTEM_CLEANUP(RlvHandler);
+    SUBSYSTEM_CLEANUP(RlvHandler);
 // [/RLVa:KB]
 
     gAgentWearables.cleanup();

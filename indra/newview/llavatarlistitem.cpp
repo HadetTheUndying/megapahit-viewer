@@ -83,7 +83,7 @@ LLAvatarListItem::LLAvatarListItem(bool not_from_ui_factory/* = true*/)
     mShowInfoBtn(true),
     mShowProfileBtn(true),
 // [RLVa:KB] - Checked: RLVa-1.2.0
-	mRlvCheckShowNames(false),
+    mRlvCheckShowNames(false),
 // [/RLVa:KB]
     mShowPermissions(false),
     mShowCompleteName(false),
@@ -195,9 +195,9 @@ void LLAvatarListItem::onMouseEnter(S32 x, S32 y, MASK mask)
 //	mInfoBtn->setVisible(mShowInfoBtn);
 //	mProfileBtn->setVisible(mShowProfileBtn);
 // [RLVa:KB] - Checked: RLVa-1.2.0
-	bool fRlvCanShowName = (!mRlvCheckShowNames) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, mAvatarId));
-	mInfoBtn->setVisible( (mShowInfoBtn) && (fRlvCanShowName) );
-	mProfileBtn->setVisible( (mShowProfileBtn) && (fRlvCanShowName) );
+    bool fRlvCanShowName = (!mRlvCheckShowNames) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, mAvatarId));
+    mInfoBtn->setVisible( (mShowInfoBtn) && (fRlvCanShowName) );
+    mProfileBtn->setVisible( (mShowProfileBtn) && (fRlvCanShowName) );
 // [/RLVa:KB]
 
     mHovered = true;
@@ -398,7 +398,7 @@ bool LLAvatarListItem::handleDoubleClick(S32 x, S32 y, MASK mask)
 {
 //	if(mInfoBtn->getRect().pointInRect(x, y))
 // [RVLa:KB] - Checked: RLVa-1.2.2
-	if ( (mInfoBtn->getVisible()) && (mInfoBtn->getEnabled()) && (mInfoBtn->getRect().pointInRect(x, y)) )
+    if ( (mInfoBtn->getVisible()) && (mInfoBtn->getEnabled()) && (mInfoBtn->getRect().pointInRect(x, y)) )
 // [/SL:KB]
     {
         onInfoBtnClick();
@@ -406,7 +406,7 @@ bool LLAvatarListItem::handleDoubleClick(S32 x, S32 y, MASK mask)
     }
 //	if(mProfileBtn->getRect().pointInRect(x, y))
 // [RLVa:KB] - Checked: RLVa-1.2.2
-	if ( (mProfileBtn->getVisible()) && (mProfileBtn->getEnabled()) && (mProfileBtn->getRect().pointInRect(x, y)) )
+    if ( (mProfileBtn->getVisible()) && (mProfileBtn->getEnabled()) && (mProfileBtn->getRect().pointInRect(x, y)) )
 // [/SL:KB]
     {
         onProfileBtnClick();
@@ -470,12 +470,12 @@ void LLAvatarListItem::onAvatarNameCache(const LLAvatarName& av_name)
 //	setAvatarName(name_string);
 //	setAvatarToolTip(av_name.getUserName());
 // [RLVa:KB] - Checked: RLVa-1.2.2
-	bool fRlvCanShowName = (!mRlvCheckShowNames) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, mAvatarId));
+    bool fRlvCanShowName = (!mRlvCheckShowNames) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, mAvatarId));
 
-	setAvatarName( (fRlvCanShowName) ?  name_string : RlvStrings::getAnonym(av_name) );
-	setAvatarToolTip( (fRlvCanShowName) ? av_name.getUserName() : RlvStrings::getAnonym(av_name) );
-	// TODO-RLVa: bit of a hack putting this here. Maybe find a better way?
-	mAvatarIcon->setDrawTooltip(fRlvCanShowName);
+    setAvatarName( (fRlvCanShowName) ?  name_string : RlvStrings::getAnonym(av_name) );
+    setAvatarToolTip( (fRlvCanShowName) ? av_name.getUserName() : RlvStrings::getAnonym(av_name) );
+    // TODO-RLVa: bit of a hack putting this here. Maybe find a better way?
+    mAvatarIcon->setDrawTooltip(fRlvCanShowName);
 // [/RLVa:KB]
 
     //requesting the list to resort

@@ -821,12 +821,12 @@ void LLFloaterIMNearbyChat::sendChatFromViewer(const LLWString &wtext, EChatType
     }
 
 // [RLVa:KB] - Checked: 2010-03-27 (RLVa-1.2.0b) | Modified: RLVa-1.2.0b
-	if ( (0 == channel) && (RlvActions::isRlvEnabled()) )
-	{
-		// Adjust the (public) chat "volume" on chat and gestures (also takes care of playing the proper animation)
-		type = RlvActions::checkChatVolume(type);
-		animate &= !RlvActions::hasBehaviour( (!RlvUtil::isEmote(utf8_text)) ? RLV_BHVR_REDIRCHAT : RLV_BHVR_REDIREMOTE );
-	}
+    if ( (0 == channel) && (RlvActions::isRlvEnabled()) )
+    {
+        // Adjust the (public) chat "volume" on chat and gestures (also takes care of playing the proper animation)
+        type = RlvActions::checkChatVolume(type);
+        animate &= !RlvActions::hasBehaviour( (!RlvUtil::isEmote(utf8_text)) ? RLV_BHVR_REDIRCHAT : RLV_BHVR_REDIREMOTE );
+    }
 // [/RLVa:KB]
 
     // Don't animate for chats people can't hear (chat to scripts)
@@ -980,44 +980,44 @@ void send_chat_from_viewer(std::string utf8_out_text, EChatType type, S32 channe
 // [/RLVa:KB]
 {
 // [RLVa:KB] - Checked: 2010-02-27 (RLVa-1.2.0b) | Modified: RLVa-1.2.0a
-	// Only process chat messages (ie not CHAT_TYPE_START, CHAT_TYPE_STOP, etc)
-	if ( (RlvActions::isRlvEnabled()) && ( (CHAT_TYPE_WHISPER == type) || (CHAT_TYPE_NORMAL == type) || (CHAT_TYPE_SHOUT == type) ) )
-	{
-		if (0 == channel)
-		{
-			// Clamp the volume of the chat if needed
-			type = RlvActions::checkChatVolume(type);
+    // Only process chat messages (ie not CHAT_TYPE_START, CHAT_TYPE_STOP, etc)
+    if ( (RlvActions::isRlvEnabled()) && ( (CHAT_TYPE_WHISPER == type) || (CHAT_TYPE_NORMAL == type) || (CHAT_TYPE_SHOUT == type) ) )
+    {
+        if (0 == channel)
+        {
+            // Clamp the volume of the chat if needed
+            type = RlvActions::checkChatVolume(type);
 
-			// Redirect chat if needed
-			if ( ( (gRlvHandler.hasBehaviour(RLV_BHVR_REDIRCHAT) || (gRlvHandler.hasBehaviour(RLV_BHVR_REDIREMOTE)) ) && 
-				 (gRlvHandler.redirectChatOrEmote(utf8_out_text)) ) )
-			{
-				return;
-			}
+            // Redirect chat if needed
+            if ( ( (gRlvHandler.hasBehaviour(RLV_BHVR_REDIRCHAT) || (gRlvHandler.hasBehaviour(RLV_BHVR_REDIREMOTE)) ) && 
+                 (gRlvHandler.redirectChatOrEmote(utf8_out_text)) ) )
+            {
+                return;
+            }
 
-			// Filter public chat if sendchat restricted
-			if (gRlvHandler.hasBehaviour(RLV_BHVR_SENDCHAT))
-				gRlvHandler.filterChat(utf8_out_text, true);
-		}
-		else
-		{
-			// Don't allow chat on a non-public channel if sendchannel restricted (unless the channel is an exception)
-			if (!RlvActions::canSendChannel(channel))
-				return;
+            // Filter public chat if sendchat restricted
+            if (gRlvHandler.hasBehaviour(RLV_BHVR_SENDCHAT))
+                gRlvHandler.filterChat(utf8_out_text, true);
+        }
+        else
+        {
+            // Don't allow chat on a non-public channel if sendchannel restricted (unless the channel is an exception)
+            if (!RlvActions::canSendChannel(channel))
+                return;
 
-			// Don't allow chat on debug channel if @sendchat, @redirchat or @rediremote restricted (shows as public chat on viewers)
-			if (CHAT_CHANNEL_DEBUG == channel)
-			{
-				bool fIsEmote = RlvUtil::isEmote(utf8_out_text);
-				if ( (gRlvHandler.hasBehaviour(RLV_BHVR_SENDCHAT)) || 
-					 ((!fIsEmote) && (gRlvHandler.hasBehaviour(RLV_BHVR_REDIRCHAT))) || 
-					 ((fIsEmote) && (gRlvHandler.hasBehaviour(RLV_BHVR_REDIREMOTE))) )
-				{
-					return;
-				}
-			}
-		}
-	}
+            // Don't allow chat on debug channel if @sendchat, @redirchat or @rediremote restricted (shows as public chat on viewers)
+            if (CHAT_CHANNEL_DEBUG == channel)
+            {
+                bool fIsEmote = RlvUtil::isEmote(utf8_out_text);
+                if ( (gRlvHandler.hasBehaviour(RLV_BHVR_SENDCHAT)) || 
+                     ((!fIsEmote) && (gRlvHandler.hasBehaviour(RLV_BHVR_REDIRCHAT))) || 
+                     ((fIsEmote) && (gRlvHandler.hasBehaviour(RLV_BHVR_REDIREMOTE))) )
+                {
+                    return;
+                }
+            }
+        }
+    }
 // [/RLVa:KB]
 
     LL_DEBUGS("UIUsage") << "Nearby chat, text " << utf8_out_text << " type " << type << " channel " << channel << LL_ENDL;

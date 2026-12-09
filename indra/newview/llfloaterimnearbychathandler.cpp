@@ -547,21 +547,21 @@ void LLFloaterIMNearbyChatHandler::processChat(const LLChat& chat_msg,
         return; // don't process empty messages
 
 // [RLVa:KB] - Checked: 2010-04-20 (RLVa-1.2.0f) | Modified: RLVa-1.2.0f
-	if (RlvActions::isRlvEnabled())
-	{
-		// NOTE-RLVa: we can only filter the *message* here since most everything else will already be part of "args" as well
-		LLChat& tmp_chat = const_cast<LLChat&>(chat_msg);
-		if ( (!RlvActions::canShowLocation()) && (!tmp_chat.mRlvLocFiltered) && (CHAT_SOURCE_AGENT != tmp_chat.mSourceType) )
-		{
-			RlvUtil::filterLocation(tmp_chat.mText);
-			tmp_chat.mRlvLocFiltered = TRUE;
-		}
-		if ( (!RlvActions::canShowName(RlvActions::SNC_DEFAULT)) && (!tmp_chat.mRlvNamesFiltered) && (CHAT_SOURCE_AGENT != tmp_chat.mSourceType) )
-		{
-			RlvUtil::filterNames(tmp_chat.mText);
-			tmp_chat.mRlvNamesFiltered = TRUE;
-		}
-	}
+    if (RlvActions::isRlvEnabled())
+    {
+        // NOTE-RLVa: we can only filter the *message* here since most everything else will already be part of "args" as well
+        LLChat& tmp_chat = const_cast<LLChat&>(chat_msg);
+        if ( (!RlvActions::canShowLocation()) && (!tmp_chat.mRlvLocFiltered) && (CHAT_SOURCE_AGENT != tmp_chat.mSourceType) )
+        {
+            RlvUtil::filterLocation(tmp_chat.mText);
+            tmp_chat.mRlvLocFiltered = TRUE;
+        }
+        if ( (!RlvActions::canShowName(RlvActions::SNC_DEFAULT)) && (!tmp_chat.mRlvNamesFiltered) && (CHAT_SOURCE_AGENT != tmp_chat.mSourceType) )
+        {
+            RlvUtil::filterNames(tmp_chat.mText);
+            tmp_chat.mRlvNamesFiltered = TRUE;
+        }
+    }
 // [/RLVa:KB]
 
     LLFloaterReg::getInstance("im_container");
@@ -579,7 +579,7 @@ void LLFloaterIMNearbyChatHandler::processChat(const LLChat& chat_msg,
     // Pass sender info so that it can be rendered properly (STORM-1021).
 //	chat["sender_slurl"] = LLViewerChat::getSenderSLURL(chat_msg, args);
 // [RLVa:KB] - Checked: 2011-12-13 (RLVa-1.4.6) | Added: RLVa-1.4.6
-	if ((CHAT_SOURCE_AGENT != chat_msg.mSourceType) || (!chat_msg.mRlvNamesFiltered))
+    if ((CHAT_SOURCE_AGENT != chat_msg.mSourceType) || (!chat_msg.mRlvNamesFiltered))
     chat["sender_slurl"] = LLViewerChat::getSenderSLURL(chat_msg, args);
 // [/RLVa:KB]
 
@@ -649,7 +649,7 @@ void LLFloaterIMNearbyChatHandler::processChat(const LLChat& chat_msg,
 
         // Add sender to the recent people list.
 // [RLVa:KB] - Checked: RLVa-2.0.0
-		if ( (!RlvActions::isRlvEnabled()) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, chat_msg.mFromID)) )
+        if ( (!RlvActions::isRlvEnabled()) || (RlvActions::canShowName(RlvActions::SNC_DEFAULT, chat_msg.mFromID)) )
         LLRecentPeople::instance().add(chat_msg.mFromID);
 // [/RLVa:KB]
 // 		LLRecentPeople::instance().add(chat_msg.mFromID);
@@ -755,8 +755,8 @@ void LLFloaterIMNearbyChatHandler::processChat(const LLChat& chat_msg,
             id.generate();
             chat["id"] = id;
 // [RLVa:KB] - Checked: RLVa-1.2.0
-			if (RlvActions::isRlvEnabled())
-				chat["show_icon_tooltip"] = !chat_msg.mRlvNamesFiltered;
+            if (RlvActions::isRlvEnabled())
+                chat["show_icon_tooltip"] = !chat_msg.mRlvNamesFiltered;
 // [/RLVa:KB]
             std::string r_color_name = "White";
             F32 r_color_alpha = 1.0f;

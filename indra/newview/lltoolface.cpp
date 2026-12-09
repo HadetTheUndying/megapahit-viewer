@@ -94,10 +94,10 @@ void LLToolFace::pickCallback(const LLPickInfo& pick_info)
         }
 
 // [RLVa:KB] - Checked: RLVa-1.3.0
-		if ( (RlvActions::isRlvEnabled()) && ((!RlvActions::canEdit(hit_obj)) || (!RlvActions::canInteract(hit_obj, pick_info.mObjectOffset))) )
-		{
-			return;
-		}
+        if ( (RlvActions::isRlvEnabled()) && ((!RlvActions::canEdit(hit_obj)) || (!RlvActions::canInteract(hit_obj, pick_info.mObjectOffset))) )
+        {
+            return;
+        }
 // [/RLVa:KB]
 
         // ...clicked on a world object, try to pick the appropriate face

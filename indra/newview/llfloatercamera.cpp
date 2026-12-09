@@ -659,10 +659,10 @@ void LLFloaterCamera::onClickCameraItem(const LLSD& param)
 void LLFloaterCamera::switchToPreset(const std::string& name)
 {
 // [RLVa:KB] - @setcam family
-	if (RlvActions::isCameraPresetLocked())
-	{
-		return;
-	}
+    if (RlvActions::isCameraPresetLocked())
+    {
+        return;
+    }
 // [/RLVa:KB]
 
     sFreeCamera = false;

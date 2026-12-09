@@ -220,7 +220,7 @@ public:
     void setDisplayModeratorRole(bool displayRole);
     void setGroupBanVisible(bool visible) { mDisplayGroupBanOptions = visible; }
 // [RLVa:KB] - @shownames
-	void setRlvCheckShowNames(bool fRlvCheckShowNames) { mRlvCheckShowNames = fRlvCheckShowNames; }
+    void setRlvCheckShowNames(bool fRlvCheckShowNames) { mRlvCheckShowNames = fRlvCheckShowNames; }
 // [/RLVa:KB]
 
 
@@ -232,7 +232,7 @@ private:
     bool mIsModerator;           // default is false
     bool mDisplayModeratorLabel; // default is false
 // [RLVa:KB] - @shownames
-	bool mRlvCheckShowNames;
+    bool mRlvCheckShowNames;
 // [/RLVa:KB]
     std::string mDisplayName;
     F64  mDistToAgent;  // Distance to the agent. A negative (meaningless) value means the distance has not been set.

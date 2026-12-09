@@ -58,15 +58,15 @@ LLToolGun::LLToolGun( LLToolComposite* composite )
 void LLToolGun::handleSelect()
 {
 // [RLVa:KB] - Checked: 2014-02-24 (RLVa-1.4.10)
-	if (gFocusMgr.getAppHasFocus())
-	{
+    if (gFocusMgr.getAppHasFocus())
+    {
 // [/RLVa:KB]
     gViewerWindow->hideCursor();
     gViewerWindow->moveCursorToCenter();
     gViewerWindow->getWindow()->setMouseClipping(true);
     mIsSelected = true;
 // [RLVa:KB] - Checked: 2014-02-24 (RLVa-1.4.10)
-	}
+    }
 // [/RLVa:KB]
 }
 

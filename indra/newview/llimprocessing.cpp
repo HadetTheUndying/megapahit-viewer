@@ -271,7 +271,7 @@ void inventory_offer_handler(LLOfferInfo* info)
     else
     {
 // [SL:KB] - Patch: UI-Notifications | Checked: 2011-04-11 (Catznip-2.5.0a) | Added: Catznip-2.5.0a
-		args["NAME_LABEL"] = LLSLURL("agent", info->mFromID, "completename").getSLURLString();
+        args["NAME_LABEL"] = LLSLURL("agent", info->mFromID, "completename").getSLURLString();
 // [/SL:KB]
         args["NAME_SLURL"] = LLSLURL("agent", info->mFromID, "about").getSLURLString();
     }
@@ -284,12 +284,12 @@ void inventory_offer_handler(LLOfferInfo* info)
     if (info->mFromObject && !bAutoAccept)
     {
 // [RLVa:KB] - Checked: RLVa-1.2.2
-		// Only filter if the object owner is a nearby agent
-		if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, info->mFromID)) && (RlvUtil::isNearbyAgent(info->mFromID)) )
-		{
-			payload["rlv_shownames"] = TRUE;
-			args["NAME_SLURL"] = LLSLURL("agent", info->mFromID, "rlvanonym").getSLURLString();
-		}
+        // Only filter if the object owner is a nearby agent
+        if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, info->mFromID)) && (RlvUtil::isNearbyAgent(info->mFromID)) )
+        {
+            payload["rlv_shownames"] = TRUE;
+            args["NAME_SLURL"] = LLSLURL("agent", info->mFromID, "rlvanonym").getSLURLString();
+        }
 // [/RLVa:KB]
 
         // Inventory Slurls don't currently work for non agent transfers, so only display the object name.
@@ -307,15 +307,15 @@ void inventory_offer_handler(LLOfferInfo* info)
     else // Agent -> Agent Inventory Offer
     {
 // [RLVa:KB] - Checked: RLVa-2.0.1
-		// Only filter if the offer is from a nearby agent and if there's no open IM session (doesn't necessarily have to be focused)
-		bool fRlvCanShowName = (!RlvActions::isRlvEnabled()) ||
-			(RlvActions::canShowName(RlvActions::SNC_DEFAULT, info->mFromID)) || (!RlvUtil::isNearbyAgent(info->mFromID)) || (RlvUIEnabler::hasOpenIM(info->mFromID)) || (RlvUIEnabler::hasOpenProfile(info->mFromID));
-		if (!fRlvCanShowName)
-		{
-			payload["rlv_shownames"] = TRUE;
-			args["NAME"] = RlvStrings::getAnonym(info->mFromName);
-			args["NAME_SLURL"] = LLSLURL("agent", info->mFromID, "rlvanonym").getSLURLString();
-		}
+        // Only filter if the offer is from a nearby agent and if there's no open IM session (doesn't necessarily have to be focused)
+        bool fRlvCanShowName = (!RlvActions::isRlvEnabled()) ||
+            (RlvActions::canShowName(RlvActions::SNC_DEFAULT, info->mFromID)) || (!RlvUtil::isNearbyAgent(info->mFromID)) || (RlvUIEnabler::hasOpenIM(info->mFromID)) || (RlvUIEnabler::hasOpenProfile(info->mFromID));
+        if (!fRlvCanShowName)
+        {
+            payload["rlv_shownames"] = TRUE;
+            args["NAME"] = RlvStrings::getAnonym(info->mFromName);
+            args["NAME_SLURL"] = LLSLURL("agent", info->mFromID, "rlvanonym").getSLURLString();
+        }
 // [/RLVa:KB]
 
         p.responder = info;
@@ -562,11 +562,11 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                 // Prelude with global IMs
             }
 // [RLVa:KB] - Checked: RLVa-2.1.0
-			else if ( (RlvActions::isRlvEnabled()) && (offline == IM_ONLINE) && (!is_muted) && ((!accept_im_from_only_friend) || (is_friend)) &&
-					  (message.length() > 3) && (RLV_CMD_PREFIX == message[0]) && (RlvHandler::instance().processIMQuery(from_id, message)) )
-			{
-				// Eat the message and do nothing
-			}
+            else if ( (RlvActions::isRlvEnabled()) && (offline == IM_ONLINE) && (!is_muted) && ((!accept_im_from_only_friend) || (is_friend)) &&
+                      (message.length() > 3) && (RLV_CMD_PREFIX == message[0]) && (RlvHandler::instance().processIMQuery(from_id, message)) )
+            {
+                // Eat the message and do nothing
+            }
 // [/RLVa:KB]
 //            else if (offline == IM_ONLINE
 //                && is_do_not_disturb
@@ -576,8 +576,8 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             else if (offline == IM_ONLINE
                 && is_do_not_disturb
                 && from_id.notNull() //not a system message
-				&& to_id.notNull() //not global message
-				&& RlvActions::canReceiveIM(from_id))
+                && to_id.notNull() //not global message
+                && RlvActions::canReceiveIM(from_id))
 // [/RLVa:KB]
             {
 
@@ -651,13 +651,13 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                 }
 
 // [RLVa:KB] - Checked: 2010-11-30 (RLVa-1.3.0)
-				// Don't block offline IMs, or IMs from Lindens
-				if ( (rlv_handler_t::isEnabled()) && (offline != IM_OFFLINE) && (!RlvActions::canReceiveIM(from_id)) && (!LLMuteList::getInstance()->isLinden(original_name) ))
-				{
-					if (!mute_im)
-						RlvUtil::sendBusyMessage(from_id, RlvStrings::getString(RlvStringKeys::Blocked::RecvImRemote), session_id);
-					buffer = RlvStrings::getString(RlvStringKeys::Blocked::RecvIm);
-				}
+                // Don't block offline IMs, or IMs from Lindens
+                if ( (rlv_handler_t::isEnabled()) && (offline != IM_OFFLINE) && (!RlvActions::canReceiveIM(from_id)) && (!LLMuteList::getInstance()->isLinden(original_name) ))
+                {
+                    if (!mute_im)
+                        RlvUtil::sendBusyMessage(from_id, RlvStrings::getString(RlvStringKeys::Blocked::RecvImRemote), session_id);
+                    buffer = RlvStrings::getString(RlvStringKeys::Blocked::RecvIm);
+                }
 // [/RLVa:KB]
 
                 if (!mute_im)
@@ -1037,14 +1037,14 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
 //            args["NAME"] = LLSLURL("agent", from_id, "completename").getSLURLString();;
 //            args["ORIGINAL_NAME"] = original_name;
 // [RLVa:KB] - Checked: RLVa-1.2.2
-			// Only anonymize the name if the agent is nearby, there isn't an open IM session to them and their profile isn't open
-			bool fRlvCanShowName = (!RlvActions::isRlvEnabled()) ||
-				(RlvActions::canShowName(RlvActions::SNC_DEFAULT, from_id)) || (!RlvUtil::isNearbyAgent(from_id)) || (RlvUIEnabler::hasOpenProfile(from_id)) || (RlvUIEnabler::hasOpenIM(from_id));
-			args["NAME"] = LLSLURL("agent", from_id, (fRlvCanShowName) ? "completename" : "rlvanonym").getSLURLString();
-			if (RlvActions::canShowName(RlvActions::SNC_DEFAULT, from_id))
+            // Only anonymize the name if the agent is nearby, there isn't an open IM session to them and their profile isn't open
+            bool fRlvCanShowName = (!RlvActions::isRlvEnabled()) ||
+                (RlvActions::canShowName(RlvActions::SNC_DEFAULT, from_id)) || (!RlvUtil::isNearbyAgent(from_id)) || (RlvUIEnabler::hasOpenProfile(from_id)) || (RlvUIEnabler::hasOpenIM(from_id));
+            args["NAME"] = LLSLURL("agent", from_id, (fRlvCanShowName) ? "completename" : "rlvanonym").getSLURLString();
+            if (RlvActions::canShowName(RlvActions::SNC_DEFAULT, from_id))
             args["ORIGINAL_NAME"] = original_name;
-			else
-				args["ORIGINAL_NAME"] = RlvStrings::getAnonym(original_name);
+            else
+                args["ORIGINAL_NAME"] = RlvStrings::getAnonym(original_name);
 // [/RLVa:KB]
             LLSD payload;
             payload["from_id"] = from_id;
@@ -1058,10 +1058,10 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
         {
 //            args["NAME"] = LLSLURL("agent", from_id, "completename").getSLURLString();;
 // [RLVa:KB] - Checked: RLVa-1.2.2
-			// Only anonymize the name if the agent is nearby, there isn't an open IM session to them and their profile isn't open
-			bool fRlvCanShowName = (!RlvActions::isRlvEnabled()) ||
-				(RlvActions::canShowName(RlvActions::SNC_DEFAULT, from_id)) || (!RlvUtil::isNearbyAgent(from_id)) || (RlvUIEnabler::hasOpenProfile(from_id)) || (RlvUIEnabler::hasOpenIM(from_id));
-			args["NAME"] = LLSLURL("agent", from_id, (fRlvCanShowName) ? "completename" : "rlvanonym").getSLURLString();;
+            // Only anonymize the name if the agent is nearby, there isn't an open IM session to them and their profile isn't open
+            bool fRlvCanShowName = (!RlvActions::isRlvEnabled()) ||
+                (RlvActions::canShowName(RlvActions::SNC_DEFAULT, from_id)) || (!RlvUtil::isNearbyAgent(from_id)) || (RlvUIEnabler::hasOpenProfile(from_id)) || (RlvUIEnabler::hasOpenIM(from_id));
+            args["NAME"] = LLSLURL("agent", from_id, (fRlvCanShowName) ? "completename" : "rlvanonym").getSLURLString();;
 // [/RLVa:KB]
             LLSD payload;
             payload["from_id"] = from_id;
@@ -1125,23 +1125,23 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             LLSD query_string;
             query_string["owner"] = from_id;
 // [RLVa:KB] - Checked: RLVa-1.2.0
-			if (RlvActions::isRlvEnabled())
-			{
-				// NOTE: the chat message itself will be filtered in LLNearbyChatHandler::processChat()
-				if ( (!RlvActions::canShowName(RlvActions::SNC_DEFAULT)) && (!from_group) && (RlvUtil::isNearbyAgent(from_id)) )
-				{
-					query_string["rlv_shownames"] = TRUE;
+            if (RlvActions::isRlvEnabled())
+            {
+                // NOTE: the chat message itself will be filtered in LLNearbyChatHandler::processChat()
+                if ( (!RlvActions::canShowName(RlvActions::SNC_DEFAULT)) && (!from_group) && (RlvUtil::isNearbyAgent(from_id)) )
+                {
+                    query_string["rlv_shownames"] = TRUE;
 
-					RlvUtil::filterNames(name);
-					chat.mFromName = name;
-				}
-				if (!RlvActions::canShowLocation())
-				{
-					std::string::size_type idxPos = location.find('/');
-					if ( (std::string::npos != idxPos) && (RlvUtil::isNearbyRegion(location.substr(0, idxPos))) )
-						location = RlvStrings::getString(RlvStringKeys::Hidden::Region);
-				}
-			}
+                    RlvUtil::filterNames(name);
+                    chat.mFromName = name;
+                }
+                if (!RlvActions::canShowLocation())
+                {
+                    std::string::size_type idxPos = location.find('/');
+                    if ( (std::string::npos != idxPos) && (RlvUtil::isNearbyRegion(location.substr(0, idxPos))) )
+                        location = RlvStrings::getString(RlvStringKeys::Hidden::Region);
+                }
+            }
 // [/RLVa:KB]
             query_string["slurl"] = location;
             query_string["name"] = name;
@@ -1152,7 +1152,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
 
 //           chat.mURL = LLSLURL("objectim", session_id, "").getSLURLString();
 // [SL:KB] - Checked: 2010-11-02 (RLVa-1.2.2a) | Added: RLVa-1.2.2a
-			chat.mURL = LLSLURL("objectim", session_id, LLURI::mapToQueryString(query_string)).getSLURLString();
+            chat.mURL = LLSLURL("objectim", session_id, LLURI::mapToQueryString(query_string)).getSLURLString();
 // [/SL:KB]
             chat.mText = message;
 
@@ -1306,10 +1306,10 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
         case IM_TELEPORT_REQUEST:
         {
  // [RLVa:KB] - Checked: RLVa-1.4.9
-			// If we auto-accept the offer/request then this will override DnD status (but we'll still let the other party know later)
-			bool fRlvAutoAccept = (rlv_handler_t::isEnabled()) &&
-				( ((IM_LURE_USER == dialog) && (RlvActions::autoAcceptTeleportOffer(from_id))) ||
-				  ((IM_TELEPORT_REQUEST == dialog) && (RlvActions::autoAcceptTeleportRequest(from_id))) );
+            // If we auto-accept the offer/request then this will override DnD status (but we'll still let the other party know later)
+            bool fRlvAutoAccept = (rlv_handler_t::isEnabled()) &&
+                ( ((IM_LURE_USER == dialog) && (RlvActions::autoAcceptTeleportOffer(from_id))) ||
+                  ((IM_TELEPORT_REQUEST == dialog) && (RlvActions::autoAcceptTeleportRequest(from_id))) );
 // [/RLVa:KB]
 
             static LLCachedControl<bool> block_teleport_offers(gSavedSettings, "BlockTeleportOffers");
@@ -1325,7 +1325,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             {
 //				if (is_do_not_disturb) 
 // [RLVa:KB] - Checked: RLVa-1.4.9
-				if ( (is_do_not_disturb) && (!fRlvAutoAccept) )
+                if ( (is_do_not_disturb) && (!fRlvAutoAccept) )
 // [/RLVa:KB]
                 {
                     send_do_not_disturb_message(gMessageSystem, from_id);
@@ -1385,31 +1385,31 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                 }
 
 // [RLVa:KB] - Checked: RLVa-1.4.9
-				if (rlv_handler_t::isEnabled())
-				{
+                if (rlv_handler_t::isEnabled())
+                {
                     bool fBlockTpLure = (IM_LURE_USER == dialog) && (!RlvActions::canAcceptTpOffer(from_id));
                     bool fBlockTpRequest = (IM_TELEPORT_REQUEST == dialog) && (!RlvActions::canAcceptTpRequest(from_id));
-					if ( fBlockTpLure || fBlockTpRequest )
-					{
-						RlvUtil::sendBusyMessage(from_id, RlvStrings::getString(fBlockTpLure ? RlvStringKeys::Blocked::TpLureRemote : RlvStringKeys::Blocked::TpRequestRemote));
-						if (is_do_not_disturb)
-							send_do_not_disturb_message(gMessageSystem, from_id);
-						return;
-					}
+                    if ( fBlockTpLure || fBlockTpRequest )
+                    {
+                        RlvUtil::sendBusyMessage(from_id, RlvStrings::getString(fBlockTpLure ? RlvStringKeys::Blocked::TpLureRemote : RlvStringKeys::Blocked::TpRequestRemote));
+                        if (is_do_not_disturb)
+                            send_do_not_disturb_message(gMessageSystem, from_id);
+                        return;
+                    }
 
-					// Censor message if: 1) restricted from receiving IMs from the sender, or 2) teleport offer/request and @showloc=n restricted
-					if ( (!RlvActions::canReceiveIM(from_id)) || 
-						 ((gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC)) && (IM_LURE_USER == dialog || IM_TELEPORT_REQUEST == dialog)) )
-					{
-						message = RlvStrings::getString(RlvStringKeys::Hidden::Generic);
-					}
-				}
+                    // Censor message if: 1) restricted from receiving IMs from the sender, or 2) teleport offer/request and @showloc=n restricted
+                    if ( (!RlvActions::canReceiveIM(from_id)) || 
+                         ((gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC)) && (IM_LURE_USER == dialog || IM_TELEPORT_REQUEST == dialog)) )
+                    {
+                        message = RlvStrings::getString(RlvStringKeys::Hidden::Generic);
+                    }
+                }
 // [/RLVa:KB]
 
                 LLSD args;
                 // *TODO: Translate -> [FIRST] [LAST] (maybe)
 // [SL:KB] - Patch: UI-Notifications | Checked: 2011-04-11 (Catznip-2.5.0a) | Added: Catznip-2.5.0a
-				args["NAME_LABEL"] = LLSLURL("agent", from_id, "completename").getSLURLString();
+                args["NAME_LABEL"] = LLSLURL("agent", from_id, "completename").getSLURLString();
 // [/SL:KB]
                 args["NAME_SLURL"] = LLSLURL("agent", from_id, "about").getSLURLString();
                 args["MESSAGE"] = message;
@@ -1456,16 +1456,16 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                     params.payload = payload;
 
 // [RLVa:KB] - Checked: RLVa-1.4.9
-					if (fRlvAutoAccept)
-					{
-						if (IM_LURE_USER == dialog)
-							gRlvHandler.setCanCancelTp(false);
-						if (is_do_not_disturb)
-							send_do_not_disturb_message(gMessageSystem, from_id);
-						LLNotifications::instance().forceResponse(LLNotification::Params(params.name).payload(payload), 0);
-					}
-					else
-					{
+                    if (fRlvAutoAccept)
+                    {
+                        if (IM_LURE_USER == dialog)
+                            gRlvHandler.setCanCancelTp(false);
+                        if (is_do_not_disturb)
+                            send_do_not_disturb_message(gMessageSystem, from_id);
+                        LLNotifications::instance().forceResponse(LLNotification::Params(params.name).payload(payload), 0);
+                    }
+                    else
+                    {
                     LLPostponedNotification::add<LLPostponedOfferNotification>(params, from_id, false);
                 }
 // [/RLVa:KB]
@@ -1627,7 +1627,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                     send_do_not_disturb_message(gMessageSystem, from_id);
                 }
 // [SL:KB] - Patch: UI-Notifications | Checked: 2011-04-11 (Catznip-2.5.0a) | Added: Catznip-2.5.0a
-				args["NAME_LABEL"] = LLSLURL("agent", from_id, "completename").getSLURLString();
+                args["NAME_LABEL"] = LLSLURL("agent", from_id, "completename").getSLURLString();
 // [/SL:KB]
                 args["NAME_SLURL"] = LLSLURL("agent", from_id, "about").getSLURLString();
 

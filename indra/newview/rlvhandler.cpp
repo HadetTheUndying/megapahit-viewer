@@ -75,7 +75,7 @@
 #include <boost/algorithm/string.hpp>
 
 // llappviewer.cpp
-extern BOOL gDoDisconnect;
+extern bool gDoDisconnect;
 
 // ============================================================================
 // Static variable initialization
@@ -2153,24 +2153,8 @@ ERlvCmdRet RlvBehaviourHandler<RLV_BHVR_SETSPHERE>::onCommand(const RlvCommand& 
 
 			Rlv::forceAtmosphericShadersIfAvailable();
 
-			// If we're not using deferred but are using Windlight shaders we need to force use of FBO and depthmap texture
-			if ( (!LLPipeline::sRenderDeferred) && (LLPipeline::WindLightUseAtmosShaders) && (!LLPipeline::sUseDepthTexture) )
-			{
-				LLRenderTarget::sUseFBO = true;
-				LLPipeline::sUseDepthTexture = true;
-
-				gPipeline.releaseGLBuffers();
-				gPipeline.createGLBuffers();
-				gPipeline.resetVertexBuffers();
-				LLViewerShaderMgr::instance()->setShaders();
-			}
-			else if (!gPipeline.mDeferredLight.isComplete())
-			{
-				// In case of deferred with no shadows, no ambient occlusion, no depth of field, and no antialiasing
-				gPipeline.releaseGLBuffers();
-				gPipeline.createGLBuffers();
-				RLV_ASSERT(gPipeline.mDeferredLight.isComplete());
-			}
+			// Megapahit: LL's PBR renderer is always deferred, so the old FBO/depth-texture forcing is gone.
+			// TODO-RLVa: @setsphere post-processing still has to be ported to the PBR pipeline (see doc/rlva-roadmap.md)
 		}
 		else
 		{

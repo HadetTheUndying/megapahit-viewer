@@ -582,11 +582,11 @@ void LLSidepanelAppearance::updateScrollingPanelList()
 // [RLVa:KB] - Checked: 2010-09-16 (RLVa-1.2.1a) | Added: RLVa-1.2.1a
 bool LLSidepanelAppearance::isOutfitEditPanelVisible() const
 {
-	return (mOutfitEdit) && (mOutfitEdit->getVisible());
+    return (mOutfitEdit) && (mOutfitEdit->getVisible());
 }
 
 bool LLSidepanelAppearance::isWearableEditPanelVisible() const
 {
-	return (mEditWearable) && (mEditWearable->getVisible());
+    return (mEditWearable) && (mEditWearable->getVisible());
 }
 // [/RLVa:KB]

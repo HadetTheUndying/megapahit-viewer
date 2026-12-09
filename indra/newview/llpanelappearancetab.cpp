@@ -76,8 +76,8 @@ bool LLPanelAppearanceTab::canTakeOffSelected()
         if (!item) continue;
 
 // [RLVa:KB] - Checked: 2012-07-08 (RLVa-1.4.7)
-		if ( (rlv_handler_t::isEnabled()) && (rlvPredCanNotRemoveItem(item)) )
-			return false;
+        if ( (rlv_handler_t::isEnabled()) && (rlvPredCanNotRemoveItem(item)) )
+            return false;
 // [/RLVa:KB]
 
         if (is_worn(NULL, item)) return true;

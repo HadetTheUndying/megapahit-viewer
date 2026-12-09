@@ -579,7 +579,7 @@ public:
 
     // Call to explicitly update everyone on a new state.
 // [SL:KB] - Patch: UI-Notifications | Checked: Catznip-6.5
-	void notifyObservers(const LLUUID& transaction_id = LLUUID::null);
+    void notifyObservers(const LLUUID& transaction_id = LLUUID::null);
 // [/SL:KB]
 //	void notifyObservers();
 

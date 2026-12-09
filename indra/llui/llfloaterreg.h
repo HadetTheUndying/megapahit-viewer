@@ -82,12 +82,12 @@ private:
     static always_showable_t sAlwaysShowableList;
 
 // [RLVa:KB] - Checked: 2010-02-28 (RLVa-1.4.0a) | Modified: RLVa-1.2.0a
-	// Used to determine whether a floater can be shown
+    // Used to determine whether a floater can be shown
 public:
-	typedef boost::signals2::signal<bool(const std::string&, const LLSD&), boost_boolean_combiner> validate_signal_t;
-	static boost::signals2::connection setValidateCallback(const validate_signal_t::slot_type& cb) { return mValidateSignal.connect(cb); }
+    typedef boost::signals2::signal<bool(const std::string&, const LLSD&), boost_boolean_combiner> validate_signal_t;
+    static boost::signals2::connection setValidateCallback(const validate_signal_t::slot_type& cb) { return mValidateSignal.connect(cb); }
 private:
-	static validate_signal_t mValidateSignal;
+    static validate_signal_t mValidateSignal;
 // [/RLVa:KB]
 
 public:
@@ -120,8 +120,8 @@ public:
 
     // Visibility Management
 // [RLVa:KB] - Checked: 2012-02-07 (RLVa-1.4.5) | Added: RLVa-1.4.5
-	// return false if floater can not be shown (=doesn't pass the validation filter)
-	static bool canShowInstance(const std::string& name, const LLSD& key = LLSD());
+    // return false if floater can not be shown (=doesn't pass the validation filter)
+    static bool canShowInstance(const std::string& name, const LLSD& key = LLSD());
 // [/RLVa:KB]
     // return NULL if instance not found or can't create instance (no builder)
     static LLFloater* showInstance(std::string_view name, const LLSD& key = LLSD(), bool focus = false);

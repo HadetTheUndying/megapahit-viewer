@@ -98,11 +98,11 @@ void LLTeleportHistoryStorage::onTeleportHistoryChange()
 
     const LLTeleportHistoryItem &item = th->getItems()[th->getCurrentItemIndex()];
 // [RLVa:KB] - Checked: 2010-09-03 (RLVa-1.2.1b) | Added: RLVa-1.2.1b
-	// Make sure we don't attempt to save zero'ed out teleport history items
-	if (item.mGlobalPos.isExactlyZero())
-	{
-		return;
-	}
+    // Make sure we don't attempt to save zero'ed out teleport history items
+    if (item.mGlobalPos.isExactlyZero())
+    {
+        return;
+    }
 // [/RLVa:KB]
 
     addItem(item.mTitle, item.mGlobalPos);
@@ -129,10 +129,10 @@ bool LLTeleportHistoryStorage::compareByTitleAndGlobalPos(const LLTeleportHistor
 void LLTeleportHistoryStorage::addItem(const std::string title, const LLVector3d& global_pos, const LLDate& date)
 {
 // [RLVa:KB] - Checked: 2010-09-03 (RLVa-1.2.1b) | Added: RLVa-1.2.1b
-	if (!RlvActions::canShowLocation())
-	{
-		return;
-	}
+    if (!RlvActions::canShowLocation())
+    {
+        return;
+    }
 // [/RLVa:KB]
 
     LLTeleportHistoryPersistentItem item(title, global_pos, date);

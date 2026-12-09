@@ -123,7 +123,7 @@ public:
 
     void dirtyAllObjectInventory();
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-4.0)
-	void setAllObjectDefaultTextures(U32 nChannel, bool fShowDefault);
+    void setAllObjectDefaultTextures(U32 nChannel, bool fShowDefault);
 // [/SL:KB]
 
     void removeFromActiveList(LLViewerObject* objectp);

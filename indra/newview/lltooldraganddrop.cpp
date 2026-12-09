@@ -1862,11 +1862,11 @@ void LLToolDragAndDrop::dropObject(LLViewerObject* raycast_target,
 
 
 // [RLVa:KB] - Checked: 2010-03-23 (RLVa-1.2.0e) | Modified: RLVa-1.2.0a
-	// Fallback in case there's a new code path that leads here (see behaviour notes)
-	if ( (rlv_handler_t::isEnabled()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_REZ)) || (gRlvHandler.hasBehaviour(RLV_BHVR_INTERACT))) )
-	{
-		return;
-	}
+    // Fallback in case there's a new code path that leads here (see behaviour notes)
+    if ( (rlv_handler_t::isEnabled()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_REZ)) || (gRlvHandler.hasBehaviour(RLV_BHVR_INTERACT))) )
+    {
+        return;
+    }
 // [/RLVa:KB]
 
     //LL_INFOS() << "Rezzing object" << LL_ENDL;
@@ -2274,11 +2274,11 @@ bool LLToolDragAndDrop::handleGiveDragAndDrop(LLUUID dest_agent, LLUUID session_
                                               const LLSD& dest)
 {
 // [RLVa:KB] - @share
-	if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(dest_agent)) )
-	{
-		*accept = ACCEPT_NO_LOCKED;
-		return true;
-	}
+    if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(dest_agent)) )
+    {
+        *accept = ACCEPT_NO_LOCKED;
+        return true;
+    }
 // [/RLVa:KB]
 
     // check the type
@@ -2406,11 +2406,11 @@ EAcceptance LLToolDragAndDrop::dad3dRezAttachmentFromInv(
     }
 
 // [RLVa:KB] - Checked: 2013-02-13 (RLVa-1.4.8)
-	bool fReplace = !(mask & MASK_CONTROL);
-	if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanWearItem(item, (fReplace) ? RLV_WEAR_REPLACE : RLV_WEAR_ADD)) )
-	{
-		return ACCEPT_NO_LOCKED;
-	}
+    bool fReplace = !(mask & MASK_CONTROL);
+    if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanWearItem(item, (fReplace) ? RLV_WEAR_REPLACE : RLV_WEAR_ADD)) )
+    {
+        return ACCEPT_NO_LOCKED;
+    }
 // [/RLVa:KB]
 
     if( drop )
@@ -2439,11 +2439,11 @@ EAcceptance LLToolDragAndDrop::dad3dRezObjectOnLand(
     LLViewerObject* obj, S32 face, MASK mask, bool drop)
 {
 // [RLVa:KB] - Checked: 2010-03-23 (RLVa-1.2.0e) | Modified: RLVa-1.1.0l
-	// RELEASE-RLVa: [SL-2.2.0] Make sure the code below is the only code path to LLToolDragAndDrop::dad3dRezFromObjectOnLand()
-	if ( (rlv_handler_t::isEnabled()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_REZ)) || (gRlvHandler.hasBehaviour(RLV_BHVR_INTERACT))) )
-	{
-		return ACCEPT_NO_LOCKED;
-	}
+    // RELEASE-RLVa: [SL-2.2.0] Make sure the code below is the only code path to LLToolDragAndDrop::dad3dRezFromObjectOnLand()
+    if ( (rlv_handler_t::isEnabled()) && ((gRlvHandler.hasBehaviour(RLV_BHVR_REZ)) || (gRlvHandler.hasBehaviour(RLV_BHVR_INTERACT))) )
+    {
+        return ACCEPT_NO_LOCKED;
+    }
 // [/RLVa:KB]
 
     if (mSource == SOURCE_WORLD)
@@ -2508,15 +2508,15 @@ EAcceptance LLToolDragAndDrop::dad3dRezObjectOnObject(
     LLViewerObject* obj, S32 face, MASK mask, bool drop)
 {
 // [RLVa:KB] - Checked: 2010-03-23 (RLVa-1.2.0e) | Modified: RLVa-1.1.0l
-	// NOTE: if (mask & MASK_CONTROL) then it's a drop rather than a rez, so we let that pass through when @rez=n restricted
-	// (but not when @interact=n restricted unless the drop target is a HUD attachment)
-	// RELEASE-RLVa: [SL-2.2.0] Make sure the code below is the only code path to LLToolDragAndDrop::dad3dRezFromObjectOnObject()
-	if ( (rlv_handler_t::isEnabled()) &&
-		 ( ( (gRlvHandler.hasBehaviour(RLV_BHVR_REZ)) && ((mask & MASK_CONTROL) == 0) ) ||
-		   ( (gRlvHandler.hasBehaviour(RLV_BHVR_INTERACT)) && (((mask & MASK_CONTROL) == 0) || (!obj->isHUDAttachment())) ) ) )
-	{
-		return ACCEPT_NO_LOCKED;
-	}
+    // NOTE: if (mask & MASK_CONTROL) then it's a drop rather than a rez, so we let that pass through when @rez=n restricted
+    // (but not when @interact=n restricted unless the drop target is a HUD attachment)
+    // RELEASE-RLVa: [SL-2.2.0] Make sure the code below is the only code path to LLToolDragAndDrop::dad3dRezFromObjectOnObject()
+    if ( (rlv_handler_t::isEnabled()) &&
+         ( ( (gRlvHandler.hasBehaviour(RLV_BHVR_REZ)) && ((mask & MASK_CONTROL) == 0) ) ||
+           ( (gRlvHandler.hasBehaviour(RLV_BHVR_INTERACT)) && (((mask & MASK_CONTROL) == 0) || (!obj->isHUDAttachment())) ) ) )
+    {
+        return ACCEPT_NO_LOCKED;
+    }
 // [/RLVa:KB]
 
     // handle objects coming from object inventory
@@ -2870,11 +2870,11 @@ EAcceptance LLToolDragAndDrop::dad3dWearItem(
         }
 
 // [RLVa:KB] - Checked: 2013-02-13 (RLVa-1.4.8)
-		bool fReplace = (!(mask & MASK_CONTROL)) || (LLAssetType::AT_BODYPART == item->getType());	// Body parts should always replace
-		if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanWearItem(item, (fReplace) ? RLV_WEAR_REPLACE : RLV_WEAR_ADD)) )
-		{
-			return ACCEPT_NO_LOCKED;
-		}
+        bool fReplace = (!(mask & MASK_CONTROL)) || (LLAssetType::AT_BODYPART == item->getType());	// Body parts should always replace
+        if ( (rlv_handler_t::isEnabled()) && (!rlvPredCanWearItem(item, (fReplace) ? RLV_WEAR_REPLACE : RLV_WEAR_ADD)) )
+        {
+            return ACCEPT_NO_LOCKED;
+        }
 // [/RLVa:KB]
 
         if( drop )
@@ -2882,7 +2882,7 @@ EAcceptance LLToolDragAndDrop::dad3dWearItem(
             // TODO: investigate wearables may not be loaded at this point EXT-8231
 
 // [RLVa:KB] - Checked: 2013-02-13 (RLVa-1.4.8)
-			LLAppearanceMgr::instance().wearItemOnAvatar(item->getUUID(), true, fReplace);
+            LLAppearanceMgr::instance().wearItemOnAvatar(item->getUUID(), true, fReplace);
 // [/RLVa:KB]
 //			LLAppearanceMgr::instance().wearItemOnAvatar(item->getUUID(),true, !(mask & MASK_CONTROL));
         }
@@ -3220,10 +3220,10 @@ EAcceptance LLToolDragAndDrop::dad3dGiveInventoryObject(
     if( obj && avatar )
     {
 // [RLVa:KB] - @share
-		if ( (obj) && (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(obj->getID())) )
-		{
-			return ACCEPT_NO_LOCKED;
-		}
+        if ( (obj) && (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(obj->getID())) )
+        {
+            return ACCEPT_NO_LOCKED;
+        }
 // [/RLVa:KB]
         if(drop)
         {
@@ -3252,10 +3252,10 @@ EAcceptance LLToolDragAndDrop::dad3dGiveInventory(
         return ACCEPT_NO;
     }
 // [RLVa:KB] - @share
-	if ( (obj) && (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(obj->getID())) )
-	{
-		return ACCEPT_NO_LOCKED;
-	}
+    if ( (obj) && (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(obj->getID())) )
+    {
+        return ACCEPT_NO_LOCKED;
+    }
 // [/RLVa:KB]
     if (drop && obj)
     {
@@ -3271,10 +3271,10 @@ EAcceptance LLToolDragAndDrop::dad3dGiveInventoryCategory(
 {
     LL_DEBUGS() << "LLToolDragAndDrop::dad3dGiveInventoryCategory()" << LL_ENDL;
 // [RLVa:KB] - @share
-	if ( (obj) && (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(obj->getID())) )
-	{
-		return ACCEPT_NO_LOCKED;
-	}
+    if ( (obj) && (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(obj->getID())) )
+    {
+        return ACCEPT_NO_LOCKED;
+    }
 // [/RLVa:KB]
     if(drop && obj)
     {

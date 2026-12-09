@@ -776,8 +776,8 @@ bool LLNetMap::handleToolTip(S32 x, S32 y, MASK mask)
     // shown for the avatar, instead of the normal map tooltip.
 //    if (handleToolTipAgent(mClosestAgentToCursor))
 // [RLVa:KB] - Checked: RLVa-1.2.2
-	bool fRlvCanShowName = (mClosestAgentToCursor.notNull()) && (RlvActions::canShowName(RlvActions::SNC_DEFAULT, mClosestAgentToCursor));
-	if ( (fRlvCanShowName) && (handleToolTipAgent(mClosestAgentToCursor)) )
+    bool fRlvCanShowName = (mClosestAgentToCursor.notNull()) && (RlvActions::canShowName(RlvActions::SNC_DEFAULT, mClosestAgentToCursor));
+    if ( (fRlvCanShowName) && (handleToolTipAgent(mClosestAgentToCursor)) )
 // [/RLVa:KB]
     {
         return true;
@@ -890,8 +890,8 @@ bool LLNetMap::handleToolTip(S32 x, S32 y, MASK mask)
     args["[REGION_NAME_MSG]"]       = region_name_msg.empty() ? "" : region_name_msg + '\n';
     args["[TOOL_TIP_HINT_MSG]"]     = tool_tip_hint_msg.empty() ? "" : tool_tip_hint_msg + '\n';
 // [RLVa:KB] - Checked: RLVa-1.2.2
-	LLAvatarName avName;
-	args["[AGENT]"] = ( (!fRlvCanShowName) && (mClosestAgentToCursor.notNull()) && (LLAvatarNameCache::get(mClosestAgentToCursor, &avName)) ) ? RlvStrings::getAnonym(avName) + "\n" : "";
+    LLAvatarName avName;
+    args["[AGENT]"] = ( (!fRlvCanShowName) && (mClosestAgentToCursor.notNull()) && (LLAvatarNameCache::get(mClosestAgentToCursor, &avName)) ) ? RlvStrings::getAnonym(avName) + "\n" : "";
 // [/RLVa:KB]
 
     std::string msg                 = mToolTipMsg;

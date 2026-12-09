@@ -285,20 +285,20 @@ void LLFloaterAvatarPicker::onList()
     getChildView("ok_btn")->setEnabled(isSelectBtnEnabled());
 
 // [RLVa:KB] - Checked: 2010-06-05 (RLVa-1.2.2a) | Modified: RLVa-1.2.0d
-	if (rlv_handler_t::isEnabled())
-	{
-		LLTabContainer* pTabs = getChild<LLTabContainer>("ResidentChooserTabs");
-		LLPanel* pNearMePanel = getChild<LLPanel>("NearMePanel");
-		RLV_ASSERT( (pTabs) && (pNearMePanel) );
-		if ( (pTabs) && (pNearMePanel) )
-		{
-			// TODO-RLVa: check this for RlvActions::canShowName()
-			bool fRlvEnable = !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWNAMES);
-			pTabs->enableTabButton(pTabs->getIndexForPanel(pNearMePanel), fRlvEnable);
-			if ( (!fRlvEnable) && (pTabs->getCurrentPanel() == pNearMePanel) )
-				pTabs->selectTabByName("SearchPanel");
-		}
-	}
+    if (rlv_handler_t::isEnabled())
+    {
+        LLTabContainer* pTabs = getChild<LLTabContainer>("ResidentChooserTabs");
+        LLPanel* pNearMePanel = getChild<LLPanel>("NearMePanel");
+        RLV_ASSERT( (pTabs) && (pNearMePanel) );
+        if ( (pTabs) && (pNearMePanel) )
+        {
+            // TODO-RLVa: check this for RlvActions::canShowName()
+            bool fRlvEnable = !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWNAMES);
+            pTabs->enableTabButton(pTabs->getIndexForPanel(pNearMePanel), fRlvEnable);
+            if ( (!fRlvEnable) && (pTabs->getCurrentPanel() == pNearMePanel) )
+                pTabs->selectTabByName("SearchPanel");
+        }
+    }
 // [/RLVa:KB]
 }
 
@@ -660,7 +660,7 @@ bool LLFloaterAvatarPicker::handleDragAndDrop(S32 x, S32 y, MASK mask,
                 {
 //					if (drop)
 // [RLVa:KB] - Checked: 2011-04-11 (RLVa-1.3.0)
-					if ( (drop) && (RlvActions::canStartIM(dest_agent_id)) )
+                    if ( (drop) && (RlvActions::canStartIM(dest_agent_id)) )
 // [/RLVa:KB]
                     {
                         // Start up IM before give the item

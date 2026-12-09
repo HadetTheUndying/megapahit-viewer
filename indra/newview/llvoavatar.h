@@ -509,7 +509,7 @@ public:
     bool        isVisuallyMuted();
     bool        isInMuteList() const;
 // [RLVa:KB] - Checked: RLVa-2.2 (@setcam_avdist)
-	bool        isRlvSilhouette() const;
+    bool        isRlvSilhouette() const;
 // [/RLVa:KB]
 
     // states for RenderAvatarComplexityMode
@@ -603,8 +603,8 @@ private:
     mutable bool        mCachedInBuddyList = false;
     mutable F64         mCachedBuddyListUpdateTime = 0.0;
 // [RLVa:KB] - Checked: RLVa-2.2 (@setcam_avdist)
-	mutable bool        mCachedIsRlvSilhouette = false;
-	mutable F64         mCachedRlvSilhouetteUpdateTime = 0.f;
+    mutable bool        mCachedIsRlvSilhouette = false;
+    mutable F64         mCachedRlvSilhouetteUpdateTime = 0.f;
 // [/RLVa:KB]
 
     VisualMuteSettings      mVisuallyMuteSetting;           // Always or never visually mute this AV
@@ -1050,7 +1050,7 @@ public:
     LLViewerObject *    findAttachmentByID( const LLUUID & target_id ) const;
     LLViewerJointAttachment* getTargetAttachmentPoint(LLViewerObject* viewer_object);
 // [SL:KB] - Patch: Appearance-RefreshAttachments | Checked: Catznip-5.3
-	void				rebuildAttachments();
+    void				rebuildAttachments();
 // [/SL:KB]
 
 protected:

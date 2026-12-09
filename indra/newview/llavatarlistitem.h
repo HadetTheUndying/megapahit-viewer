@@ -112,7 +112,7 @@ public:
     void setAvatarIconVisible(bool visible);
     void setShowCompleteName(bool show, bool force = false) { mShowCompleteName = show; mForceCompleteName = force;};
 // [RLVa:KB] - Checked: RLVa-1.2.0
-	void setRlvCheckShowNames(bool fRlvCheckShowNames) { mRlvCheckShowNames = fRlvCheckShowNames; }
+    void setRlvCheckShowNames(bool fRlvCheckShowNames) { mRlvCheckShowNames = fRlvCheckShowNames; }
 // [/RLVa:KB]
 
     const LLUUID& getAvatarId() const;
@@ -224,7 +224,7 @@ private:
     bool mShowInfoBtn;
     bool mShowProfileBtn;
 // [RLVa:KB] - Checked: RLVa-1.2.0
-	bool mRlvCheckShowNames;
+    bool mRlvCheckShowNames;
 // [/RLVa:KB]
 
     /// indicates whether to show icons representing permissions granted

@@ -68,8 +68,8 @@ void LLAdaptiveRetryPolicy::reset()
 // virtual
 void LLAdaptiveRetryPolicy::cancelRetry()
 {
-	// This relies on the current implementation where mShouldRetry is set to true only on initialization
-	mShouldRetry = false;
+    // This relies on the current implementation where mShouldRetry is set to true only on initialization
+    mShouldRetry = false;
 }
 // [/SL:KB]
 

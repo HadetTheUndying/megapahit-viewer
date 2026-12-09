@@ -691,28 +691,28 @@ const LLUUID LLAgentWearables::getWearableItemID(LLWearableType::EType type, U32
 // [RLVa:KB] - Checked: 2011-03-31 (RLVa-1.3.0)
 void LLAgentWearables::getWearableItemIDs(uuid_vec_t& idItems) const
 {
-	for (wearableentry_map_t::const_iterator itWearableType = mWearableDatas.begin(); 
-			itWearableType != mWearableDatas.end(); ++itWearableType)
-	{
-		getWearableItemIDs(itWearableType->first, idItems);
-	}
+    for (wearableentry_map_t::const_iterator itWearableType = mWearableDatas.begin(); 
+            itWearableType != mWearableDatas.end(); ++itWearableType)
+    {
+        getWearableItemIDs(itWearableType->first, idItems);
+    }
 }
 
 void LLAgentWearables::getWearableItemIDs(LLWearableType::EType eType, uuid_vec_t& idItems) const
 {
-	wearableentry_map_t::const_iterator itWearableType = mWearableDatas.find(eType);
-	if (mWearableDatas.end() != itWearableType)
-	{
-		for (wearableentry_vec_t::const_iterator itWearable = itWearableType->second.begin();
-				itWearable != itWearableType->second.end(); ++itWearable)
-		{
-			const LLViewerWearable* pWearable = dynamic_cast<LLViewerWearable*>(*itWearable);
-			if (pWearable)
-			{
-				idItems.push_back(pWearable->getItemID());
-			}
-		}
-	}
+    wearableentry_map_t::const_iterator itWearableType = mWearableDatas.find(eType);
+    if (mWearableDatas.end() != itWearableType)
+    {
+        for (wearableentry_vec_t::const_iterator itWearable = itWearableType->second.begin();
+                itWearable != itWearableType->second.end(); ++itWearable)
+        {
+            const LLViewerWearable* pWearable = dynamic_cast<LLViewerWearable*>(*itWearable);
+            if (pWearable)
+            {
+                idItems.push_back(pWearable->getItemID());
+            }
+        }
+    }
 }
 // [/RLVa:KB]
 
@@ -1010,8 +1010,8 @@ void LLAgentWearables::removeWearableFinal(const LLWearableType::EType type, boo
         }
 //		clearWearableType(type);
 // [RLVa:KB] - Checked: 2010-05-14 (RLVa-1.2.0)
-		// The line above shouldn't be needed
-		RLV_VERIFY(0 == getWearableCount(type));
+        // The line above shouldn't be needed
+        RLV_VERIFY(0 == getWearableCount(type));
 // [/RLVa:KB]
     }
     else
@@ -1181,11 +1181,11 @@ void LLAgentWearables::setWearableOutfit(const LLInventoryItem::item_array_t& it
     mWearablesLoaded = true;
 
 // [SL:KB] - Patch: Appearance-InitialWearablesLoadedCallback | Checked: 2010-09-22 (Catznip-2.2)
-	if (!mInitialWearablesLoaded)
-	{
-		mInitialWearablesLoaded = true;
-		mInitialWearablesLoadedSignal();
-	}
+    if (!mInitialWearablesLoaded)
+    {
+        mInitialWearablesLoaded = true;
+        mInitialWearablesLoadedSignal();
+    }
 // [/SL:KB]
     notifyLoadingFinished();
 
@@ -1451,31 +1451,31 @@ void LLAgentWearables::userRemoveMultipleAttachments(llvo_vec_t& objects_to_remo
     if (!isAgentAvatarValid()) return;
 
 // [RLVa:KB] - Checked: 2010-03-04 (RLVa-1.2.0)
-	// RELEASE-RLVa: [SL-3.4] Check our callers and verify that erasing elements from the passed vector won't break random things
-	if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.hasLockedAttachmentPoint(RLV_LOCK_REMOVE)) )
-	{
-		llvo_vec_t::iterator itObj = objects_to_remove.begin();
-		while (objects_to_remove.end() != itObj)
-		{
-			const LLViewerObject* pAttachObj = *itObj;
-			if (gRlvAttachmentLocks.isLockedAttachment(pAttachObj))
-			{
-				itObj = objects_to_remove.erase(itObj);
+    // RELEASE-RLVa: [SL-3.4] Check our callers and verify that erasing elements from the passed vector won't break random things
+    if ( (rlv_handler_t::isEnabled()) && (gRlvAttachmentLocks.hasLockedAttachmentPoint(RLV_LOCK_REMOVE)) )
+    {
+        llvo_vec_t::iterator itObj = objects_to_remove.begin();
+        while (objects_to_remove.end() != itObj)
+        {
+            const LLViewerObject* pAttachObj = *itObj;
+            if (gRlvAttachmentLocks.isLockedAttachment(pAttachObj))
+            {
+                itObj = objects_to_remove.erase(itObj);
 
-				// Fall-back code: re-add the attachment if it got removed from COF somehow (compensates for possible bugs elsewhere)
-				bool fInCOF = LLAppearanceMgr::instance().isLinkedInCOF(pAttachObj->getAttachmentItemID());
-				RLV_ASSERT(fInCOF);
-				if (!fInCOF)
-				{
-					LLAppearanceMgr::instance().registerAttachment(pAttachObj->getAttachmentItemID());
-				}
-			}
-			else
-			{
-				++itObj;
-			}
-		}
-	}
+                // Fall-back code: re-add the attachment if it got removed from COF somehow (compensates for possible bugs elsewhere)
+                bool fInCOF = LLAppearanceMgr::instance().isLinkedInCOF(pAttachObj->getAttachmentItemID());
+                RLV_ASSERT(fInCOF);
+                if (!fInCOF)
+                {
+                    LLAppearanceMgr::instance().registerAttachment(pAttachObj->getAttachmentItemID());
+                }
+            }
+            else
+            {
+                ++itObj;
+            }
+        }
+    }
 // [/RLVa:KB]
 
     if (objects_to_remove.empty())
@@ -1521,7 +1521,7 @@ void LLAgentWearables::userAttachMultipleAttachments(LLInventoryModel::item_arra
     }
 
 // [RLVa:KB] - Checked: 2011-05-22 (RLVa-1.3.1)
-	mInitialAttachmentsRequested = true;
+    mInitialAttachmentsRequested = true;
 // [/RLVa:KB]
 }
 
@@ -1778,7 +1778,7 @@ bool LLAgentWearables::changeInProgress() const
 // [SL:KB] - Patch: Appearance-InitialWearablesLoadedCallback | Checked: 2010-08-14 (Catznip-2.1)
 boost::signals2::connection LLAgentWearables::addInitialWearablesLoadedCallback(const loaded_callback_t& cb)
 {
-	return mInitialWearablesLoadedSignal.connect(cb);
+    return mInitialWearablesLoadedSignal.connect(cb);
 }
 // [/SL:KB]
 

@@ -145,7 +145,7 @@ bool LLFloaterMove::postBuild()
 
 //	gAgent.addParcelChangedCallback(LLFloaterMove::sUpdateFlyingStatus);
 // [RLVa:KB] - Checked: 2011-05-27 (RLVa-1.4.0a) | Added: RLVa-1.4.0a
-	gAgent.addParcelChangedCallback(LLFloaterMove::sUpdateMovementStatus);
+    gAgent.addParcelChangedCallback(LLFloaterMove::sUpdateMovementStatus);
 // [/RLVa:KB]
 
     return true;
@@ -349,13 +349,13 @@ void LLFloaterMove::setMovementMode(const EMovementMode mode)
 //	bool bHideModeButtons = MM_FLY == mode
 //		|| (isAgentAvatarValid() && gAgentAvatarp->isSitting());
 // [RLVa:KB] - Checked: 2011-05-11 (RLVa-1.3.0i) | Added: RLVa-1.3.0i
-	// Running may have been restricted so update walk-vs-run from the agent's actual running state
-	if ( (MM_WALK == mode) || (MM_RUN == mode) )
-		mCurrentMode = (gAgent.getRunning()) ? MM_RUN : MM_WALK;
+    // Running may have been restricted so update walk-vs-run from the agent's actual running state
+    if ( (MM_WALK == mode) || (MM_RUN == mode) )
+        mCurrentMode = (gAgent.getRunning()) ? MM_RUN : MM_WALK;
 
-	updateButtonsWithMovementMode(mCurrentMode);
+    updateButtonsWithMovementMode(mCurrentMode);
 
-	bool bHideModeButtons = (MM_FLY == mCurrentMode) || (isAgentAvatarValid() && gAgentAvatarp->isSitting());
+    bool bHideModeButtons = (MM_FLY == mCurrentMode) || (isAgentAvatarValid() && gAgentAvatarp->isSitting());
 // [/RLVa:KB]
 
     showModeButtons(!bHideModeButtons);
@@ -468,12 +468,12 @@ void LLFloaterMove::setModeTitle(const EMovementMode mode)
 // [RLVa:KB] - Checked: 2011-05-27 (RLVa-1.4.0a) | Added: RLVa-1.4.0a
 void LLFloaterMove::sUpdateMovementStatus()
 {
-	LLFloaterMove* pFloater = LLFloaterReg::findTypedInstance<LLFloaterMove>("moveview");
-	if (pFloater)
-	{
-		pFloater->mModeControlButtonMap[MM_RUN]->setEnabled(!RlvActions::hasBehaviour(RLV_BHVR_ALWAYSRUN));
-		pFloater->mModeControlButtonMap[MM_FLY]->setEnabled(gAgent.canFly());
-	}
+    LLFloaterMove* pFloater = LLFloaterReg::findTypedInstance<LLFloaterMove>("moveview");
+    if (pFloater)
+    {
+        pFloater->mModeControlButtonMap[MM_RUN]->setEnabled(!RlvActions::hasBehaviour(RLV_BHVR_ALWAYSRUN));
+        pFloater->mModeControlButtonMap[MM_FLY]->setEnabled(gAgent.canFly());
+    }
 }
 // [/RLVa:KB]
 
@@ -517,7 +517,7 @@ void LLFloaterMove::onOpen(const LLSD& key)
 
 //	sUpdateFlyingStatus();
 // [RLVa:KB] - Checked: 2011-05-27 (RLVa-1.4.0a) | Added: RLVa-1.4.0a
-	sUpdateMovementStatus();
+    sUpdateMovementStatus();
 // [/RLVa:KB]
 }
 
@@ -712,13 +712,13 @@ LLPanelStandStopFlying* LLPanelStandStopFlying::getStandStopFlyingPanel()
 void LLPanelStandStopFlying::onStandButtonClick()
 {
 // [RLVa:KB] - Checked: 2010-03-07 (RLVa-1.2.0c) | Added: RLVa-1.2.0a
-	if ( (!RlvActions::isRlvEnabled()) || (RlvActions::canStand()) )
-	{
+    if ( (!RlvActions::isRlvEnabled()) || (RlvActions::canStand()) )
+    {
     LLFirstUse::sit(false);
 
     LLSelectMgr::getInstance()->deselectAllForStandingUp();
     gAgent.setControlFlags(AGENT_CONTROL_STAND_UP);
-	}
+    }
 // [/RLVa:KB]
 //	LLSelectMgr::getInstance()->deselectAllForStandingUp();
 //	gAgent.setControlFlags(AGENT_CONTROL_STAND_UP);

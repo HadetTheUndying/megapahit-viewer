@@ -199,21 +199,21 @@ LLPanel* LLFloaterSidePanelContainer::openChildPanel(std::string_view panel_name
 // [RLVa:KB] - Checked: 2012-02-07 (RLVa-1.4.5) | Added: RLVa-1.4.5
 bool LLFloaterSidePanelContainer::canShowPanel(const std::string& floater_name, const LLSD& key)
 {
-	return mValidateSignal(floater_name, sMainPanelName, key);
+    return mValidateSignal(floater_name, sMainPanelName, key);
 }
 
 bool LLFloaterSidePanelContainer::canShowPanel(const std::string& floater_name, const std::string& panel_name, const LLSD& key)
 {
-	return mValidateSignal(floater_name, panel_name, key);
+    return mValidateSignal(floater_name, panel_name, key);
 }
 // [/RLVa:KB]
-	
+    
 void LLFloaterSidePanelContainer::showPanel(std::string_view floater_name, const LLSD& key)
 {
     LLFloaterSidePanelContainer* floaterp = LLFloaterReg::getTypedInstance<LLFloaterSidePanelContainer>(floater_name);
 //	if (floaterp)
 // [RLVa:KB] - Checked: 2013-04-16 (RLVa-1.4.8)
-	if ( (floaterp) && ((floaterp->getVisible()) || (LLFloaterReg::canShowInstance(floater_name, key))) && (canShowPanel(floater_name, key)) )
+    if ( (floaterp) && ((floaterp->getVisible()) || (LLFloaterReg::canShowInstance(std::string(floater_name), key))) && (canShowPanel(std::string(floater_name), key)) )
 // [/RLVa:KB]
     {
         floaterp->openChildPanel(sMainPanelName, key);
@@ -225,7 +225,7 @@ void LLFloaterSidePanelContainer::showPanel(std::string_view floater_name, std::
     LLFloaterSidePanelContainer* floaterp = LLFloaterReg::getTypedInstance<LLFloaterSidePanelContainer>(floater_name);
 //	if (floaterp)
 // [RLVa:KB] - Checked: 2013-04-16 (RLVa-1.4.8)
-	if ( (floaterp) && ((floaterp->getVisible()) || (LLFloaterReg::canShowInstance(floater_name, key))) && (canShowPanel(floater_name, panel_name, key)) )
+    if ( (floaterp) && ((floaterp->getVisible()) || (LLFloaterReg::canShowInstance(std::string(floater_name), key))) && (canShowPanel(std::string(floater_name), std::string(panel_name), key)) )
 // [/RLVa:KB]
     {
         floaterp->openChildPanel(panel_name, key);

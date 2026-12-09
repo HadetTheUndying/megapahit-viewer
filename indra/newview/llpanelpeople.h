@@ -60,8 +60,8 @@ public:
     void onChange(EStatusType status, const LLSD& channelInfo, bool proximal) override;
 
 // [RLVa:KB] - Checked: RLVa-1.2.0
-	LLAvatarList* getNearbyList() { return mNearbyList; }
-	void          updateNearbyList();
+    LLAvatarList* getNearbyList() { return mNearbyList; }
+    void          updateNearbyList();
 // [/RLVa:KB]
 
     // internals

@@ -238,7 +238,7 @@ void LLFloaterIMNearbyChatToastPanel::init(LLSD& notification)
     mFromName = fromName;
 
 // [RLVa:KB] - Checked: 2010-04-22 (RLVa-1.2.0f) | Added: RLVa-1.2.0f
-	mShowIconTooltip = notification.has("show_icon_tooltip") ? notification["show_icon_tooltip"].asBoolean() : true;
+    mShowIconTooltip = notification.has("show_icon_tooltip") ? notification["show_icon_tooltip"].asBoolean() : true;
 // [/RLVa:KB]
 
     int sType = notification["source"].asInteger();
@@ -285,11 +285,11 @@ void LLFloaterIMNearbyChatToastPanel::init(LLSD& notification)
 //			style_params_name.link_href = notification["sender_slurl"].asString();
 //			style_params_name.is_link = true;
 // [RLVa:KB] - Checked: 2011-12-13 (RLVa-1.4.6) | Added: RLVa-1.4.6
-			if (notification.has("sender_slurl"))
-			{
+            if (notification.has("sender_slurl"))
+            {
             style_params_name.link_href = notification["sender_slurl"].asString();
             style_params_name.is_link = true;
-			}
+            }
 // [/RLVa:KB]
 
             mMsgText->appendText(str_sender, false, style_params_name);
@@ -455,7 +455,7 @@ void LLFloaterIMNearbyChatToastPanel::draw()
         {
 //			icon->setDrawTooltip(mSourceType == CHAT_SOURCE_AGENT);
 // [RLVa:KB] - Checked: 2010-04-200 (RLVa-1.2.0f) | Added: RLVa-1.2.0f
-			icon->setDrawTooltip( (mShowIconTooltip) && (mSourceType == CHAT_SOURCE_AGENT) );
+            icon->setDrawTooltip( (mShowIconTooltip) && (mSourceType == CHAT_SOURCE_AGENT) );
 // [/RLVa:KB]
             if(mSourceType == CHAT_SOURCE_OBJECT)
                 icon->setValue(LLSD("OBJECT_Icon"));

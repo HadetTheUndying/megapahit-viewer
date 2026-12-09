@@ -717,7 +717,7 @@ bool RlvBehaviourModifier::convertOptionValue(const std::string& optionValue, co
 RlvCommand::RlvCommand(const LLUUID& idObj, const std::string& strCommand)
 	: m_idObj(idObj)
 {
-	if (m_fValid = parseCommand(strCommand, m_strBehaviour, m_strOption, m_strParam))
+	if ((m_fValid = parseCommand(strCommand, m_strBehaviour, m_strOption, m_strParam)))
 	{
 		S32 nTemp = 0;
 		if ( ("n" == m_strParam) || ("add" == m_strParam) )
@@ -1962,7 +1962,7 @@ void RlvBehaviourNotifyHandler::onStand(const LLUUID& idObj, bool fAllowed)
 //
 
 // Checked: 2010-03-13 (RLVa-1.2.0a) | Modified: RLVa-1.2.0a
-BOOL RlvGCTimer::tick()
+bool RlvGCTimer::tick()
 {
 	bool fContinue = gRlvHandler.onGC();
 	if (!fContinue)

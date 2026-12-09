@@ -390,9 +390,9 @@ bool LLGroupList::onContextMenuItemEnable(const LLSD& userdata)
     // each group including "none" can be activated
 // [RLVa:KB] - Checked: RLVa-1.3.0
     if (userdata.asString() == "activate")
-		return (gAgent.getGroupID() != selected_group_id) && (RlvActions::canChangeActiveGroup());
-	else if (userdata.asString() == "leave")
-		return (real_group_selected) && ((gAgent.getGroupID() != selected_group_id) || (RlvActions::canChangeActiveGroup()));
+        return (gAgent.getGroupID() != selected_group_id) && (RlvActions::canChangeActiveGroup());
+    else if (userdata.asString() == "leave")
+        return (real_group_selected) && ((gAgent.getGroupID() != selected_group_id) || (RlvActions::canChangeActiveGroup()));
 // [/RLVa:KB]
 //	if (userdata.asString() == "activate")
 //		return gAgent.getGroupID() != selected_group_id;

@@ -214,8 +214,8 @@ public:
     bool        switchTexture() ;
 
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-4.0)
-	bool        isDefaultTexture(U32 nChannel) const;
-	void		setDefaultTexture(U32 nChannel, bool fShowDefault) const;
+    bool        isDefaultTexture(U32 nChannel) const;
+    void		setDefaultTexture(U32 nChannel, bool fShowDefault) const;
 // [/SL:KB]
 
     //vertex buffer tracking
@@ -327,8 +327,8 @@ private:
     U32 mDrawOrderIndex = 0; // see setDrawOrderIndex
 
 // [SL:KB] - Patch: Render-TextureToggle (Catznip-4.0)
-	mutable bool                       mShowDiffTexture;
-	mutable LLPointer<LLViewerTexture> mOrigDiffTexture;
+    mutable bool                       mShowDiffTexture;
+    mutable LLPointer<LLViewerTexture> mOrigDiffTexture;
 // [/SL:KB]
 
 protected:

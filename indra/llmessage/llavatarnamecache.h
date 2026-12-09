@@ -89,8 +89,8 @@ public:
     void insert(const LLUUID& agent_id, const LLAvatarName& av_name);
 
 // [RLVa:KB] - Checked: 2010-12-08 (RLVa-1.4.0a) | Added: RLVa-1.2.2c
-	bool getForceDisplayNames();
-	void setForceDisplayNames(bool force);
+    bool getForceDisplayNames();
+    void setForceDisplayNames(bool force);
 // [/RLVa:KB]
 
     void erase(const LLUUID& agent_id);
