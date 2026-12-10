@@ -66,6 +66,8 @@ jobs:
           fi
           mkdir build-windows-x86_64
           cd build-windows-x86_64
+          # indra/cmake builds vcpkg paths (../include, ../bin, *.lib) from prefix_result,
+          # which nothing in the tree sets, so point it at vcpkg's lib folder.
           "$CMAKE_BIN" \
             -DCMAKE_BUILD_TYPE:STRING=Release \
             -DADDRESS_SIZE:STRING=64 \
@@ -81,6 +83,7 @@ jobs:
             -DINSTALL:BOOL=ON \
             -DPACKAGE:BOOL=ON \
             "-DCMAKE_TOOLCHAIN_FILE:FILEPATH=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            "-Dprefix_result:PATH=$(cygpath -m "$VCPKG_ROOT")/installed/x64-windows/lib" \
             -DVS_DISABLE_FATAL_WARNINGS:BOOL=ON \
             ../indra
 
@@ -181,6 +184,8 @@ jobs:
           fi
           mkdir build-windows-aarch64
           cd build-windows-aarch64
+          # indra/cmake builds vcpkg paths (../include, ../bin, *.lib) from prefix_result,
+          # which nothing in the tree sets, so point it at vcpkg's lib folder.
           "$CMAKE_BIN" \
             -DCMAKE_BUILD_TYPE:STRING=Release \
             -DADDRESS_SIZE:STRING=64 \
@@ -196,6 +201,7 @@ jobs:
             -DINSTALL:BOOL=ON \
             -DPACKAGE:BOOL=ON \
             "-DCMAKE_TOOLCHAIN_FILE:FILEPATH=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            "-Dprefix_result:PATH=$(cygpath -m "$VCPKG_ROOT")/installed/arm64-windows/lib" \
             -DVCPKG_TARGET_TRIPLET:STRING=arm64-windows \
             -DVS_DISABLE_FATAL_WARNINGS:BOOL=ON \
             ../indra
