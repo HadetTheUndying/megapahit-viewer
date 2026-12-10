@@ -46,6 +46,7 @@ jobs:
             nanosvg:x64-windows \
             nghttp2:x64-windows \
             openjpeg:x64-windows \
+            sdl3:x64-windows \
             libvorbis:x64-windows \
             "libxml2[tools]:x64-windows" \
             xxhash:x64-windows
@@ -152,6 +153,7 @@ jobs:
             nanosvg:arm64-windows \
             nghttp2:arm64-windows \
             openjpeg:arm64-windows \
+            sdl3:arm64-windows \
             sse2neon:arm64-windows \
             libvorbis:arm64-windows \
             "libxml2[tools]:arm64-windows" \
